@@ -19,6 +19,7 @@
 {{RESULT}}
 
 {{AFTER}}
+
 ## 怎么算对
 
 五条规矩必须守：家具不重叠（连同用它时要空出来的地方）、不出房间、不挡门、不挡窗、一个 0.75 米宽的人能从门口走到每件家具跟前。用户的要求分 13 种（靠哪面墙、靠窗、对着电视、两边能下床、留一块空地……），每种都有写死的定义，见 [docs/exam-format.md](docs/exam-format.md)。
@@ -65,9 +66,9 @@ python -m pytest -q
 
 ## 文件
 
-`layout/check.py` 是裁判，`layout/solve.py` 是求解器，`layout/hear.py` 管大模型听话，`layout/direct.py` 是模型直接摆，`layout/rules.py` 和 `layout/words.py` 是写死的规则。{{MUTATION}}
+`layout/check.py` 是裁判，`layout/solve.py` 是求解器，`layout/hear.py` 管大模型听话，`layout/unused.py` 找没用上的原话，`layout/direct.py` 是模型直接摆，`layout/rules.py` 和 `layout/words.py` 是写死的规则。{{MUTATION}}
 
-作者 Wenjie Luo（GitHub LUOaini1213），MIT 许可。代码在 AI 编程助手协助下写成；调试题、考题和标准答案都由 AI 助手编写，还没有真人核过。考题、出题说明和参考摆法在 data/ 里。
+作者 Wenjie Luo（GitHub LUOaini1213），MIT 许可。代码在 AI 编程助手协助下写成；调试题、考题和标准答案都由 AI 助手编写，还没有真人核过。考题、出题说明、参考摆法和 40 句新话的核对记录在 data/ 里。
 
 成绩是定稿版（本地标签 frozen-before-exam）考出来的，之后没有改过。考完之后改了什么，列在 DESIGN.md 末尾。立体画面用 three.js（MIT 许可，见 docs/vendor）。
 

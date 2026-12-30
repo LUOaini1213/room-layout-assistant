@@ -222,6 +222,18 @@
   "by": "test_admitting"
  },
  {
+  "file": "layout/words.py",
+  "change": "说在家具后面的宽度听不到",
+  "caught": true,
+  "by": "test_same_ears"
+ },
+ {
+  "file": "layout/hear.py",
+  "change": "一张小沙发摆成两张",
+  "caught": true,
+  "by": "test_small_sofa_replaces_the_wrong_sofa"
+ },
+ {
   "file": "docs/listen.js",
   "change": "网页里差半米也算用上了",
   "caught": true,
