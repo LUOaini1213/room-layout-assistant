@@ -40,6 +40,16 @@ CHANGES = [
     ('docs/engine.js', "hit(a, bodies[j])", "false", '网页不查重叠'),
     ('docs/engine.js', "if (back === 'N') s[3] -= cut;", "if (back === 'N') s[1] += cut;", '网页把床尾当床头'),
     ('docs/listen.js', "if (/墙角|角落|拐角/.test(c)) add('in_corner');", "", '网页听不懂墙角'),
+    ('layout/unused.py', "neg = _has('neg', plain", "neg = False and _has('neg', plain", '「不要靠窗」当成「靠窗」去对账'),
+    ('layout/unused.py', "side not in (w.get('wall') or '')", "False", '听错了哪面墙也不提醒'),
+    ('layout/unused.py', "elif _size_left(", "elif False and _size_left(", '没用上的尺寸不提醒'),
+    ('layout/hear.py', " + [f\"「{x['text']}」{HINT[x['why']]}\" for x in unused(text, None, spec)]", "", '没用上的尺寸不拿去再问模型'),
+    ('layout/hear.py', "if t == 'bed_single' and g.get('w', 0) >= 1.3:", "if False:", '1.5 米宽的床照样叫单人床'),
+    ('layout/explain.py', "lines.insert(1, unused_text(spec['unused']))", "pass", '没用上的原话不告诉用户'),
+    ('layout/check.py', "if options and 0 < max(options)[0] < 0.5:", "if False:", '柜子前站不进人也不说'),
+    ('layout/exam.py', "if w['kind'] in x['kinds'] and", "if", '随便一句提醒都算说出来了'),
+    ('docs/listen.js', "Math.abs(v - x) < 0.051", "Math.abs(v - x) < 0.51", '网页里差半米也算用上了'),
+    ('docs/engine.js', "top[0] < 0.5) out.push", "top[0] < 0.3) out.push", '网页对站不进人的地方不敏感'),
 ]
 
 
