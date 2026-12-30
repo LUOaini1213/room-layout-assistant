@@ -294,11 +294,11 @@
     const me = items[i], r = E.rect(me), part = CATALOG.beds.includes(me.type) ? '床头' : '背面', bits = [], same = [];
     const asked = S.wishes.find((w, k) => S.done[k] && w.kind === 'against_wall' && w.wall && w.wall !== 'any' && E.pick(items, w.item).includes(i) && [].concat(w.wall).length === 1);
     if (asked) return [`${me.label}${part}靠${WALL_CN[me.back]}，是照你说的放的。`];
-    const bare = items.map(({ x, y, back, ...o }) => o);
+    const bare = items.map(({ x, y, back, ...o }) => o), kept = S.wishes.filter((w, k) => S.done[k]);
     for (const b of E.WALLS) if (b !== me.back) {
-      const got = E.arrange(S.room, bare, S.wishes, { ms: 160, only: { i, back: b }, keep: keep(i) });
+      const got = E.arrange(S.room, bare, kept, { ms: 160, only: { i, back: b }, keep: keep(i) });      /* 只比现在做到的那几条 */
       if (!got) { bits.push(`换到${WALL_CN[b]}没试出摆法`); continue; }
-      const lost = S.wishes.find((w, k) => S.done[k] && !got.done[k]);
+      const lost = kept.find((w, k) => !got.done[k]);
       if (lost) bits.push(`换到${WALL_CN[b]}，没试出能保住「${E.wishText(lost, itemName(lost))}」的摆法`); else same.push(WALL_CN[b]);
     }
     const at = S.room.wallGap(r, me.back)[0] <= 1 ? `靠${WALL_CN[me.back]}` : `朝${E.DIR[E.OPP[me.back]]}`;
@@ -377,6 +377,7 @@
     document.querySelectorAll('#examples button').forEach(b => b.setAttribute('aria-pressed', b.textContent === ex.name));
   }
   for (const ex of EXAMPLES) { const b = el('button', '', ex.name); b.type = 'button'; b.onclick = () => open(ex); $('examples').append(b); }
+  $('score').textContent = `另有 ${SCORE.n} 道别人出的考题（出题和标准答案都由 AI 助手写），整题通过：` + Object.keys(METHOD).map(m => `${METHOD[m]} ${SCORE[m]} 道`).join('；') + '。「听漏了尺寸」是其中没过的一道，另外 6 个例子来自调试题。';
   open(EXAMPLES[0]);
   window.__app = { S, orbit, draw };
 })();

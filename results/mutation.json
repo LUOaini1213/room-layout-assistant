@@ -120,6 +120,18 @@
   "by": "test_same_ears"
  },
  {
+  "file": "layout/words.py",
+  "change": "房间的尺寸听成家具件数",
+  "caught": true,
+  "by": "test_same_ears"
+ },
+ {
+  "file": "layout/explain.py",
+  "change": "理由怪到不相干的要求头上",
+  "caught": true,
+  "by": "test_reasons_do_not_blame_a_wish_that_could_still_be_kept"
+ },
+ {
   "file": "layout/exam.py",
   "change": "打分不看家具对不对",
   "caught": true,

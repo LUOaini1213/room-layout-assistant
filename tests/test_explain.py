@@ -37,6 +37,27 @@ def test_a_wall_that_works_too_is_not_called_impossible():
         assert f'换到{wall}' not in line
 
 
+def test_reasons_do_not_blame_a_wish_that_could_still_be_kept():
+    """书桌既要靠北墙又不许靠北墙，床不靠北墙。床换到北墙丢的是「床不靠北墙」，和书桌那两条无关。"""
+    room = {'w': 3.6, 'd': 3.0, 'doors': [{'wall': 'S', 'offset': 0.2, 'width': 0.8}], 'windows': [{'wall': 'N', 'offset': 1.0, 'width': 1.5}]}
+    wishes = [{'kind': 'against_wall', 'item': 'desk', 'wall': 'N'}, {'kind': 'not_against_wall', 'item': 'desk', 'wall': 'N'},
+              {'kind': 'not_against_wall', 'item': 'bed_single', 'wall': 'N'}]
+    line = next(x for x in say(room, [{'type': 'desk'}, {'type': 'bed_single'}], wishes) if '换到北墙' in x)
+    assert '「单人床床头不靠北墙」就做不到' in line and '书桌' not in line
+
+
+def test_when_either_wish_could_go_it_says_one_fewer():
+    """沙发和电视柜都要靠北墙，又要面对面：沙发换到北墙，后两条只能留一条，不能说哪一条做不到。"""
+    from layout.explain import why_here
+    from layout.room import Room
+    room = Room({'w': 4.4, 'd': 3.6, 'doors': [{'wall': 'W', 'offset': 0.2, 'width': 0.9}], 'windows': []})
+    wishes = [{'kind': 'facing', 'item': 'sofa_2', 'target': 'tv_stand'}, {'kind': 'against_wall', 'item': 'tv_stand', 'wall': 'N'}]
+    out = arrange(room, [{'type': 'sofa_2'}, {'type': 'tv_stand'}], wishes)
+    assert all(out['done'])
+    how, lost = why_here(room, out['items'], wishes)[1]['N']
+    assert how == 'fewer' and len(lost) == 1
+
+
 def test_what_was_not_understood_is_said():
     lines = say(ROOM, [{'type': 'desk'}], [], unsupported=['温馨一点'], filled=['书桌'])
     assert any('温馨一点' in x for x in lines) and any('程序按原话补上' in x for x in lines)

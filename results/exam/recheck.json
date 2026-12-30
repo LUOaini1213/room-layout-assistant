@@ -1,0 +1,97 @@
+{
+ "rows": 540,
+ "layouts": 447,
+ "judgements": 3367,
+ "differences": [],
+ "passed_by_layout_check": {
+  "words_rules": 39,
+  "words_solver": 43,
+  "truth_solver": 60,
+  "direct": 2,
+  "model_solver": 50,
+  "model_rules": 47,
+  "model_search": 49,
+  "once_solver": 48,
+  "direct_pushed": 8
+ },
+ "passed_by_recheck": {
+  "words_rules": 39,
+  "words_solver": 43,
+  "truth_solver": 60,
+  "direct": 2,
+  "model_solver": 50,
+  "model_rules": 47,
+  "model_search": 49,
+  "once_solver": 48,
+  "direct_pushed": 8
+ },
+ "passed_without_disputed_answers": {
+  "words_rules": 39,
+  "words_solver": 43,
+  "truth_solver": 60,
+  "direct": 2,
+  "model_solver": 50,
+  "model_rules": 47,
+  "model_search": 49,
+  "once_solver": 48,
+  "direct_pushed": 8
+ },
+ "walk_fails_if_30cm_deep": [
+  [
+   "b09",
+   "words_rules"
+  ],
+  [
+   "b09",
+   "words_solver"
+  ],
+  [
+   "b09",
+   "truth_solver"
+  ],
+  [
+   "b38",
+   "words_rules"
+  ],
+  [
+   "b38",
+   "words_solver"
+  ],
+  [
+   "b56",
+   "words_solver"
+  ],
+  [
+   "b56",
+   "truth_solver"
+  ],
+  [
+   "b09",
+   "model_solver"
+  ],
+  [
+   "b09",
+   "model_rules"
+  ],
+  [
+   "b09",
+   "model_search"
+  ],
+  [
+   "b09",
+   "once_solver"
+  ],
+  [
+   "b56",
+   "model_solver"
+  ],
+  [
+   "b56",
+   "model_search"
+  ],
+  [
+   "b56",
+   "once_solver"
+  ]
+ ]
+}

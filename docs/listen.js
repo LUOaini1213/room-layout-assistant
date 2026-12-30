@@ -7,6 +7,9 @@
   const DIGIT = { 零: 0, 一: 1, 二: 2, 两: 2, 俩: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9, 半: 5 };
   const NUM = '(?:\\d+(?:\\.\\d+)?|[零一二两三四五六七八九十]+(?:点[零一二三四五六七八九]+)?)';
   const LEN = `(?:${NUM}\\s*米\\s*[\\d一二两三四五六七八九半]?(?![\\d一二三四五六七八九]*\\s*[乘xX×*])|${NUM}\\s*(?:厘米|公分|cm|CM|m|M|mm|毫米))`;
+  /* 件数：前面不能紧挨着小数点、「米」「宽」「乘」这些字，免得把「宽 3.1」「米八」听成 3 件、8 件 */
+  const MEASURE = '(?:个|张|把|台|组|套|盆|只|架|件|条)';
+  const COUNT = '(?<![\\d.点米宽长深乘xX×*零一二两三四五六七八九十])(?:\\d{1,2}|[一二两三四五六七八九十]+)';
   const NEG = '(?:不要|别|不能|不想|不可以|勿|避免|不可|不许|不)';
   let C = null, E = null;
   const has = (p, s) => new RegExp(p).test(s);
@@ -62,6 +65,8 @@
       const before = text.slice(Math.max(0, a - 14), a).split(/[，。；、,;！!]|和|跟|再/).pop();
       let size = null, t = before.match(new RegExp(`(${LEN})\\s*(?:宽|长)?\\s*(?:的|大)?\\s*(?:小|双人|单人)?$`));
       if (t) size = metres(t[1]);
+      t = before.match(/(?<![\d零一二两三四五六七八九十])米([五八])\s*(?:宽)?\s*的?$/);
+      if (t && !size) size = 1 + DIGIT[t[1]] / 10;          /* 「米八大床」就是一米八 */
       if (kind === 'bed') {
         if (size) kind = size >= 1.75 ? 'bed_king' : size >= 1.3 ? 'bed_double' : 'bed_single';
         else if ([...furn.keys()].some(isBed)) continue;
@@ -69,8 +74,9 @@
         else kind = 'bed_double';
       }
       const plain = before.replace(new RegExp(`${LEN}\\s*(?:宽|长)?\\s*的?`, 'g'), '');
-      t = plain.match(new RegExp(`(${NUM}|一对|几)\\s*(?:个|张|把|台|组|套|盆|只|架|件|条)?\\s*(?:小|大)?$`));
-      const n = !t ? 1 : t[1] === '一对' ? 2 : t[1] === '几' ? 1 : Math.trunc(number(t[1])) || 1;
+      t = plain.match(new RegExp(`(${COUNT}|一对|几)\\s*${MEASURE}?\\s*(?:单人|双人|小|大)*$`)) ||
+        text.slice(b, b + 6).match(new RegExp(`^\\s*(?:(${COUNT}|一对)\\s*${MEASURE}|(俩))`));          /* 「床头柜两个」「书架俩」 */
+      const said = t && (t[1] || t[2]), n = !t ? 1 : said === '一对' || said === '俩' ? 2 : said === '几' ? 1 : Math.trunc(number(said)) || 1;
       if (['沙发', '餐桌', '饭桌', '大床', '小床', '电视'].includes(text.slice(a, b)) && [...furn.keys()].some(k => k !== kind && E.same(k, kind))) continue;
       if (!furn.has(kind)) furn.set(kind, { type: kind, count: 1 });
       const f = furn.get(kind);
@@ -149,7 +155,7 @@
         for (const k of new Set(list.length ? list : [item])) if (furn.has(k)) out.push({ kind: 'against_wall', item: k });
       } else if (/窗(?:户|子|台)?(?:的)?(?:旁|边|下|底|前|口|跟)|(?:靠|临|挨|近)(?:着|近)?窗/.test(c)) add('near', { target: 'window' });
       else if (/进门(?:处|口|的地方|就|放|位置)|门(?:口|边|旁)(?:边|旁)?(?:放|摆|的|有|附近)|(?:靠|挨|近)(?:着|近)?门/.test(c)) add('near', { target: 'door' });
-      else if (other && /旁|边上|附近|挨|靠近|紧|边/.test(c)) add('near', { target: other });
+      else if (other && /旁|边上|附近|挨|靠近|紧|边|前面|前头|跟前/.test(c)) add('near', { target: other });
     }
     if (out.length || ms.length || has(`房|室|厅|厨|书斋|客餐|${NUM}\\s*米|平方?|门|走`, c)) return [out, item];
     return [null, item];

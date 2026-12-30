@@ -20,8 +20,10 @@ WORDS = [
     ('dining_table_4', r'(?:四人|4\s*人)?(?:位)?(?:的)?(?:餐桌|饭桌)'), ('shoe_cabinet', r'鞋柜|鞋架'),
     ('fridge', r'冰箱'), ('piano', r'钢琴'), ('plant', r'绿植|盆栽|花盆|大盆植物'), ('sofa_3', r'沙发'),
 ]
+# 件数：前面不能紧挨着小数点、「米」「宽」「乘」这些字，免得把「宽 3.1」「米八」听成 3 件、8 件
+MEASURE = r'(?:个|张|把|台|组|套|盆|只|架|件|条)'
+COUNT = r'(?<![\d.点米宽长深乘xX×*零一二两三四五六七八九十])(?:\d{1,2}|[一二两三四五六七八九十]+)'
 NEG = r'(?:不要|别|不能|不想|不可以|勿|避免|不可|不许|不)'
-SOFT = r'最好|尽量|可以的话|如果能'
 
 
 def number(s):
@@ -101,6 +103,9 @@ def listen(text):
         t = re.search(rf'({LEN})\s*(?:宽|长)?\s*(?:的|大)?\s*(?:小|双人|单人)?$', before)
         if t:
             size = metres(t.group(1))
+        t = re.search(r'(?<![\d零一二两三四五六七八九十])米([五八])\s*(?:宽)?\s*的?$', before)
+        if t and not size:                          # 「米八大床」就是一米八
+            size = 1 + DIGIT[t.group(1)] / 10
         if kind == 'bed':
             if size:
                 kind = 'bed_king' if size >= 1.75 else 'bed_double' if size >= 1.3 else 'bed_single'
@@ -113,10 +118,12 @@ def listen(text):
             if kind is None:
                 continue
         plain = re.sub(rf'{LEN}\s*(?:宽|长)?\s*的?', '', before)
-        t = re.search(rf'({NUM}|一对|几)\s*(?:个|张|把|台|组|套|盆|只|架|件|条)?\s*(?:小|大)?$', plain)
+        t = re.search(rf'({COUNT}|一对|几)\s*{MEASURE}?\s*(?:单人|双人|小|大)*$', plain) or \
+            re.match(rf'\s*(?:({COUNT}|一对)\s*{MEASURE}|(俩))', text[b:b + 6])        # 「床头柜两个」「书架俩」
         n = 1
         if t:
-            n = 2 if t.group(1) == '一对' else 1 if t.group(1) == '几' else int(number(t.group(1)) or 1)
+            said = next(x for x in t.groups() if x)
+            n = 2 if said in ('一对', '俩') else 1 if said == '几' else int(number(said) or 1)
         fam = next((k for k in furn if k != kind and C.same_kind(k, kind) and
                     text[a:b] in ('沙发', '餐桌', '饭桌', '大床', '小床', '电视')), None)
         if fam:
@@ -178,12 +185,11 @@ def _clause(c, subject, furn):
     other = next((k for _, _, k in ms[1:] if k != item), None)
     neg = bool(re.search(NEG, c))
     wall = _wall(c)
-    soft = {'soft': True} if re.search(SOFT, c) else {}
     ls = lengths(c)
 
     def add(kind, **kw):
         if kind in ('open_area', 'aisle') or item in furn:
-            out.append({'kind': kind, **({} if kind in ('open_area', 'aisle') else {'item': item}), **kw, **soft})
+            out.append({'kind': kind, **({} if kind in ('open_area', 'aisle') else {'item': item}), **kw})
 
     if re.search(r'空地|空出|留出?.{0,8}(?:空间|地方|区域|位置)|活动区|玩耍|瑜伽|垫子', c) and len(ls) >= 1:
         add('open_area', w=ls[-2] if len(ls) > 1 else ls[0], d=ls[-1])
@@ -227,12 +233,12 @@ def _clause(c, subject, furn):
         elif re.search(r'(?:靠|贴|挨|顶|抵)(?:着|住|到)?墙', c):
             for k in dict.fromkeys([k for _, _, k in ms if k in furn] or [item]):
                 if k in furn:
-                    out.append({'kind': 'against_wall', 'item': k, **soft})
+                    out.append({'kind': 'against_wall', 'item': k})
         elif re.search(r'窗(?:户|子|台)?(?:的)?(?:旁|边|下|底|前|口|跟)|(?:靠|临|挨|近)(?:着|近)?窗', c):
             add('near', target='window')
         elif re.search(r'进门(?:处|口|的地方|就|放|位置)|门(?:口|边|旁)(?:边|旁)?(?:放|摆|的|有|附近)|(?:靠|挨|近)(?:着|近)?门', c):
             add('near', target='door')
-        elif other and re.search(r'旁|边上|附近|挨|靠近|紧|边', c):
+        elif other and re.search(r'旁|边上|附近|挨|靠近|紧|边|前面|前头|跟前', c):
             add('near', target=other)
     if out or ms or re.search(rf'房|室|厅|厨|书斋|客餐|{NUM}\s*米|平方?|门|走', c):
         return out, item

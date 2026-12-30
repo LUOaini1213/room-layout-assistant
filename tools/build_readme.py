@@ -1,9 +1,11 @@
 """把 results/ 里的数写进 README.md。--check 只核对，不写。"""
 import json
 import os
+import re
 import sys
+from collections import Counter
 
-from layout.exam import METHODS
+from layout.exam import METHODS, load
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAIN = ('direct', 'model_solver', 'words_rules')
@@ -27,6 +29,52 @@ def table(s, keys):
     return '\n'.join(out)
 
 
+def pct(a, b):
+    return f'{100 * a / b:.0f}%'
+
+
+def exam_part(x):
+    """考过之后的「结果」一节。每个数都从 results/exam/ 里来。"""
+    a, b, c = (x[k] for k in MAIN)
+    n = b['questions']
+    check, miss, read_as = read('exam/recheck.json'), read('exam/misses.json')['misses'], read('exam/direct_readings.json')
+    kinds = Counter(v['kind'] for v in miss.values())
+    rows = load(os.path.join(HERE, 'results', 'exam', 'rows.jsonl'))
+    ok = {m: {r['id'] for r in rows if r['method'] == m and r['grade']['pass']} for m in ('model_solver', 'words_solver')}
+    more, less = len(ok['model_solver'] - ok['words_solver']), len(ok['words_solver'] - ok['model_solver'])
+    k, w = x['truth_solver'], x['words_solver']
+    out = [f'{n} 道考题由另一个没看过程序的 AI 助手出，程序定稿之后只考一次：\n\n' + table(x, MAIN),
+           '**怎么看这张表：**',
+           f"- 让这个小模型直接给坐标不行。{a['layouts']} 份布置里五条规矩全守住的只有 {a['all_rules']} 份，主要是叠在一起和出房间。"
+           f"不是坐标写法的误会：把同一批坐标换 {len(read_as)} 种读法重新打分，最多也只过 {max(r['passed'] for r in read_as)} 道。",
+           f"- 大模型听、求解器摆，没过的 {len(miss)} 道全是没听对（" + '、'.join(f'{q} {v} 道' for q, v in kinds.most_common()) +
+           f"），摆放没有出错。把标准答案直接交给求解器，{k['questions']} 道过了 {k['passed']} 道。",
+           '差距来自「听」还是来自「摆」，看这几个对照：\n\n' + table(x, [m for m in METHODS if m not in MAIN and m in x]),
+           f"- 听：换成关键词表少过 {b['passed'] - w['passed']} 道，大模型有用。但两边各有对方做不到的（{more} 道对 {less} 道），题不多，这个差距不算稳。",
+           f"- 摆：求解器 {b['passed']} 道，反复试着摆 {x['model_search']['passed']} 道，写死的规则 {x['model_rules']['passed']} 道，差得很少。"
+           '真正少不了的是「位置由程序算、每条规矩由程序查」，用哪种办法摆是次要的。',
+           '动手前定的线（写在 DESIGN.md），对照如下，②指大模型听、求解器摆：',
+           '| 事先定的线 | 结果 | 达到没有 |\n|---|---|---|\n'
+           f"| 求解器给出的布置，五条规矩一条不破 | {b['all_rules']} / {b['layouts']} | {yes(b['all_rules'] == b['layouts'])} |\n"
+           f"| 大模型听、求解器摆，整题通过不低于 70% | {pct(b['passed'], n)} | {yes(b['passed'] >= .7 * n)} |\n"
+           f"| 摆得下却说摆不下，不超过 10% | {b['said_impossible_wrongly']} / {b['can_fit']} | {yes(b['said_impossible_wrongly'] <= .1 * b['can_fit'])} |\n"
+           f"| 摆不下的题说对，不低于 80% | {b['said_impossible_rightly']} / {b['cannot_fit']} | {yes(b['said_impossible_rightly'] >= .8 * b['cannot_fit'])} |\n"
+           f"| 没做到的要求都要说出来 | {b['unmet']} 处没做到，说出来 {b['unmet_admitted']} 处 | {yes(b['unmet'] == b['unmet_admitted'])} |\n"
+           f"| 直接给坐标要是不比②差，就不需要求解器 | {a['passed']} 道对 {b['passed']} 道 | {'需要由程序算位置' if a['passed'] < b['passed'] else '不需要'} |\n"
+           f"| 关键词表要是差不到 10 个百分点，就不需要大模型 | 差 {100 * (b['passed'] - w['passed']) / n:.0f} 个百分点 | {'刚过线，需要' if b['passed'] - w['passed'] >= .1 * n else '不需要'} |",
+           '没达到的那条，原因是同一个：没听到的要求，它自己也不知道没做到，还会说「全做到了」。',
+           f"打分对不对也查过：考完后另写了一份检查程序（tools/recheck.py，按毫米算，不走小网格），和打分程序逐条比了 {check['judgements']} 个判断，"
+           + ('没有一处不同。' if not check['differences'] else f"有 {len(check['differences'])} 份不同，见 results/exam/recheck.json。") +
+           '标准答案由 AI 助手逐题看过，没有发现写错的；有争议的 1 条（b59 只说「过道比平常宽一些」，标准答案定成 0.80 米）去掉后重算，'
+           + ('每种做法的成绩都不变。' if check['passed_without_disputed_answers'] == check['passed_by_recheck'] else '成绩见 results/exam/recheck.json。')]
+    text = '\n\n'.join(out)
+    return re.sub(r'(\n- [^\n]+)\n\n(?=- )', r'\1\n', text)
+
+
+def yes(x):
+    return '达到' if x else '**没达到**'
+
+
 def build():
     exam, dev, mut = read('exam/summary.json'), read('dev/summary.json'), read('mutation.json')
     d = dev['methods']
@@ -34,25 +82,23 @@ def build():
     a, b, c = (x[k] for k in MAIN)
     n = a['questions']
     if exam:
-        head = (f"在 {n} 道由别人出、开发时没看过的题上，整题通过：大模型直接给坐标 {a['passed']} 道，大模型听、求解器摆 {b['passed']} 道，写死的规则 {c['passed']} 道。")
-        body = f'{n} 道考题由另一个没看过程序的 AI 助手出，程序定稿之后只考一次：\n\n' + table(x, MAIN)
-        eng = f"On {n} questions written by someone who had not seen the code, full passes were {a['passed']} (model gives coordinates), {b['passed']} (model listens, solver places) and {c['passed']} (fixed rules)."
+        head = (f"在 {n} 道由另一个 AI 助手出、开发时没看过的题上，整题通过：大模型直接给坐标 {a['passed']} 道，大模型听、求解器摆 {b['passed']} 道，写死的规则 {c['passed']} 道。")
+        body = exam_part(x)
+        eng = (f"On {n} questions written by another AI assistant that had not seen the code, full passes were {a['passed']} (model gives coordinates), {b['passed']} (model listens, solver places) and {c['passed']} (fixed rules). "
+               f"All {n - b['passed']} failures of the second approach were misheard sentences, not bad placements; a simple retry search placed almost as well as the solver ({x['model_search']['passed']}). "
+               'It does not notice requirements it failed to hear.')
     else:
         head = (f"正式考试还没考。在自己写的 {n} 句调试题上，大模型直接给坐标通过 {a['passed']} 句，大模型听、求解器摆通过 {b['passed']} 句；这些句子参与了调试，不能当成绩。")
         body = (f'正式考题由别人出，程序定稿之后才考，现在还没有成绩。下面是自己写的 {n} 句调试题，提示词、关键词表和规则都对着这些句子改过，'
                 '所以分数偏高，**不能当成绩看**：\n\n' + table(x, MAIN))
         eng = f"The held-out exam has not been taken yet. On {n} self-written debugging sentences, full passes were {a['passed']}, {b['passed']} and {c['passed']} for model-gives-coordinates, model-plus-solver and fixed rules; these were used for tuning and are not a score."
-    rest = [k for k in METHODS if k not in MAIN and k in x]
-    body += '\n\n差距来自「听」还是来自「摆」，看这几个对照：\n\n' + table(x, rest)
-    if 'model_search' in x and 'words_solver' in x:
-        body += (f"\n\n同样让大模型听，求解器摆通过 {b['passed']} 道，反复试着摆 {x['model_search']['passed']} 道，写死的规则 {x['model_rules']['passed']} 道；"
-                 f"同样让求解器摆，换成关键词听通过 {x['words_solver']['passed']} 道。")
     st = read('stress.json')
-    body += (f"\n\n句子题里的房间都不太挤，看不出求解器和反复试的差别，所以另外随机造了 {st['cases']} 间房（合成的，固定随机种子，只比摆放）："
-             f"两边都摆下的 {st['both_fit']} 间，其中求解器做到的要求更多的 {st['solver_more']} 间，反复试更多的 {st['search_more']} 间；"
-             f"只有求解器摆下的 {st['only_solver_fits']} 间，只有反复试摆下的 {st['only_search_fits']} 间；两边都没摆下的 {st['neither']} 间，这些没能证明到底是真的摆不下还是没找到。"
-             '差距不大，所以网页里用反复试是够用的。求解器多出来的好处是挤的房间多摆下几间，以及家具本身塞不进去时能给出证明。')
-    body += (f"\n\n求解器摆一间房用时的中位数是 {b['place_seconds_median']:g} 秒，最长 {b['place_seconds_max']:g} 秒（4 核笔记本，2 个线程，每次求解限时 5 秒）。")
+    body += (f"\n\n句子题里的房间不太挤，所以另外随机造了 {st['cases']} 间房（合成的，固定随机种子），只比求解器和反复试："
+             f"两边都摆下 {st['both_fit']} 间，其中求解器做到的要求更多的 {st['solver_more']} 间，反过来 {st['search_more']} 间；"
+             f"只有求解器摆下的 {st['only_solver_fits']} 间，反过来 {st['only_search_fits']} 间；两边都没摆下的 {st['neither']} 间，没能证明是真的摆不下还是没找到。"
+             '所以网页里用反复试够用；求解器多出来的好处是，家具本身塞不进去时能给出证明。')
+    body += (f"\n\n求解器摆一间房用时的中位数是 {b['place_seconds_median']:g} 秒，最长 {b['place_seconds_max']:g} 秒；大模型听一句话的中位数是 {b['model_seconds_median']:g} 秒"
+             '（4 核笔记本，求解 2 个线程、每次限时 5 秒，模型在 4 GB 显卡上，同时有别的程序在跑）。')
     m = f"改坏 {len(mut)} 处关键代码，测试抓住了 {sum(q['caught'] for q in mut)} 处（results/mutation.json）。" if mut else ''
     t = open(os.path.join(HERE, 'tools', 'README.tmpl.md'), encoding='utf-8').read()
     for k, v in (('HEADLINE', head), ('RESULT', body), ('MUTATION', m), ('ENGLISH', eng)):

@@ -1,7 +1,7 @@
 # 说一句话，摆一间房
 
 说一句「3.6 米乘 3 米的卧室，双人床床头靠墙，窗边放书桌」，程序给出一个摆得下、走得过去的家具布置，在网页里能转着看、拖一件、锁住它、重排其余的。
-正式考试还没考。在自己写的 20 句调试题上，大模型直接给坐标通过 1 句，大模型听、求解器摆通过 20 句；这些句子参与了调试，不能当成绩。
+在 60 道由另一个 AI 助手出、开发时没看过的题上，整题通过：大模型直接给坐标 2 道，大模型听、求解器摆 50 道，写死的规则 39 道。
 最大的局限：家具用的是通用尺寸，房间只能是矩形或缺一个角；句子和房间都是编出来的题，没有真人用过。
 
 ![网页截图](docs/img/page.png)
@@ -10,42 +10,66 @@
 
 ## 要回答的问题：大模型该管到哪一步
 
-摆家具有两件事：听懂人话，和把东西摆对。动手前的猜想是，大模型适合前一件，求解器适合后一件。为了知道对不对，把三种做法放在一起，用同一批句子、同一份打分程序比：
+摆家具有两件事：听懂人话，和把东西摆对。动手前的猜想是，大模型适合前一件，求解器适合后一件。为了知道对不对，把三种做法放在一起，用同一批句子、同一份打分程序比。大模型用的都是能在 4 GB 显卡上跑的 qwen3.5:4b：
 
 - 大模型直接给坐标：把房间、门窗、尺寸表和规矩都告诉它，让它一次写出每件家具放哪。
 - 大模型听，求解器摆：模型只把话变成「有哪些家具、有哪些要求」，坐标由约束求解器（OR-Tools CP-SAT）算。
 - 写死的规则：用关键词表听话，从大到小一件件放，放下就不再动。
 
-正式考题由别人出，程序定稿之后才考，现在还没有成绩。下面是自己写的 20 句调试题，提示词、关键词表和规则都对着这些句子改过，所以分数偏高，**不能当成绩看**：
+60 道考题由另一个没看过程序的 AI 助手出，程序定稿之后只考一次：
 
 | 做法 | 整题通过 | 五条规矩全守住 | 要求做到 | 摆不下时说对 | 摆得下却说摆不下 |
 |---|---|---|---|---|---|
-| 大模型直接给坐标 | 1 / 20 | 1 / 18 | 19 / 40 | 0 / 2 | 0 / 18 |
-| 大模型听，求解器摆 | 20 / 20 | 18 / 18 | 40 / 40 | 2 / 2 | 0 / 18 |
-| 写死的规则 | 16 / 20 | 16 / 16 | 37 / 40 | 2 / 2 | 2 / 18 |
+| 大模型直接给坐标 | 2 / 60 | 1 / 51 | 21 / 59 | 1 / 8 | 1 / 52 |
+| 大模型听，求解器摆 | 50 / 60 | 51 / 51 | 55 / 59 | 7 / 8 | 1 / 52 |
+| 写死的规则 | 39 / 60 | 45 / 45 | 48 / 59 | 7 / 8 | 7 / 52 |
+
+**怎么看这张表：**
+
+- 让这个小模型直接给坐标不行。51 份布置里五条规矩全守住的只有 1 份，主要是叠在一起和出房间。不是坐标写法的误会：把同一批坐标换 14 种读法重新打分，最多也只过 9 道。
+- 大模型听、求解器摆，没过的 10 道全是没听对（漏了或听错要求 4 道、认错家具 3 道、漏了尺寸 3 道），摆放没有出错。把标准答案直接交给求解器，60 道过了 60 道。
 
 差距来自「听」还是来自「摆」，看这几个对照：
 
 | 做法 | 整题通过 | 五条规矩全守住 | 要求做到 | 摆不下时说对 | 摆得下却说摆不下 |
 |---|---|---|---|---|---|
-| 关键词听，求解器摆 | 19 / 20 | 18 / 18 | 40 / 40 | 2 / 2 | 0 / 18 |
-| 大模型听，写死的规则摆 | 16 / 20 | 16 / 16 | 36 / 40 | 2 / 2 | 2 / 18 |
-| 大模型听，反复试着摆（网页那套） | 20 / 20 | 18 / 18 | 40 / 40 | 2 / 2 | 0 / 18 |
-| 大模型听（不核对漏项），求解器摆 | 16 / 20 | 18 / 18 | 35 / 40 | 2 / 2 | 0 / 18 |
-| 大模型直接给坐标，出界的替它推回屋里 | 2 / 20 | 3 / 18 | 22 / 40 | 0 / 2 | 0 / 18 |
-| 标准答案直接给求解器 | 20 / 20 | 18 / 18 | 40 / 40 | 2 / 2 | 0 / 18 |
+| 关键词听，求解器摆 | 43 / 60 | 48 / 48 | 54 / 59 | 6 / 8 | 4 / 52 |
+| 大模型听，写死的规则摆 | 47 / 60 | 47 / 47 | 50 / 59 | 8 / 8 | 5 / 52 |
+| 大模型听，反复试着摆（网页那套） | 49 / 60 | 51 / 51 | 54 / 59 | 7 / 8 | 1 / 52 |
+| 大模型听（不核对漏项），求解器摆 | 48 / 60 | 51 / 51 | 53 / 59 | 7 / 8 | 1 / 52 |
+| 大模型直接给坐标，出界的替它推回屋里 | 8 / 60 | 8 / 51 | 28 / 59 | 1 / 8 | 1 / 52 |
+| 标准答案直接给求解器 | 60 / 60 | 52 / 52 | 59 / 59 | 8 / 8 | 0 / 52 |
 
-同样让大模型听，求解器摆通过 20 道，反复试着摆 20 道，写死的规则 16 道；同样让求解器摆，换成关键词听通过 19 道。
+- 听：换成关键词表少过 7 道，大模型有用。但两边各有对方做不到的（11 道对 4 道），题不多，这个差距不算稳。
+- 摆：求解器 50 道，反复试着摆 49 道，写死的规则 47 道，差得很少。真正少不了的是「位置由程序算、每条规矩由程序查」，用哪种办法摆是次要的。
 
-句子题里的房间都不太挤，看不出求解器和反复试的差别，所以另外随机造了 80 间房（合成的，固定随机种子，只比摆放）：两边都摆下的 71 间，其中求解器做到的要求更多的 2 间，反复试更多的 0 间；只有求解器摆下的 2 间，只有反复试摆下的 0 间；两边都没摆下的 7 间，这些没能证明到底是真的摆不下还是没找到。差距不大，所以网页里用反复试是够用的。求解器多出来的好处是挤的房间多摆下几间，以及家具本身塞不进去时能给出证明。
+动手前定的线（写在 DESIGN.md），对照如下，②指大模型听、求解器摆：
 
-求解器摆一间房用时的中位数是 0.72 秒，最长 11.65 秒（4 核笔记本，2 个线程，每次求解限时 5 秒）。
+| 事先定的线 | 结果 | 达到没有 |
+|---|---|---|
+| 求解器给出的布置，五条规矩一条不破 | 51 / 51 | 达到 |
+| 大模型听、求解器摆，整题通过不低于 70% | 83% | 达到 |
+| 摆得下却说摆不下，不超过 10% | 1 / 52 | 达到 |
+| 摆不下的题说对，不低于 80% | 7 / 8 | 达到 |
+| 没做到的要求都要说出来 | 14 处没做到，说出来 8 处 | **没达到** |
+| 直接给坐标要是不比②差，就不需要求解器 | 2 道对 50 道 | 需要由程序算位置 |
+| 关键词表要是差不到 10 个百分点，就不需要大模型 | 差 12 个百分点 | 刚过线，需要 |
+
+没达到的那条，原因是同一个：没听到的要求，它自己也不知道没做到，还会说「全做到了」。
+
+打分对不对也查过：考完后另写了一份检查程序（tools/recheck.py，按毫米算，不走小网格），和打分程序逐条比了 3367 个判断，没有一处不同。标准答案由 AI 助手逐题看过，没有发现写错的；有争议的 1 条（b59 只说「过道比平常宽一些」，标准答案定成 0.80 米）去掉后重算，每种做法的成绩都不变。
+
+句子题里的房间不太挤，所以另外随机造了 80 间房（合成的，固定随机种子），只比求解器和反复试：两边都摆下 71 间，其中求解器做到的要求更多的 2 间，反过来 0 间；只有求解器摆下的 2 间，反过来 0 间；两边都没摆下的 7 间，没能证明是真的摆不下还是没找到。所以网页里用反复试够用；求解器多出来的好处是，家具本身塞不进去时能给出证明。
+
+求解器摆一间房用时的中位数是 0.4 秒，最长 8.14 秒；大模型听一句话的中位数是 5.22 秒（4 核笔记本，求解 2 个线程、每次限时 5 秒，模型在 4 GB 显卡上，同时有别的程序在跑）。
 
 ## 怎么算对
 
 五条规矩必须守：家具不重叠（连同用它时要空出来的地方）、不出房间、不挡门、不挡窗、一个 0.75 米宽的人能从门口走到每件家具跟前。用户的要求分 13 种（靠哪面墙、靠窗、对着电视、两边能下床、留一块空地……），每种都有写死的定义，见 [docs/exam-format.md](docs/exam-format.md)。
 
-0.75 米来自英国政府的住宅设计指引 Approved Document M；床、沙发、餐桌、衣柜等尺寸也来自它的家具表。查不到出处的数都标了「假设」，全部列在 [DESIGN.md](DESIGN.md)。
+「走到跟前」指踏进那块要空出的地方（至少 5 厘米），不要求整个人都站得进去。
+
+0.75 米来自英国政府的建筑法规指引 Approved Document M；床、沙发、餐桌、衣柜等尺寸也来自它的家具表。查不到出处的数都标了「假设」，全部列在 [DESIGN.md](DESIGN.md)。
 
 ## 求解器怎么摆
 
@@ -53,7 +77,7 @@
 
 摆不下时，它会换一个允许放在任意位置的模型再核一遍，核实无解才说「证明放不下」；家具塞得进、只是人走不过去的，说「没找到」。然后试着告诉你去掉哪一件就能摆下。
 
-每次布置都附一段理由，比如「床头靠东墙，因为换到北墙，『床头不在窗下』就做不到」。理由不是模型编的：程序真的把床换到别的墙重新解一次，看丢了哪条要求。
+每次布置都附一段理由，比如「床头靠东墙，因为换到北墙，『床头不在窗下』就做不到」。理由不是模型编的：程序真的把床换到别的墙重新解一次，看现在做到的要求会少哪一条。
 
 ## 网页和上面说的求解器不一样
 
@@ -66,9 +90,12 @@
 ```bash
 pip install -r requirements.txt
 python -m layout.plan "3.6 米乘 3 米的卧室，双人床，床头靠墙，窗边放书桌" --dxf room.dxf
-python -m layout.exam data/dev.jsonl --out results/dev      # 三种做法和对照一起考
+python -m layout.exam data/exam.jsonl --out results/mine     # 60 道考题，三种做法和对照一起考；大模型的回答已存在 results/llm_cache，不用再问
+python tools/recheck.py data/exam.jsonl results/exam/rows.jsonl      # 用第二份检查程序核对打分
 python -m pytest -q
 ```
+
+要重现上面表里的成绩，先换回定稿版的程序：`git checkout frozen-before-exam -- layout docs`。现在的程序考完后修过听件数的错，用关键词听的那几行会和表里不同。
 
 自己出题也可以：按 [docs/exam-format.md](docs/exam-format.md) 写一个文件，跑 `python -m layout.exam 你的题.jsonl --out 结果文件夹`，断了再跑一次会接着来。
 
@@ -76,16 +103,19 @@ python -m pytest -q
 
 ## 还没做的
 
+- 没听到的要求和尺寸，它自己不知道。下一步该做的是：把话里说过、却没用上的数字和词列出来，请用户看一眼。这是考试里失分最多的地方。
 - 没有让大模型「摆完、看检查结果、再改」反复几轮。这样做也许能缩小差距，没有试。
 - 只试了一个能在 4 GB 显卡上跑的小模型，更大的模型直接给坐标会不会好很多，不知道。
 - 不管插座、采光计算、承重、消防和风格；家具都按直角摆。
 
 ## 文件
 
-`layout/check.py` 是裁判，`layout/solve.py` 是求解器，`layout/hear.py` 管大模型听话，`layout/direct.py` 是模型直接摆，`layout/rules.py` 和 `layout/words.py` 是写死的规则。改坏 27 处关键代码，测试抓住了 27 处（results/mutation.json）。
+`layout/check.py` 是裁判，`layout/solve.py` 是求解器，`layout/hear.py` 管大模型听话，`layout/direct.py` 是模型直接摆，`layout/rules.py` 和 `layout/words.py` 是写死的规则。改坏 29 处关键代码，测试抓住了 29 处（results/mutation.json）。
 
-作者 Wenjie Luo（GitHub LUOaini1213），MIT 许可。代码在 AI 编程助手协助下写成；调试题和标准答案由 AI 助手编写。立体画面用 three.js（MIT 许可，见 docs/vendor）。
+作者 Wenjie Luo（GitHub LUOaini1213），MIT 许可。代码在 AI 编程助手协助下写成；调试题、考题和标准答案都由 AI 助手编写，还没有真人核过。考题、出题说明和参考摆法在 data/ 里。
+
+成绩是定稿版（本地标签 frozen-before-exam）考出来的。考完之后修过几处小错，列在 DESIGN.md 末尾，没有拿修过的版本重新算成绩。立体画面用 three.js（MIT 许可，见 docs/vendor）。
 
 ## Summary in English
 
-Say one Chinese sentence about a room and get a furniture layout that fits and can be walked through, shown in a 3D page that works offline. The project asks how far a language model should go: give coordinates itself, or only turn the sentence into requirements and let a constraint solver place the furniture. The held-out exam has not been taken yet. On 20 self-written debugging sentences, full passes were 1, 20 and 16 for model-gives-coordinates, model-plus-solver and fixed rules; these were used for tuning and are not a score. Clearances and many furniture sizes come from the UK Approved Document M; the rest are marked as assumptions in DESIGN.md. Generic furniture sizes, rectangular rooms with at most one cut corner, and no real users so far.
+Say one Chinese sentence about a room and get a furniture layout that fits and can be walked through, shown in a 3D page that works offline. The project asks how far a language model should go: give coordinates itself, or only turn the sentence into requirements and let a constraint solver place the furniture. On 60 questions written by another AI assistant that had not seen the code, full passes were 2 (model gives coordinates), 50 (model listens, solver places) and 39 (fixed rules). All 10 failures of the second approach were misheard sentences, not bad placements; a simple retry search placed almost as well as the solver (49). It does not notice requirements it failed to hear. Clearances and many furniture sizes come from the UK Approved Document M; the rest are marked as assumptions in DESIGN.md. Generic furniture sizes, rectangular rooms with at most one cut corner, and no real users so far.

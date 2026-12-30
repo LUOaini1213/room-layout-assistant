@@ -62,7 +62,8 @@ def test_same_verdicts_on_hand_made_cases():
 
 @node
 def test_same_ears(dev):
-    texts = [q['text'] for q in dev] + ['一米八的床，床头别靠窗，两边都能下床，配一对床头柜放床两边', '360x300 的书房，电脑桌对着窗，书柜靠进门右手边的墙，别太素']
+    from layout.exam import load
+    texts = [q['text'] for q in dev + load(os.path.join(HERE, 'data', 'exam.jsonl'))] + ['一米八的床，床头别靠窗，两边都能下床，配一对床头柜放床两边', '360x300 的书房，电脑桌对着窗，书柜靠进门右手边的墙，别太素']
     room = dev[0]['room']
     got = run([{'do': 'listen', 'room': room, 'text': t} for t in texts])
     for t, g in zip(texts, got):

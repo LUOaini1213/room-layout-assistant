@@ -23,6 +23,18 @@ def test_counts_and_sizes():
     assert got['furniture'] == [{'type': 'bed_king', 'count': 1}, {'type': 'nightstand', 'count': 2}, {'type': 'desk', 'count': 1, 'w': 1.4}]
 
 
+@pytest.mark.parametrize('text,kind,n', [
+    ('主卧5米乘3米6，米八大床', 'bed_king', 1), ('长4.2宽3.1 一米五的床', 'bed_double', 1), ('3.3乘2.7 一米二宽的单人床', 'bed_single', 1),
+    ('书桌一张，书架俩', 'bookshelf', 2), ('大床，床头柜两个', 'nightstand', 2), ('两张单人小床', 'bed_single', 2), ('3 把扶手椅', 'armchair', 3)])
+def test_room_numbers_are_not_counts(text, kind, n):
+    got = {f['type']: f['count'] for f in words.listen(text)['furniture']}
+    assert got[kind] == n
+
+
+def test_in_front_of_the_sofa_is_a_request():
+    assert words.listen('三人沙发，茶几放沙发前面')['wishes'] == [{'kind': 'near', 'item': 'coffee_table', 'target': 'sofa_3'}]
+
+
 def test_unknown_words_are_reported():
     assert words.listen('放一张书桌，气氛浪漫一点')['unsupported'] == ['气氛浪漫一点']
 

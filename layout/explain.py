@@ -64,11 +64,15 @@ def main_item(items):
 
 
 def why_here(room, items, wishes, seconds=2):
-    """主要那件为什么放这边：逐面墙换过去重解，记下丢了哪些要求。"""
+    """主要那件为什么放这边：逐面墙换过去重解，记下丢了哪些要求。
+
+    只拿现在做到的那几条去比；本来就没做到的不参加，免得求解器拿它去换别的，把理由说错。
+    """
     from .solve import _try
     i = main_item(items)
     me = items[i]
-    base = [wish_ok(room, items, w) for w in wishes]
+    kept = [w for w in wishes if wish_ok(room, items, w)]
+    walk = max([C.WALK] + [w['min'] for w in kept if w['kind'] == 'aisle'])
     cands = [places(room, it) for it in items]
     found = {}
     for back in C.WALLS:
@@ -80,13 +84,19 @@ def why_here(room, items, wishes, seconds=2):
             continue
         trial = list(cands)
         trial[i] = mine
-        state, got = _try(room, items, wishes, C.WALK, seconds, comfort_on=False, cands=trial)
+        state, got = _try(room, items, kept, walk, seconds, comfort_on=False, cands=trial)
         if not got:
             found[back] = ('unknown' if state == 'timeout' else 'no_fit', [])
             continue
         out = [p.dict() for p in got]
-        lost = [w for w, ok in zip(wishes, base) if ok and not wish_ok(room, out, w)]
-        found[back] = ('same' if not lost else 'lost' if state == 'best' else 'maybe', lost)
+        lost = [w for w in kept if not wish_ok(room, out, w)]
+        how = 'same' if not lost else 'lost' if state == 'best' else 'maybe'
+        if how == 'lost' and len(kept) > 1:        # 单独留这一条能不能做到：能，就只是要少做到几条，不是这条做不到
+            alone = _try(room, items, lost[:1], walk, seconds, comfort_on=False, cands=trial)
+            if not (alone[1] is None and alone[0] == 'none' or
+                    alone[0] == 'best' and not wish_ok(room, [p.dict() for p in alone[1]], lost[0])):
+                how = 'fewer'
+        found[back] = (how, lost)
     return i, found
 
 
@@ -113,6 +123,8 @@ def why_text(room, items, wishes):
             bits.append(f'换到{w}，别的家具就摆不开')
         elif how == 'lost':
             bits.append(f"换到{w}，「{wish_text(lost[0])}」就做不到")
+        elif how == 'fewer':
+            bits.append(f"换到{w}，就要少做到 {len(lost)} 条，比如「{wish_text(lost[0])}」")
         elif how in ('maybe', 'unknown'):       # 限时内没证明的，不说死
             bits.append(f'换到{w}，没试出' + (f'能保住「{wish_text(lost[0])}」的摆法' if lost else '能摆下的办法'))
         elif how == 'same':
@@ -158,7 +170,8 @@ def explain(room, spec, out, why=True):
         if out.get('drop') and out['proof'] != 'greedy':
             lines.append(f"去掉{out['drop']}，其余的就能摆下。")
         elif out['proof'] not in ('greedy', 'empty'):
-            lines.append('只去掉一件还不够，得再少放几件或者换小一号的。')
+            one = sum(f.get('count') or 1 for f in spec['furniture']) == 1
+            lines.append('得换小一号的。' if one else '只去掉一件还不够，得再少放几件或者换小一号的。')
     else:
         done = out['done']
         n = sum(done)
