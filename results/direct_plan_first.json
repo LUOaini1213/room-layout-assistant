@@ -1,0 +1,148 @@
+{
+ "what": "①的另一种提示：先让模型写出每件家具占哪一段（plan），再写坐标。只在 20 句调试题上试过，没有采用。",
+ "questions": 20,
+ "passed": 2,
+ "all_rules": 1,
+ "rows": [
+  {
+   "id": "d01",
+   "passed": true,
+   "said": "ok",
+   "seconds": 9.54,
+   "rules_kept": 5
+  },
+  {
+   "id": "d02",
+   "passed": false,
+   "said": "ok",
+   "seconds": 16.46,
+   "rules_kept": 2
+  },
+  {
+   "id": "d03",
+   "passed": false,
+   "said": "ok",
+   "seconds": 18.91,
+   "rules_kept": 3
+  },
+  {
+   "id": "d04",
+   "passed": false,
+   "said": "ok",
+   "seconds": 17.41,
+   "rules_kept": 3
+  },
+  {
+   "id": "d05",
+   "passed": false,
+   "said": "ok",
+   "seconds": 16.51,
+   "rules_kept": 1
+  },
+  {
+   "id": "d06",
+   "passed": false,
+   "said": "ok",
+   "seconds": 14.13,
+   "rules_kept": 1
+  },
+  {
+   "id": "d07",
+   "passed": false,
+   "said": "ok",
+   "seconds": 10.6,
+   "rules_kept": null
+  },
+  {
+   "id": "d08",
+   "passed": true,
+   "said": "impossible",
+   "seconds": 25.37,
+   "rules_kept": null
+  },
+  {
+   "id": "d09",
+   "passed": false,
+   "said": "broken",
+   "seconds": 28.22,
+   "rules_kept": 0
+  },
+  {
+   "id": "d10",
+   "passed": false,
+   "said": "broken",
+   "seconds": 28.98,
+   "rules_kept": 0
+  },
+  {
+   "id": "d11",
+   "passed": false,
+   "said": "ok",
+   "seconds": 17.64,
+   "rules_kept": 1
+  },
+  {
+   "id": "d12",
+   "passed": false,
+   "said": "ok",
+   "seconds": 14.5,
+   "rules_kept": 1
+  },
+  {
+   "id": "d13",
+   "passed": false,
+   "said": "ok",
+   "seconds": 10.66,
+   "rules_kept": 4
+  },
+  {
+   "id": "d14",
+   "passed": false,
+   "said": "ok",
+   "seconds": 18.92,
+   "rules_kept": 1
+  },
+  {
+   "id": "d15",
+   "passed": false,
+   "said": "ok",
+   "seconds": 17.27,
+   "rules_kept": 3
+  },
+  {
+   "id": "d16",
+   "passed": false,
+   "said": "ok",
+   "seconds": 20.25,
+   "rules_kept": 2
+  },
+  {
+   "id": "d17",
+   "passed": false,
+   "said": "ok",
+   "seconds": 22.2,
+   "rules_kept": 4
+  },
+  {
+   "id": "d18",
+   "passed": false,
+   "said": "ok",
+   "seconds": 16.86,
+   "rules_kept": 4
+  },
+  {
+   "id": "d19",
+   "passed": false,
+   "said": "ok",
+   "seconds": 11.55,
+   "rules_kept": 3
+  },
+  {
+   "id": "d20",
+   "passed": false,
+   "said": "ok",
+   "seconds": 16.46,
+   "rules_kept": 3
+  }
+ ]
+}

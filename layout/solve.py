@@ -310,12 +310,12 @@ def thin(tab, start):
     return out
 
 
-def find_start(tab, walk, seconds, enough):
+def find_start(tab, walk, seconds, enough, seed=7):
     """找一个走得开的起点：换着顺序一件件放，放很多遍，记下做到要求最多的一次。
 
     返回 (做到几条, 每件的候选编号)。enough 条就提前停。求解器从这里往上改进，所以不会比它差。
     """
-    rnd, t0, best = np.random.default_rng(7), time.time(), None
+    rnd, t0, best = np.random.default_rng(seed), time.time(), None
     n = len(tab.items)
     area = np.array([it['w'] * it['d'] for it in tab.items])
     base = [c.copy() for c in tab.comfort]
@@ -336,7 +336,7 @@ def find_start(tab, walk, seconds, enough):
                 links += [(i, j, 100, tab.wish_pair(k, i, j)) for j in same(tab.items, w.get('target')) if j != i]
     tries = 0
     while time.time() - t0 < seconds and tries < 1500:
-        heat = 0 if not tries else rnd.uniform(.3, 1)
+        heat = 0 if not tries and seed == 7 else rnd.uniform(.3, 1)
         order = np.argsort(-area * (1 + heat * rnd.uniform(-1.5, 1.5, n)))
         tries += 1
         put = {}
@@ -426,26 +426,38 @@ def _try(room, items, wishes, walk, seconds, comfort_on=True, cands=None):
     if any(not c for c in cands):
         return 'none', None
     tab = Tables(room, items, wishes, cands)
-    state, got, _ = Model(tab, None, comfort_on).run(seconds)
-    if got is None:
-        return state, None
-    if not hard(room, [p.dict() for p in got], walk)['walk']:
-        return state, got
+    real = [w for w in wishes if w['kind'] != 'aisle']
 
     def met(ps):
         out = [p.dict() for p in ps]
-        return sum(wish_ok(room, out, w) for w in wishes if w['kind'] != 'aisle')
-    most = met(got)                               # 不管走路时能做到几条，这是上限
-    start = find_start(tab, walk, seconds * 0.8, most)
-    first = start and [cs[k] for cs, k in zip(cands, start[1])]
-    if start and start[0] >= most and not comfort_on:
-        return 'ok', first
-    rows = thin(tab, start and start[1])
-    state, got, _ = Model(tab, C.u(walk), comfort_on, 5, rows).run(seconds / 2 if start and start[0] >= most else seconds, first)
+        return sum(wish_ok(room, out, w) for w in real)
+
+    def pick(start):
+        return start and [cs[k] for cs, k in zip(cands, start[1])]
+    start = find_start(tab, walk, seconds * 0.5, len(real))        # 先找个能用的给求解器垫底，全做到就提前停
+    if start and start[0] == len(real) and not comfort_on:
+        return 'ok', pick(start)
+    state, got, _ = Model(tab, None, comfort_on).run(seconds, pick(start))
+    if state == 'none':
+        return state, None
     if got and not hard(room, [p.dict() for p in got], walk)['walk'] and (not start or met(got) >= start[0]):
-        return 'ok', got
+        return state, got
+    most = met(got) if got else len(real)         # 不管走路时能做到几条，这是上限
+    sure = state == 'best' and not comfort_on     # 上限是证明过的：够到它就是最好
+
+    def tag(n):
+        return 'best' if sure and n >= most else 'ok'
+    if not start or start[0] < most:
+        more = find_start(tab, walk, seconds * 0.5, most, seed=11)
+        start = more if more and (not start or more[0] > start[0]) else start
+    if start and start[0] >= most and not comfort_on:
+        return tag(start[0]), pick(start)
+    state, got, _ = Model(tab, C.u(walk), comfort_on, 5, thin(tab, start and start[1])).run(
+        seconds / 2 if start and start[0] >= most else seconds, pick(start))
+    if got and not hard(room, [p.dict() for p in got], walk)['walk'] and (not start or met(got) >= start[0]):
+        return tag(met(got)), got
     if start:
-        return 'ok', first
+        return tag(start[0]), pick(start)
     state, got, _ = Model(tab, C.u(walk), comfort_on, 3).run(seconds)
     if got:
         return 'ok', got

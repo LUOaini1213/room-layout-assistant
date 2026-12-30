@@ -48,7 +48,7 @@ PROOF = {
     'wall': '靠墙的摆法里没有一种能放下。',
     'walk': '家具能放进去，但人走不到每件跟前。',
     'timeout': '规定时间内没找到能放下的摆法。',
-    'greedy': '按固定规则一件件放，到这一件放不下了（不代表真的没办法）。',
+    'greedy': '按固定规则一件件放，放到{drop}时没地方了（不代表真的没办法）。',
     'search': '换着顺序试了几百次都没放下（不代表真的没办法）。',
     'empty': '没听出来要放什么家具。',
 }
@@ -80,24 +80,30 @@ def why_here(room, items, wishes, seconds=2):
             continue
         trial = list(cands)
         trial[i] = mine
-        state, got = _try(room, C.expand([]) or items, wishes, C.WALK, seconds, comfort_on=False, cands=trial)
+        state, got = _try(room, items, wishes, C.WALK, seconds, comfort_on=False, cands=trial)
         if not got:
             found[back] = ('unknown' if state == 'timeout' else 'no_fit', [])
             continue
         out = [p.dict() for p in got]
         lost = [w for w, ok in zip(wishes, base) if ok and not wish_ok(room, out, w)]
-        found[back] = ('lost' if lost else 'same', lost)
+        found[back] = ('same' if not lost else 'lost' if state == 'best' else 'maybe', lost)
     return i, found
 
 
 def why_text(room, items, wishes):
-    i, found = why_here(room, items, wishes)
+    i = main_item(items)
     me = items[i]
     part = '床头' if me['type'] in C.BEDS else '背面' if me['type'] not in C.NO_BACK else ''
     at = room.wall_gap(_rect(me), me['back'])[0] <= 1
     where = f"{me['label']}{part}靠{C.WALL_CN[me['back']]}" if at else f"{me['label']}没有靠墙，朝{C.DIR_CN[_opp(me['back'])]}"
+    for w in wishes:                           # 用户自己指定了哪面墙，就不用再找理由
+        walls = w.get('wall')
+        if w['kind'] == 'against_wall' and walls and walls != 'any' and (isinstance(walls, str) or len(walls) == 1) \
+                and C.same_kind(w['item'], me['type']) and wish_ok(room, items, w):
+            return f'{where}，是照你说的放的。'
     if me['type'] in C.NO_BACK:
         return f"{me['label']}放在离门、离墙都留得出椅子位置的地方。"
+    _, found = why_here(room, items, wishes)
     bits, same = [], []
     for back, (how, lost) in found.items():
         w = C.WALL_CN[back]
@@ -107,6 +113,8 @@ def why_text(room, items, wishes):
             bits.append(f'换到{w}，别的家具就摆不开')
         elif how == 'lost':
             bits.append(f"换到{w}，「{wish_text(lost[0])}」就做不到")
+        elif how in ('maybe', 'unknown'):       # 限时内没证明的，不说死
+            bits.append(f'换到{w}，没试出' + (f'能保住「{wish_text(lost[0])}」的摆法' if lost else '能摆下的办法'))
         elif how == 'same':
             same.append(w)
     text = where
@@ -127,15 +135,15 @@ def why_not(room, items, wishes, w):
         return '清单里没有这件家具'
     state, got = _try(room, items, [w], C.WALK, 3, comfort_on=False)
     if not got or not wish_ok(room, [p.dict() for p in got], w):
-        return '这些家具都要放的话，怎么摆都做不到这一条' if state != 'timeout' else '规定时间内没找到能做到的摆法'
+        return '这些家具都要放的话，怎么摆都做不到这一条' if state in ('best', 'none') else '规定时间内没找到能做到的摆法'
     # 能单独做到：找出是哪一条和它顶上了
     for v in wishes:
         if v is w or v['kind'] == 'aisle':
             continue
-        got = _try(room, items, [w, v], C.WALK, 3, comfort_on=False)[1]
+        state, got = _try(room, items, [w, v], C.WALK, 3, comfort_on=False)
         if got and not all(wish_ok(room, [p.dict() for p in got], x) for x in (w, v)):
-            return f'和「{wish_text(v)}」不能同时做到'
-    return '和其他几条加在一起不能同时做到'
+            return f'和「{wish_text(v)}」不能同时做到' if state == 'best' else f'没试出能和「{wish_text(v)}」同时做到的摆法'
+    return '和其他几条加在一起时没能做到'
 
 
 def explain(room, spec, out, why=True):
@@ -144,7 +152,7 @@ def explain(room, spec, out, why=True):
     wishes = spec['wishes']
     lines = []
     if out['status'] == 'impossible':
-        lines.append('摆不下。' + PROOF.get(out['proof'], ''))
+        lines.append('摆不下。' + PROOF.get(out['proof'], '').format(drop=out.get('drop')))
         for x in out.get('alone') or []:
             lines.append(f'{x}单独放进来都不行，它比这间房能用的地方还大。')
         if out.get('drop') and out['proof'] != 'greedy':

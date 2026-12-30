@@ -9,7 +9,7 @@ from layout.check import RULES, hard, wish_ok
 from layout.places import places
 from layout.room import Room
 from layout.rules import arrange_greedy, clash
-from layout.solve import anywhere_infeasible, arrange
+from layout.solve import Model, Tables, anywhere_infeasible, arrange
 
 
 def brute(room, items, wishes):
@@ -44,6 +44,23 @@ def test_matches_brute_force(room, types, wishes):
     want = brute(r, C.expand([{'type': t} for t in types]), wishes)
     got = arrange(r, [{'type': t} for t in types], wishes)
     assert (sum(got['done']) if got['status'] == 'ok' else None) == want
+
+
+# 要求和「舒服」对着干：书桌平时喜欢靠窗、离门近，这里偏要它离窗远、离门远
+AGAINST = ({'w': 3.0, 'd': 3.0, 'doors': [{'wall': 'S', 'offset': 0.1, 'width': 0.8}], 'windows': [{'wall': 'W', 'offset': 1.2, 'width': 1.2}]},
+           ['desk', 'chest'], [{'kind': 'far', 'item': 'desk', 'target': 'window'}, {'kind': 'far', 'item': 'desk', 'target': 'door'},
+                               {'kind': 'not_against_wall', 'item': 'chest', 'wall': 'S'}])
+
+
+@pytest.mark.parametrize('room,types,wishes', SMALL + [AGAINST])
+def test_solver_alone_reaches_the_best_count(room, types, wishes):
+    """不给起点、不管走路，求解器自己也要做到穷举得出的最多条数。"""
+    r = Room(room)
+    items = C.expand([{'type': t} for t in types])
+    cands = [places(r, it) for it in items]
+    most = max(sum(wish_ok(r, [p.dict(), q.dict()], w) for w in wishes) for p in cands[0] for q in cands[1] if not clash(p, q))
+    state, got, _ = Model(Tables(r, items, wishes, cands)).run(10)
+    assert state == 'best' and sum(wish_ok(r, [p.dict() for p in got], w) for w in wishes) == most
 
 
 def test_debug_questions_with_true_requirements(dev):

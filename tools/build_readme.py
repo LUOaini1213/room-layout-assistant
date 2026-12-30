@@ -39,11 +39,19 @@ def build():
         eng = f"On {n} questions written by someone who had not seen the code, full passes were {a['passed']} (model gives coordinates), {b['passed']} (model listens, solver places) and {c['passed']} (fixed rules)."
     else:
         head = (f"正式考试还没考。在自己写的 {n} 句调试题上，大模型直接给坐标通过 {a['passed']} 句，大模型听、求解器摆通过 {b['passed']} 句；这些句子参与了调试，不能当成绩。")
-        body = (f'正式考题由别人出，程序定稿之后才考，现在还没有成绩。下面是自己写的 {n} 句调试题，写死的规则和关键词表就是对着这些句子调的，'
-                '所以它们的分数偏高，**不能当成绩看**：\n\n' + table(x, MAIN))
+        body = (f'正式考题由别人出，程序定稿之后才考，现在还没有成绩。下面是自己写的 {n} 句调试题，提示词、关键词表和规则都对着这些句子改过，'
+                '所以分数偏高，**不能当成绩看**：\n\n' + table(x, MAIN))
         eng = f"The held-out exam has not been taken yet. On {n} self-written debugging sentences, full passes were {a['passed']}, {b['passed']} and {c['passed']} for model-gives-coordinates, model-plus-solver and fixed rules; these were used for tuning and are not a score."
     rest = [k for k in METHODS if k not in MAIN and k in x]
     body += '\n\n差距来自「听」还是来自「摆」，看这几个对照：\n\n' + table(x, rest)
+    if 'model_search' in x and 'words_solver' in x:
+        body += (f"\n\n同样让大模型听，求解器摆通过 {b['passed']} 道，反复试着摆 {x['model_search']['passed']} 道，写死的规则 {x['model_rules']['passed']} 道；"
+                 f"同样让求解器摆，换成关键词听通过 {x['words_solver']['passed']} 道。")
+    st = read('stress.json')
+    body += (f"\n\n句子题里的房间都不太挤，看不出求解器和反复试的差别，所以另外随机造了 {st['cases']} 间房（合成的，固定随机种子，只比摆放）："
+             f"两边都摆下的 {st['both_fit']} 间，其中求解器做到的要求更多的 {st['solver_more']} 间，反复试更多的 {st['search_more']} 间；"
+             f"只有求解器摆下的 {st['only_solver_fits']} 间，只有反复试摆下的 {st['only_search_fits']} 间；两边都没摆下的 {st['neither']} 间，这些没能证明到底是真的摆不下还是没找到。"
+             '差距不大，所以网页里用反复试是够用的。求解器多出来的好处是挤的房间多摆下几间，以及家具本身塞不进去时能给出证明。')
     body += (f"\n\n求解器摆一间房用时的中位数是 {b['place_seconds_median']:g} 秒，最长 {b['place_seconds_max']:g} 秒（4 核笔记本，2 个线程，每次求解限时 5 秒）。")
     m = f"改坏 {len(mut)} 处关键代码，测试抓住了 {sum(q['caught'] for q in mut)} 处（results/mutation.json）。" if mut else ''
     t = open(os.path.join(HERE, 'tools', 'README.tmpl.md'), encoding='utf-8').read()

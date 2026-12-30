@@ -145,7 +145,7 @@
       const arc = new T.EllipseCurve(0, 0, w, w, 0, Math.PI / 2).getPoints(20).map(q => new T.Vector3(q.x, .02, -q.y));
       const ln = new T.Line(new T.BufferGeometry().setFromPoints(arc), new T.LineBasicMaterial({ color: 0x1c5d99 }));
       ln.position.copy(leaf.position); ln.rotation.y = leaf.rotation.y;
-      if (o.wall === 'N' && inw > 0 || o.wall === 'E' && inw > 0) ln.scale.x = -1;
+      if (o.wall === 'N' || o.wall === 'W') ln.scale.x = -1;
       if (inw > 0) world.add(ln);
     }
     sun.position.set(6 * Math.sin(orbit.a - .5), 9, 6 * Math.cos(orbit.a - .5));
@@ -181,7 +181,7 @@
     const s = Math.max((W + 1) / w, (D + 1) / h) / 2;
     Object.assign(cam2, { left: -w * s, right: w * s, top: h * s, bottom: -h * s }); cam2.position.set(0, 20, 0); cam2.up.set(0, 0, -1); cam2.lookAt(0, 0, 0); cam2.updateProjectionMatrix();
     const v = 38 * Math.PI / 360, hv = Math.atan(Math.tan(v) * w / h);
-    orbit.r = Math.hypot(W, D) / 2 * .98 / Math.tan(Math.min(v, hv)) + .9;
+    orbit.r = Math.hypot(W, D) / 2 * (w < h ? 1.12 : .98) / Math.tan(Math.min(v, hv)) + .9;
   }
   function draw() { if (gl && !dirty) { dirty = true; requestAnimationFrame(paint); } }
   function paint() {
@@ -189,7 +189,7 @@
     const c = orbit, cam = flat ? cam2 : cam3;
     if (!flat) { cam3.position.set(c.r * Math.sin(c.b) * Math.sin(c.a), c.r * Math.cos(c.b), c.r * Math.sin(c.b) * Math.cos(c.a)); cam3.lookAt(0, .45, 0); }
     for (const g of walls) { const u = g.userData; g.visible = flat || (cam3.position.x - u.x) * u.out[0] + (cam3.position.z - u.z) * u.out[1] < .2; }
-    plan.visible = flat;
+    plan.visible = flat; sun.castShadow = !flat;
     gl.render(scene, cam);
     labels.textContent = '';
     const put = (x, y, z, text, cls) => { const v = new T.Vector3(x, y, z).project(cam), s = el('span', cls, text); s.style.left = (v.x + 1) * 50 + '%'; s.style.top = (1 - v.y) * 50 + '%'; labels.append(s); };
@@ -292,12 +292,14 @@
     let i = -1; for (const f of order) if (i < 0) i = items.findIndex(p => f(p.type) && !CATALOG.no_back.includes(p.type));
     if (i < 0) return [];
     const me = items[i], r = E.rect(me), part = CATALOG.beds.includes(me.type) ? '床头' : '背面', bits = [], same = [];
+    const asked = S.wishes.find((w, k) => S.done[k] && w.kind === 'against_wall' && w.wall && w.wall !== 'any' && E.pick(items, w.item).includes(i) && [].concat(w.wall).length === 1);
+    if (asked) return [`${me.label}${part}靠${WALL_CN[me.back]}，是照你说的放的。`];
     const bare = items.map(({ x, y, back, ...o }) => o);
     for (const b of E.WALLS) if (b !== me.back) {
       const got = E.arrange(S.room, bare, S.wishes, { ms: 160, only: { i, back: b }, keep: keep(i) });
       if (!got) { bits.push(`换到${WALL_CN[b]}没试出摆法`); continue; }
       const lost = S.wishes.find((w, k) => S.done[k] && !got.done[k]);
-      if (lost) bits.push(`换到${WALL_CN[b]}，「${E.wishText(lost, itemName(lost))}」就做不到`); else same.push(WALL_CN[b]);
+      if (lost) bits.push(`换到${WALL_CN[b]}，没试出能保住「${E.wishText(lost, itemName(lost))}」的摆法`); else same.push(WALL_CN[b]);
     }
     const at = S.room.wallGap(r, me.back)[0] <= 1 ? `靠${WALL_CN[me.back]}` : `朝${E.DIR[E.OPP[me.back]]}`;
     return [`${me.label}${part}${at}` + (bits.length ? '，因为' + bits.join('；') : '') + (same.length ? (bits.length ? '；' : '。') + `靠${same.join('、')}也行，这里选了更顺手的一种` : '') + '。'];

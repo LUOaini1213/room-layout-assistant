@@ -1,6 +1,7 @@
 {
  "questions": "dev.jsonl",
  "questions_sha256": "d031246c8873bc8951c84a32d9664b37af026fe68ad7723a227c2b59c81c7f29",
+ "check_these": [],
  "methods": {
   "direct": {
    "questions": 20,
@@ -29,10 +30,10 @@
   },
   "model_solver": {
    "questions": 20,
-   "passed": 19,
+   "passed": 20,
    "can_fit": 18,
    "layouts": 18,
-   "furniture_right": 17,
+   "furniture_right": 18,
    "rule_overlap": 18,
    "rule_inside": 18,
    "rule_door": 18,
@@ -40,8 +41,8 @@
    "rule_walk": 18,
    "all_rules": 18,
    "wishes": 40,
-   "wishes_met": 39,
-   "unmet": 2,
+   "wishes_met": 40,
+   "unmet": 1,
    "unmet_admitted": 1,
    "said_impossible_wrongly": 0,
    "cannot_fit": 2,
@@ -49,8 +50,8 @@
    "unsupported": 2,
    "unsupported_said": 2,
    "model_seconds_median": 5.88,
-   "place_seconds_median": 0.43,
-   "place_seconds_max": 9.17
+   "place_seconds_median": 0.72,
+   "place_seconds_max": 11.65
   },
   "words_rules": {
    "questions": 20,
@@ -75,7 +76,7 @@
    "unsupported_said": 2,
    "model_seconds_median": 0.0,
    "place_seconds_median": 0.08,
-   "place_seconds_max": 0.51
+   "place_seconds_max": 0.52
   },
   "words_solver": {
    "questions": 20,
@@ -99,15 +100,15 @@
    "unsupported": 2,
    "unsupported_said": 2,
    "model_seconds_median": 0.0,
-   "place_seconds_median": 0.65,
-   "place_seconds_max": 7.23
+   "place_seconds_median": 0.69,
+   "place_seconds_max": 7.36
   },
   "model_rules": {
    "questions": 20,
-   "passed": 15,
+   "passed": 16,
    "can_fit": 18,
    "layouts": 16,
-   "furniture_right": 15,
+   "furniture_right": 16,
    "rule_overlap": 16,
    "rule_inside": 16,
    "rule_door": 16,
@@ -115,9 +116,9 @@
    "rule_walk": 16,
    "all_rules": 16,
    "wishes": 40,
-   "wishes_met": 35,
-   "unmet": 3,
-   "unmet_admitted": 3,
+   "wishes_met": 36,
+   "unmet": 2,
+   "unmet_admitted": 2,
    "said_impossible_wrongly": 2,
    "cannot_fit": 2,
    "said_impossible_rightly": 2,
@@ -125,14 +126,14 @@
    "unsupported_said": 2,
    "model_seconds_median": 5.88,
    "place_seconds_median": 0.08,
-   "place_seconds_max": 0.49
+   "place_seconds_max": 0.5
   },
   "model_search": {
    "questions": 20,
-   "passed": 19,
+   "passed": 20,
    "can_fit": 18,
    "layouts": 18,
-   "furniture_right": 17,
+   "furniture_right": 18,
    "rule_overlap": 18,
    "rule_inside": 18,
    "rule_door": 18,
@@ -140,8 +141,8 @@
    "rule_walk": 18,
    "all_rules": 18,
    "wishes": 40,
-   "wishes_met": 39,
-   "unmet": 2,
+   "wishes_met": 40,
+   "unmet": 1,
    "unmet_admitted": 1,
    "said_impossible_wrongly": 0,
    "cannot_fit": 2,
@@ -150,7 +151,7 @@
    "unsupported_said": 2,
    "model_seconds_median": 5.88,
    "place_seconds_median": 0.29,
-   "place_seconds_max": 1.85
+   "place_seconds_max": 1.79
   },
   "once_solver": {
    "questions": 20,
@@ -174,8 +175,33 @@
    "unsupported": 2,
    "unsupported_said": 2,
    "model_seconds_median": 5.21,
-   "place_seconds_median": 0.45,
-   "place_seconds_max": 9.14
+   "place_seconds_median": 0.57,
+   "place_seconds_max": 11.7
+  },
+  "direct_pushed": {
+   "questions": 20,
+   "passed": 2,
+   "can_fit": 18,
+   "layouts": 18,
+   "furniture_right": 16,
+   "rule_overlap": 4,
+   "rule_inside": 18,
+   "rule_door": 13,
+   "rule_window": 16,
+   "rule_walk": 13,
+   "all_rules": 3,
+   "wishes": 40,
+   "wishes_met": 22,
+   "unmet": 19,
+   "unmet_admitted": 1,
+   "said_impossible_wrongly": 0,
+   "cannot_fit": 2,
+   "said_impossible_rightly": 0,
+   "unsupported": 0,
+   "unsupported_said": 0,
+   "model_seconds_median": 8.57,
+   "place_seconds_median": 0.0,
+   "place_seconds_max": 0
   },
   "truth_solver": {
    "questions": 20,
@@ -199,8 +225,8 @@
    "unsupported": 2,
    "unsupported_said": 0,
    "model_seconds_median": 0.0,
-   "place_seconds_median": 0.62,
-   "place_seconds_max": 7.16
+   "place_seconds_median": 0.68,
+   "place_seconds_max": 7.24
   }
  }
 }

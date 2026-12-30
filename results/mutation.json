@@ -81,13 +81,13 @@
   "file": "layout/solve.py",
   "change": "求解器躲着要求走",
   "caught": true,
-  "by": "test_debug_questions_with_true_requirements"
+  "by": "test_solver_alone_reaches_the_best_count[room3-types3-wishes3]"
  },
  {
   "file": "layout/solve.py",
   "change": "锁住的家具也会动",
-  "caught": false,
-  "by": null
+  "caught": true,
+  "by": "test_kept_item_does_not_move"
  },
  {
   "file": "layout/solve.py",
@@ -108,6 +108,12 @@
   "by": "test_gaps_point_out_what_the_model_missed"
  },
  {
+  "file": "layout/hear.py",
+  "change": "模型一直漏的家具不补",
+  "caught": true,
+  "by": "test_forgotten_furniture_is_filled_in"
+ },
+ {
   "file": "layout/words.py",
   "change": "1米8 听成 1 米",
   "caught": true,
@@ -126,6 +132,12 @@
   "by": "test_grading"
  },
  {
+  "file": "layout/explain.py",
+  "change": "理由不核对就说",
+  "caught": true,
+  "by": "test_a_wall_that_works_too_is_not_called_impossible"
+ },
+ {
   "file": "layout/export.py",
   "change": "图纸比例差十倍",
   "caught": true,
@@ -140,8 +152,8 @@
  {
   "file": "docs/engine.js",
   "change": "网页把床尾当床头",
-  "caught": false,
-  "by": null
+  "caught": true,
+  "by": "test_same_verdicts_on_hand_made_cases"
  },
  {
   "file": "docs/listen.js",

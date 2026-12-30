@@ -1,6 +1,6 @@
 """故意改坏关键代码，看测试会不会变红。结果写 results/mutation.json。
 
-在临时文件夹里改，不动仓里的文件。用法：python tools/mutate.py [从第几处开始]
+在临时文件夹里改，不动仓里的文件。用法：python tools/mutate.py [从第几处开始 [到第几处之前]]
 """
 import json
 import os
@@ -22,9 +22,9 @@ CHANGES = [
     ('layout/room.py', "not (self.notch and hit(r, self.notch))", "True", '家具可以摆进凹角'),
     ('layout/room.py', "left = {'S': 'W', 'N': 'E', 'W': 'N', 'E': 'S'}[door]", "left = {'S': 'E', 'N': 'W', 'W': 'S', 'E': 'N'}[door]", '左右手弄反'),
     ('layout/catalog.py', "return int(math.ceil(metres / CELL - 1e-6))", "return int(math.floor(metres / CELL + 1e-6)) - 1", '家具算小 5 厘米'),
-    ('layout/solve.py', "for z in zone[i]:", "for z in []:", '求解器不管使用空间'),
-    ('layout/solve.py', "if not hard(room, [p.dict() for p in got], walk)['walk']:", "if True:", '求解器不管走路'),
-    ('layout/solve.py', "self.obj.append(WISH * s)", "self.obj.append(-WISH * s)", '求解器躲着要求走'),
+    ('layout/solve.py', "for z in self.zone[i]:", "for z in []:", '求解器不管使用空间'),
+    ('layout/solve.py', "if got and not hard(room, [p.dict() for p in got], walk)['walk'] and (not start or met(got) >= start[0]):\n        return state, got", "if got:\n        return state, got", '求解器不管走路'),
+    ('layout/solve.py', "self.obj.append(WISH * self._wish(n, w))", "self.obj.append(-WISH * self._wish(n, w))", '求解器躲着要求走'),
     ('layout/solve.py', "or (p.r == rect(keep[i]) and", "or (p.back in 'NSEW' and", '锁住的家具也会动'),
     ('layout/solve.py', "return s.Solve(m) == cp_model.INFEASIBLE", "return True", '一律说「证明摆不下」'),
     ('layout/hear.py', "        if any(abs(v * k - x) < 0.011 for k in (1, .01, .001)):", "        if True:", '模型编的尺寸照收'),
@@ -33,6 +33,7 @@ CHANGES = [
     ('layout/words.py', "extra = 0 if not tail else", "extra = 0 if tail else", '1米8 听成 1 米'),
     ('layout/exam.py', "missing, extra = furniture_diff(must['furniture'], items)", "missing, extra = [], []", '打分不看家具对不对'),
     ('layout/exam.py', "g['pass'] = out['status'] == 'impossible'", "g['pass'] = True", '摆不下的题一律给过'),
+    ('layout/explain.py', "if ok and not wish_ok(room, out, w)]", "if ok]", '理由不核对就说'),
     ('layout/export.py', "mm = C.CELL * 1000", "mm = C.CELL * 100", '图纸比例差十倍'),
     ('docs/engine.js', "hit(a, bodies[j])", "false", '网页不查重叠'),
     ('docs/engine.js', "if (back === 'N') s[3] -= cut;", "if (back === 'N') s[1] += cut;", '网页把床尾当床头'),
@@ -41,11 +42,14 @@ CHANGES = [
 
 
 def main():
+    for name, old, _, _ in CHANGES:                    # 先确认每一处都还找得到
+        assert old in open(os.path.join(HERE, name), encoding='utf-8').read(), (name, old)
     path = os.path.join(HERE, 'results', 'mutation.json')
     start = int(sys.argv[1]) if len(sys.argv) > 1 else 0
     out = json.load(open(path, encoding='utf-8')) if start and os.path.exists(path) else []
-    out = out[:start]
-    for i, (name, old, new, note) in enumerate(CHANGES[start:], start):
+    stop = int(sys.argv[2]) if len(sys.argv) > 2 else len(CHANGES)
+    rest, out = out[stop:], out[:start]                # 只补跑中间几处时，后面的结果留着
+    for i, (name, old, new, note) in enumerate(CHANGES[start:stop], start):
         tmp = tempfile.mkdtemp(prefix='rla_mut_')
         try:
             work = os.path.join(tmp, 'r')
@@ -63,9 +67,9 @@ def main():
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
         with open(path, 'w', encoding='utf-8', newline='\n') as f:
-            json.dump(out, f, ensure_ascii=False, indent=1)
+            json.dump(out + rest, f, ensure_ascii=False, indent=1)
         print(i, out[-1]['change'], '被抓住' if out[-1]['caught'] else '漏了', out[-1]['by'], flush=True)
-    print(sum(x['caught'] for x in out), '/', len(CHANGES))
+    print(sum(x['caught'] for x in out + rest), '/', len(CHANGES))
 
 
 if __name__ == '__main__':
