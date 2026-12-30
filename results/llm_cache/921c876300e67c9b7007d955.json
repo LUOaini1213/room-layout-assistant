@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"bed_king\",\"count\":1}],\"wishes\":[{\"kind\":\"against_wall\",\"item\":\"bed_king\"},{\"kind\":\"sides_free\",\"item\":\"bed_king\",\"n\":2,\"value\":0.6}],\"unsupported\":[\"四米乘三米三的卧室\"]}",
+ "seconds": 4.27,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1118,
+ "output_tokens": 63,
+ "user": "话：四米乘三米三的卧室，放张一米八的床，床头靠墙，两边都要能下床"
+}

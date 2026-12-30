@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"bed_single\",\"count\":1}],\"wishes\":[{\"kind\":\"sides_free\",\"item\":\"bed_single\",\"value\":0.9},{\"kind\":\"not_against_wall\",\"item\":\"bed_single\",\"wall\":\"door_wall\"}],\"unsupported\":[\"奶奶要搬来住，屋子 350 乘 300 公分，门口千万别堵\"]}",
+ "seconds": 4.72,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1126,
+ "output_tokens": 79,
+ "user": "话：奶奶要搬来住，屋子350乘300公分，单人床就行，床边留90公分好停轮椅，门口千万别堵"
+}

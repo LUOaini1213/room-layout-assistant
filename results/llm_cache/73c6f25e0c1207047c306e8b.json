@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"dining_table_6\",\"count\":1,\"w\":2.4,\"d\":1.2}],\"wishes\":[],\"unsupported\":[\"餐厅 2 米 6 乘 2 米 2\"]}",
+ "seconds": 4.04,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1122,
+ "output_tokens": 52,
+ "user": "话：餐厅2米6乘2米2，想放张2米4乘1米2的六人大餐桌，两边都要坐人"
+}

@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"bed_single\",\"count\":2},{\"type\":\"nightstand\",\"count\":1}],\"wishes\":[{\"kind\":\"against_wall\",\"item\":\"bed_single\"}],\"unsupported\":[\"次卧 9 平方，两个女儿住\"]}",
+ "seconds": 4.03,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1116,
+ "output_tokens": 51,
+ "user": "话：次卧9平方，两个女儿住，两张单人小床，再给一个床头柜摆床头边上"
+}

@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"bed_double\",\"count\":1},{\"type\":\"crib\",\"count\":1}],\"wishes\":[{\"kind\":\"near\",\"item\":\"crib\",\"target\":\"bed_double\"}],\"unsupported\":[\"宝宝刚出生\",\"房间 3.6*3.3\",\"晚上好喂奶\"]}",
+ "seconds": 4.53,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1120,
+ "output_tokens": 62,
+ "user": "话：宝宝刚出生，房间3.6*3.3，双人床旁边挨着放个婴儿床，晚上好喂奶"
+}

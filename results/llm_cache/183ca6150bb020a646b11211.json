@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"bed_double\",\"count\":3},{\"type\":\"wardrobe\",\"count\":1}],\"wishes\":[],\"unsupported\":[\"8 平米出头的房间，住六个人，要三张一米五的床，帮忙排排\"]}",
+ "seconds": 4.27,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1119,
+ "output_tokens": 53,
+ "user": "话：8平米出头的房间，住六个人，要三张一米五的床，再加一个衣柜，帮忙排排"
+}

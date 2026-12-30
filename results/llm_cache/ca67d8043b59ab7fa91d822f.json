@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"sofa_3\",\"count\":1},{\"type\":\"coffee_table\",\"count\":1},{\"type\":\"tv_stand\",\"count\":1}],\"wishes\":[],\"unsupported\":[\"三人沙法、茶几、电视贵，客厅 3 米 8 乘 3 米 2\"]}",
+ "seconds": 4.77,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1128,
+ "output_tokens": 66,
+ "user": "话：三人沙法、茶几、电视贵，客厅3米8乘3米2，沙发对着电视，茶几离沙发40公分左右，腿伸得开"
+}

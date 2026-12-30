@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"bed_king\",\"count\":1}],\"wishes\":[{\"kind\":\"sides_free\",\"item\":\"bed_king\",\"value\":0.9},{\"kind\":\"open_area\",\"value\":3,\"value2\":2.6}],\"unsupported\":[\"老人坐轮椅\"]}",
+ "seconds": 4.51,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1121,
+ "output_tokens": 60,
+ "user": "话：老人坐轮椅，房间3米乘2米6，一米八的床，床两边都得留90公分让轮椅过"
+}

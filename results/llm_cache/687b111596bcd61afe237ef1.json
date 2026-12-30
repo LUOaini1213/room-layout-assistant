@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"bed_double\",\"count\":1}],\"wishes\":[{\"kind\":\"against_wall\",\"item\":\"bed_double\",\"wall\":\"W\"},{\"kind\":\"centered\",\"item\":\"bed_double\"},{\"kind\":\"sides_free\",\"item\":\"bed_double\",\"n\":2,\"value\":0.7}],\"unsupported\":[\"卧室长 4 米宽 3 米\"]}",
+ "seconds": 4.87,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1119,
+ "output_tokens": 78,
+ "user": "话：卧室长4米宽3米，双人床，床头靠西墙而且要居中，两边起码各留70公分"
+}

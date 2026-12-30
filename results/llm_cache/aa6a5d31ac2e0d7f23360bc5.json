@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"bed_double\",\"count\":1,\"w\":1.5},{\"type\":\"wardrobe\",\"count\":1}],\"wishes\":[{\"kind\":\"against_wall\",\"item\":\"bed_double\",\"wall\":\"window_wall\"},{\"kind\":\"not_under_window\",\"item\":\"bed_double\"}],\"unsupported\":[\"房间 3 米 8 乘 3 米 4\"]}",
+ "seconds": 5.35,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1126,
+ "output_tokens": 78,
+ "user": "话：一米五的床，床头要靠窗户那面墙，但是老人说床头不能在窗户底下，房间3米8乘3米4，再加个衣柜"
+}

@@ -1,0 +1,8 @@
+{
+ "text": "{\n  \"fits\": true,\n  \"items\": [\n    {\n      \"type\": \"bed_single\",\n      \"back\": \"N\",\n      \"x\": 0.15,\n      \"y\": 1.45\n    },\n    {\n      \"type\": \"desk\",\n      \"back\": \"S\",\n      \"x\": 2.0,\n      \"y\": 0.75\n    },\n    {\n      \"type\": \"bookshelf\",\n      \"back\": \"N\",\n      \"x\": 1.3,\n      \"y\": 1.45\n    }\n  ],\n  \"not_done\": []\n}",
+ "seconds": 6.68,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1193,
+ "output_tokens": 157,
+ "user": "房间东西 2.7 米，南北 2.4 米（x 从 0 到 2.7，y 从 0 到 2.4）。门在南墙，x 从 0.1 到 0.9，往屋里开。窗在北墙，x 从 0.8 到 2，窗台高 0.9。\n话：小孩书房，2米7乘2米4，书桌一张，书架俩"
+}

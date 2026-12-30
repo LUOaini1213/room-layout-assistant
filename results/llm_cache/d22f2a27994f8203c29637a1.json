@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"bed_double\",\"count\":1,\"w\":1.5},{\"type\":\"wardrobe\",\"count\":1},{\"type\":\"desk\",\"count\":1}],\"wishes\":[{\"kind\":\"against_wall\",\"item\":\"bed_double\",\"wall\":\"N\"},{\"kind\":\"against_wall\",\"item\":\"wardrobe\",\"wall\":\"E\"},{\"kind\":\"near\",\"item\":\"desk\",\"target\":\"window\"}],\"unsupported\":[\"朝南的房间，3 米 5 乘 3 米 2\"]}",
+ "seconds": 5.64,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1126,
+ "output_tokens": 101,
+ "user": "话：朝南的房间，3米5乘3米2，一米五的床，床头靠北墙，衣柜靠东墙，书桌放南边窗户底下"
+}

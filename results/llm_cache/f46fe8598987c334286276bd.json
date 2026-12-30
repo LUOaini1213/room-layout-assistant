@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"bed_king\",\"count\":1},{\"type\":\"desk\",\"count\":1},{\"type\":\"wardrobe\",\"count\":1}],\"wishes\":[],\"unsupported\":[\"2 米 2 乘 2 米的小房间\"]}",
+ "seconds": 3.99,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1117,
+ "output_tokens": 53,
+ "user": "话：2米2乘2米的小房间，想放张一米八的大床，再放个书桌和衣柜"
+}

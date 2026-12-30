@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"crib\",\"count\":1},{\"type\":\"chest\",\"count\":1},{\"type\":\"armchair\",\"count\":1}],\"wishes\":[{\"kind\":\"far\",\"item\":\"crib\",\"target\":\"window\"},{\"kind\":\"near\",\"item\":\"armchair\",\"target\":\"chest\"}],\"unsupported\":[\"婴儿房，8 平米\"]}",
+ "seconds": 4.6,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1121,
+ "output_tokens": 71,
+ "user": "话：婴儿房，8平米，婴尔床离窗户远一点，放个斗柜，再放一把喂奶坐的扶手椅"
+}

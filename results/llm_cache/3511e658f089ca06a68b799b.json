@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"bed_double\",\"count\":1,\"w\":1.8,\"d\":2}],\"wishes\":[],\"unsupported\":[\"一个过道改的小间，5 米长 1 米 7 宽\"]}",
+ "seconds": 4.28,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1119,
+ "output_tokens": 50,
+ "user": "话：一个过道改的小间，5米长1米7宽，想摆张一米八乘两米的双人床"
+}

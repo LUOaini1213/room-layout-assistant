@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"sofa_2\",\"count\":1},{\"type\":\"tv_stand\",\"count\":1}],\"wishes\":[{\"kind\":\"facing\",\"item\":\"sofa_2\",\"target\":\"tv_stand\"},{\"kind\":\"against_wall\",\"item\":\"sofa_2\",\"wall\":\"N\"},{\"kind\":\"against_wall\",\"item\":\"tv_stand\",\"wall\":\"N\"}],\"unsupported\":[\"客厅 4 米 4 乘 3 米 6\"]}",
+ "seconds": 5.51,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1119,
+ "output_tokens": 95,
+ "user": "话：双人沙发正对着电视柜，沙发跟电视柜都要靠北墙摆，客厅4米4乘3米6"
+}

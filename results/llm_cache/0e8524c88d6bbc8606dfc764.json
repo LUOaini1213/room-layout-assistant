@@ -1,0 +1,8 @@
+{
+ "text": "{\n  \"fits\": true,\n  \"items\": [\n    {\n      \"type\": \"bed_king\",\n      \"back\": \"N\",\n      \"x\": 0.25,\n      \"y\": 3.4\n    },\n    {\n      \"type\": \"nightstand\",\n      \"back\": \"E\",\n      \"x\": 1.95,\n      \"y\": 3.4\n    }\n  ],\n  \"not_done\": []\n}",
+ "seconds": 5.6,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1204,
+ "output_tokens": 114,
+ "user": "房间东西 3.4 米，南北 3.4 米（x 从 0 到 3.4，y 从 0 到 3.4）。门在南墙，x 从 0.2 到 1.1，往屋里开。窗在东墙，y 从 0.9 到 2.4，窗台高 0.9。\n话：卧室三米四见方，一米八的床，床头靠门对面那面墙，床边配一个床头柜"
+}

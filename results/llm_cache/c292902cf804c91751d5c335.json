@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"sofa_2\",\"count\":1},{\"type\":\"tv_stand\",\"count\":1},{\"type\":\"plant\",\"count\":1}],\"wishes\":[{\"kind\":\"facing\",\"item\":\"sofa_2\",\"target\":\"tv_stand\"},{\"kind\":\"in_corner\",\"item\":\"plant\"}],\"unsupported\":[\"你好呀在吗，顺便问下明天下不下雨？客厅 4 米乘 3 米 5，别挡门口\"]}",
+ "seconds": 5.19,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1130,
+ "output_tokens": 96,
+ "user": "话：你好呀在吗，顺便问下明天下不下雨？客厅4米乘3米5，两人沙发对着电视柜，角落放盆大绿植，别挡门口"
+}

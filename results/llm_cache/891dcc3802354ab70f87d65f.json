@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"bed_double\",\"count\":1},{\"type\":\"wardrobe\",\"count\":1},{\"type\":\"dresser\",\"count\":1}],\"wishes\":[],\"unsupported\":[\"卧室 13 平多一点，缺了一个角\"]}",
+ "seconds": 4.01,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1118,
+ "output_tokens": 51,
+ "user": "话：卧室13平多一点，缺了一个角，双人床，衣柜，梳妆台，梳妆台想放窗户边上"
+}

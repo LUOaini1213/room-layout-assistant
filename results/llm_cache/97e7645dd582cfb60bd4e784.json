@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"desk\",\"count\":1},{\"type\":\"bookshelf\",\"count\":2}],\"wishes\":[],\"unsupported\":[\"小孩书房\",\"2 米 7 乘 2 米 4\"]}",
+ "seconds": 4.0,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1110,
+ "output_tokens": 46,
+ "user": "话：小孩书房，2米7乘2米4，书桌一张，书架俩"
+}

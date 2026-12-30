@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"bed_double\",\"count\":1},{\"type\":\"wardrobe\",\"count\":1}],\"wishes\":[],\"unsupported\":[\"12 平左右的主卧，看着清爽点\"]}",
+ "seconds": 3.73,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1112,
+ "output_tokens": 42,
+ "user": "话：12平左右的主卧，双人床，衣柜，别的不要，看着清爽点"
+}

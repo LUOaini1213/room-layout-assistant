@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"wardrobe\",\"count\":1},{\"type\":\"bed_double\",\"count\":1}],\"wishes\":[{\"kind\":\"near\",\"item\":\"wardrobe\",\"target\":\"door\"},{\"kind\":\"far\",\"item\":\"wardrobe\",\"target\":\"door\",\"value\":2}],\"unsupported\":[\"房间 3 米 8 乘 3 米\"]}",
+ "seconds": 4.89,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1129,
+ "output_tokens": 74,
+ "user": "话：房间3米8乘3米，衣柜就放门边上顺手，可我又不想一进门就挨着衣柜，得离门两米以上，双人床随便放"
+}

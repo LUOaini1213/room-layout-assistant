@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"bed_double\",\"count\":1},{\"type\":\"wardrobe\",\"count\":1}],\"wishes\":[{\"kind\":\"open_area\",\"value\":0.9,\"value2\":3.6},{\"kind\":\"not_against_wall\",\"item\":\"bed_double\",\"wall\":\"any\"}],\"unsupported\":[\"我妈坐轮椅，卧室 4 米 2 乘 3 米 6\"]}",
+ "seconds": 5.11,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1125,
+ "output_tokens": 84,
+ "user": "话：我妈坐轮椅，卧室4米2乘3米6，床要1米5的，加一个衣柜，过道怎么也得有90公分"
+}

@@ -1,0 +1,8 @@
+{
+ "text": "{\n  \"fits\": true,\n  \"items\": [\n    {\n      \"type\": \"dining_table_4\",\n      \"back\": \"N\",\n      \"x\": 0.75,\n      \"y\": 2.8\n    },\n    {\n      \"type\": \"storage\",\n      \"back\": \"S\",\n      \"x\": 0.75,\n      \"y\": 0\n    }\n  ],\n  \"not_done\": []\n}",
+ "seconds": 5.42,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1181,
+ "output_tokens": 114,
+ "user": "房间东西 3 米，南北 2.8 米（x 从 0 到 3，y 从 0 到 2.8）。门在西墙，y 从 0.2 到 1.1，推拉门。没有窗。\n话：餐厅3米乘2米8，没窗，放张四个人吃饭的桌子，再靠墙来个储物柜，椅子要拉得开"
+}

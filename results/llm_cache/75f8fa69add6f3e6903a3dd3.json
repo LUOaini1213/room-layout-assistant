@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"bed_single\",\"count\":1},{\"type\":\"desk\",\"count\":1},{\"type\":\"wardrobe\",\"count\":1},{\"type\":\"fridge\",\"count\":1}],\"wishes\":[],\"unsupported\":[\"出租屋 10 平，能走人就行\"]}",
+ "seconds": 4.34,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1115,
+ "output_tokens": 60,
+ "user": "话：出租屋 10平 单人床 写字抬 衣柜 冰箱 能走人就行"
+}

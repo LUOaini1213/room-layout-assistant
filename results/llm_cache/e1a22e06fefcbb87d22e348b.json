@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"bed_single\",\"count\":1},{\"type\":\"desk\",\"count\":1}],\"wishes\":[{\"kind\":\"open_area\",\"value\":2.8,\"value2\":2.6}],\"unsupported\":[\"小次卧\"]}",
+ "seconds": 4.06,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1121,
+ "output_tokens": 51,
+ "user": "话：小次卧，2米8乘2米6，一张单人床加个书桌就行，坐书桌那儿要能对着窗户"
+}

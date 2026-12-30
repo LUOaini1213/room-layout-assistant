@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"bed_double\",\"count\":1},{\"type\":\"sofa_2\",\"count\":1},{\"type\":\"desk\",\"count\":1},{\"type\":\"dining_table_2\",\"count\":1}],\"wishes\":[],\"unsupported\":[\"单身公寓就一间，25 平，想要北欧风\"]}",
+ "seconds": 4.89,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1128,
+ "output_tokens": 66,
+ "user": "话：单身公寓就一间，25平，双人床、两个人坐的沙发、书桌、两人吃饭的小餐桌都要，床离门远点，想要北欧风"
+}

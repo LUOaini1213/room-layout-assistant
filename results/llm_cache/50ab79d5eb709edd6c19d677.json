@@ -1,0 +1,8 @@
+{
+ "text": "{\n  \"fits\": true,\n  \"items\": [\n    {\n      \"type\": \"bed_single\",\n      \"back\": \"N\",\n      \"x\": 0.5,\n      \"y\": 1.25\n    },\n    {\n      \"type\": \"bed_single\",\n      \"back\": \"N\",\n      \"x\": 2.0,\n      \"y\": 1.25\n    },\n    {\n      \"type\": \"nightstand\",\n      \"back\": \"S\",\n      \"x\": 0.875,\n      \"y\": 2.45\n    }\n  ],\n  \"not_done\": []\n}",
+ "seconds": 6.6,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1193,
+ "output_tokens": 159,
+ "user": "房间东西 3 米，南北 3 米（x 从 0 到 3，y 从 0 到 3）。门在南墙，x 从 0.1 到 0.9，往屋里开。窗在北墙，x 从 0.9 到 2.1，窗台高 0.9。\n话：次卧9平方，两个女儿住，两张单人小床，再给一个床头柜摆床头边上"
+}

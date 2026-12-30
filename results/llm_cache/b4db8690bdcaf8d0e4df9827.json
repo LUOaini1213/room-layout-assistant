@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"desk\",\"count\":1},{\"type\":\"bookshelf\",\"count\":1},{\"type\":\"armchair\",\"count\":1}],\"wishes\":[{\"kind\":\"near\",\"item\":\"desk\",\"target\":\"window\"},{\"kind\":\"against_wall\",\"item\":\"bookshelf\"}],\"unsupported\":[\"书房 9 平\"]}",
+ "seconds": 4.64,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1118,
+ "output_tokens": 66,
+ "user": "话：书房9平，窗护边放书卓，书架贴墙，还要一把能窝着看书的单人沙发"
+}

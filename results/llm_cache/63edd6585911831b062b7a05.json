@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"bed_double\",\"count\":1}],\"wishes\":[{\"kind\":\"in_corner\",\"item\":\"bed_double\"},{\"kind\":\"sides_free\",\"item\":\"bed_double\",\"n\":2,\"value\":0.6}],\"unsupported\":[\"房间 3 米 9 乘 3 米 3\"]}",
+ "seconds": 4.62,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1121,
+ "output_tokens": 68,
+ "user": "话：一米五的床塞到墙角里省地方，然后床两边都要能下人，房间3米9乘3米3"
+}

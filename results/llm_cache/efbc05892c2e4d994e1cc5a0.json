@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"sofa_3\",\"count\":1},{\"type\":\"tv_stand\",\"count\":1},{\"type\":\"piano\",\"count\":1}],\"wishes\":[{\"kind\":\"facing\",\"item\":\"sofa_3\",\"target\":\"tv_stand\"},{\"kind\":\"near\",\"item\":\"coffee_table\",\"target\":\"sofa_3\"},{\"kind\":\"far\",\"item\":\"piano\",\"target\":\"window\"}],\"unsupported\":[\"客厅是 4 米 5 乘 3 米 8\"]}",
+ "seconds": 5.74,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1127,
+ "output_tokens": 104,
+ "user": "话：客厅是4米5乘3米8，三人沙发对着电视柜，茶几摆沙发跟前，还有台立式钢琴，离窗户远点别晒着"
+}

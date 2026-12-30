@@ -1,0 +1,8 @@
+{
+ "text": "{\n  \"fits\": true,\n  \"items\": [\n    {\n      \"type\": \"bed_double\",\n      \"back\": \"W\",\n      \"x\": 1.25,\n      \"y\": 3\n    }\n  ],\n  \"not_done\": []\n}",
+ "seconds": 4.15,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1194,
+ "output_tokens": 68,
+ "user": "房间东西 4 米，南北 3 米（x 从 0 到 4，y 从 0 到 3）。门在南墙，x 从 3 到 3.8，往屋里开。窗在东墙，y 从 1.2 到 2.6，窗台高 0.9。\n话：卧室长4米宽3米，双人床，床头靠西墙而且要居中，两边起码各留70公分"
+}

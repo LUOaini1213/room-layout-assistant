@@ -1,0 +1,8 @@
+{
+ "text": "{\n  \"fits\": true,\n  \"items\": [\n    {\n      \"type\": \"bed_king\",\n      \"back\": \"N\",\n      \"x\": 0.75,\n      \"y\": 2.85\n    },\n    {\n      \"type\": \"nightstand\",\n      \"back\": \"N\",\n      \"x\": 0.15,\n      \"y\": 2.85\n    },\n    {\n      \"type\": \"nightstand\",\n      \"back\": \"N\",\n      \"x\": 3.45,\n      \"y\": 2.85\n    },\n    {\n      \"type\": \"wardrobe\",\n      \"back\": \"W\",\n      \"x\": 0.15,\n      \"y\": 0.6\n    },\n    {\n      \"type\": \"dresser\",\n      \"back\": \"N\",\n      \"x\": 3.45,\n      \"y\": 2.85\n    }\n  ],\n  \"not_done\": []\n}",
+ "seconds": 9.11,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1209,
+ "output_tokens": 247,
+ "user": "房间东西 5 米，南北 3.6 米（x 从 0 到 5，y 从 0 到 3.6）。门在南墙，x 从 0.2 到 1.1，往屋里开。窗在北墙，x 从 1.5 到 3.5，窗台高 0.9。\n话：主卧5米乘3米6，米八大床，床两边一边一个床头柜，大衣柜要两米的，梳妆台一个，衣柜不要挡着窗户"
+}

@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"bed_single\",\"count\":1},{\"type\":\"wardrobe\",\"count\":1}],\"wishes\":[],\"unsupported\":[\"老人房\",\"3 米 8 乘 3 米 2\",\"老人用轮倚\",\"屋里得空出一块一米五见方的地方给他掉头\"]}",
+ "seconds": 4.87,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1129,
+ "output_tokens": 65,
+ "user": "话：老人房，3米8乘3米2，老人用轮倚，屋里得空出一块一米五见方的地方给他掉头，家具就单人床和一个衣柜"
+}

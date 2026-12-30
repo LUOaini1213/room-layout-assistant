@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"bed_double\",\"count\":1}],\"wishes\":[{\"kind\":\"far\",\"item\":\"bed_double\",\"target\":\"window\"}],\"unsupported\":[\"我喜欢晒太阳，不过床一定要离窗远远的，那边漏风。房间 4 米乘 3 米 2\"]}",
+ "seconds": 4.45,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1122,
+ "output_tokens": 61,
+ "user": "话：双人床要紧挨着窗户，我喜欢晒太阳，不过床一定要离窗远远的，那边漏风。房间4米乘3米2"
+}

@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"bed_king\",\"count\":1},{\"type\":\"nightstand\",\"count\":2}],\"wishes\":[{\"kind\":\"against_wall\",\"item\":\"bed_king\"},{\"kind\":\"beside_head\",\"item\":\"nightstand\",\"target\":\"bed_king\"}],\"unsupported\":[\"我身高一米八三体重一百六，住 6 楼 602。卧室 3 米 9 乘 3 米 3，预算八千块\"]}",
+ "seconds": 6.0,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1138,
+ "output_tokens": 99,
+ "user": "话：我身高一米八三体重一百六，住6楼602。卧室3米9乘3米3，一米八的床，床头靠墙，床头柜两个一边一个，预算八千块"
+}

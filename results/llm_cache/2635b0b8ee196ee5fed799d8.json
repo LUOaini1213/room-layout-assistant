@@ -1,0 +1,8 @@
+{
+ "text": "{\n  \"fits\": true,\n  \"items\": [\n    {\n      \"type\": \"bed_single\",\n      \"back\": \"W\",\n      \"x\": 0.75,\n      \"y\": 3.6\n    },\n    {\n      \"type\": \"bed_single\",\n      \"back\": \"W\",\n      \"x\": 2.4,\n      \"y\": 3.6\n    },\n    {\n      \"type\": \"nightstand\",\n      \"back\": \"E\",\n      \"x\": 0.75,\n      \"y\": 2.85\n    },\n    {\n      \"type\": \"coffee_table\",\n      \"back\": \"N\",\n      \"x\": 1.6,\n      \"y\": 3.15\n    }\n  ],\n  \"not_done\": []\n}",
+ "seconds": 7.95,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1214,
+ "output_tokens": 200,
+ "user": "房间东西 4.5 米，南北 3.6 米（x 从 0 到 4.5，y 从 0 到 3.6）。门在南墙，x 从 3.4 到 4.3，往屋里开。窗在东墙，y 从 0.9 到 2.7，窗台高 0.9。\n话：民宿标间，4米5乘3米6，两张一米二宽的单人床，床头都靠西墙，一个床头柜放床头旁边，再来张小圆桌"
+}

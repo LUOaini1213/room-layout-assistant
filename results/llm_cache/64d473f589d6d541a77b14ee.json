@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"bed_double\",\"count\":1,\"w\":1.5},{\"type\":\"wardrobe\",\"count\":1},{\"type\":\"desk\",\"count\":1}],\"wishes\":[{\"kind\":\"not_facing_door\",\"item\":\"bed_double\"},{\"kind\":\"against_wall\",\"item\":\"wardrobe\",\"wall\":\"left_of_door\"}],\"unsupported\":[\"房间长 4.2 宽 3.1\"]}",
+ "seconds": 4.94,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1129,
+ "output_tokens": 85,
+ "user": "话：帮我排一下卧室 床别对着门 长4.2宽3.1 一米五的床 衣柜放进门左手边那面墙 书桌一个"
+}

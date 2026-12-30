@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"desk\",\"count\":1},{\"type\":\"bookshelf\",\"count\":1},{\"type\":\"other\",\"count\":1,\"w\":0.6,\"d\":0.5}],\"wishes\":[{\"kind\":\"near\",\"item\":\"desk\",\"target\":\"window\"},{\"kind\":\"open_area\",\"value\":0.6,\"value2\":0.5}],\"unsupported\":[\"我家猫叫年糕，六斤半，老爱趴窗台上\"]}",
+ "seconds": 5.25,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1140,
+ "output_tokens": 94,
+ "user": "话：我家猫叫年糕，六斤半，老爱趴窗台上。书房3米2乘2米8，书桌放窗边，书架一个，再摆个猫爬架，60公分乘50公分"
+}

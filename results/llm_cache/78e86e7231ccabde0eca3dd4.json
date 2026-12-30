@@ -1,0 +1,8 @@
+{
+ "text": "{\n  \"fits\": true,\n  \"items\": [\n    {\n      \"type\": \"bed_single\",\n      \"back\": \"N\",\n      \"x\": 0.75,\n      \"y\": 1.45\n    },\n    {\n      \"type\": \"shoe_cabinet\",\n      \"back\": \"W\",\n      \"x\": 0.35,\n      \"y\": 0.45\n    }\n  ],\n  \"not_done\": []\n}",
+ "seconds": 5.72,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1206,
+ "output_tokens": 118,
+ "user": "房间东西 5.2 米，南北 2.4 米（x 从 0 到 5.2，y 从 0 到 2.4）。门在西墙，y 从 0.1 到 0.9，往屋里开。窗在东墙，y 从 0.6 到 1.8，窗台高 0.9。\n话：长条形的卧室，5米2乘2米4，单人床放最里头离门远远的，门口搁个鞋柜"
+}

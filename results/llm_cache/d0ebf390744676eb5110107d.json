@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"desk\",\"count\":1},{\"type\":\"bed_double\",\"count\":1}],\"wishes\":[{\"kind\":\"not_under_window\",\"item\":\"desk\"},{\"kind\":\"far\",\"item\":\"bed_double\",\"target\":\"window\"}],\"unsupported\":[\"怕冷\",\"房间长 3 米 9 宽 3 米\"]}",
+ "seconds": 4.68,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1122,
+ "output_tokens": 70,
+ "user": "话：想在窗户底下摆书桌，床离窗远点，怕冷，床是双人的。房间长3米9宽3米"
+}

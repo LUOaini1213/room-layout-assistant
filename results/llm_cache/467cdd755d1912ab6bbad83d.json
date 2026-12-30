@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"bed_king\",\"count\":1},{\"type\":\"nightstand\",\"count\":1}],\"wishes\":[{\"kind\":\"against_wall\",\"item\":\"bed_king\",\"wall\":\"opposite_door\"},{\"kind\":\"beside_head\",\"item\":\"nightstand\",\"target\":\"bed_king\"}],\"unsupported\":[\"卧室三米四见方\"]}",
+ "seconds": 4.67,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1119,
+ "output_tokens": 72,
+ "user": "话：卧室三米四见方，一米八的床，床头靠门对面那面墙，床边配一个床头柜"
+}

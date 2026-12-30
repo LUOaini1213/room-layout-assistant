@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"desk\",\"count\":1},{\"type\":\"bed_single\",\"count\":1}],\"wishes\":[{\"kind\":\"against_wall\",\"item\":\"desk\",\"wall\":\"window_wall\"},{\"kind\":\"not_against_wall\",\"item\":\"desk\",\"wall\":\"window_wall\"},{\"kind\":\"open_area\",\"value\":3.6,\"value2\":3}],\"unsupported\":[\"3 米 6 乘 3 米\"]}",
+ "seconds": 5.05,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1124,
+ "output_tokens": 87,
+ "user": "话：书桌靠着窗户那面墙放，但是有窗户的那面墙什么都不许靠。3米6乘3米，还有一张单人床"
+}

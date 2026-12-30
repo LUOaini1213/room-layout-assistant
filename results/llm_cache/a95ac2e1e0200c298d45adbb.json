@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"desk\",\"count\":2},{\"type\":\"bookshelf\",\"count\":1}],\"wishes\":[],\"unsupported\":[\"两个人都在家办公\",\"书房 3 米 6 乘 2 米 8\"]}",
+ "seconds": 3.84,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1121,
+ "output_tokens": 50,
+ "user": "话：两个人都在家办公，书房3米6乘2米8，要两张书桌，最好都靠窗，再来个书柜"
+}

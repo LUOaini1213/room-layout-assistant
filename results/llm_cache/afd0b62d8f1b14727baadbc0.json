@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"bed_double\",\"count\":1,\"w\":1.5},{\"type\":\"desk\",\"count\":1,\"w\":1.2}],\"wishes\":[{\"kind\":\"far\",\"item\":\"bed_double\",\"target\":\"desk\"}],\"unsupported\":[\"11 平的卧室，我老公打游戏吵\"]}",
+ "seconds": 4.51,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1123,
+ "output_tokens": 65,
+ "user": "话：11平的卧室，放1米5的床和1米2的书桌，床跟书桌离远些，我老公打游戏吵"
+}

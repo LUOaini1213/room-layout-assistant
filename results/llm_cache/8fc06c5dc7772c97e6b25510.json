@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"sofa_3\",\"count\":1},{\"type\":\"sofa_2\",\"count\":1},{\"type\":\"coffee_table\",\"count\":1},{\"type\":\"tv_stand\",\"count\":1},{\"type\":\"dining_table_6\",\"count\":1},{\"type\":\"piano\",\"count\":1}],\"wishes\":[],\"unsupported\":[\"老房子的家具全想搬过来\"]}",
+ "seconds": 4.77,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1129,
+ "output_tokens": 81,
+ "user": "话：老房子的家具全想搬过来：三人沙发、双人沙发、茶几、电视柜、六人餐桌、立式钢琴，新客厅2米8乘2米5"
+}

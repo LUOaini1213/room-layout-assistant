@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"sofa_3\",\"count\":0},{\"type\":\"piano\",\"count\":0},{\"type\":\"bed_single\",\"count\":1},{\"type\":\"desk\",\"count\":1},{\"type\":\"wardrobe\",\"count\":1}],\"wishes\":[],\"unsupported\":[\"以前那套房子有个大沙发还有钢琴，都卖掉了，现在不要了。新的卧室 10 平，够了\"]}",
+ "seconds": 5.41,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1126,
+ "output_tokens": 86,
+ "user": "话：以前那套房子有个大沙发还有钢琴，都卖掉了，现在不要了。新的卧室10平，单人床、书桌、衣柜，够了"
+}

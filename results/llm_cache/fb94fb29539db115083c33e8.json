@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"dining_table_4\",\"count\":1},{\"type\":\"storage\",\"count\":1}],\"wishes\":[{\"kind\":\"against_wall\",\"item\":\"storage\"}],\"unsupported\":[\"餐厅 3 米乘 2 米 8，没窗\"]}",
+ "seconds": 4.2,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1124,
+ "output_tokens": 57,
+ "user": "话：餐厅3米乘2米8，没窗，放张四个人吃饭的桌子，再靠墙来个储物柜，椅子要拉得开"
+}

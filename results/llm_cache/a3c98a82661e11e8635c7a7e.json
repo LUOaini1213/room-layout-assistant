@@ -1,0 +1,8 @@
+{
+ "text": "{\n  \"fits\": true,\n  \"items\": [\n    {\n      \"type\": \"bed_single\",\n      \"back\": \"N\",\n      \"x\": 0.15,\n      \"y\": 1.45\n    }\n  ],\n  \"not_done\": []\n}",
+ "seconds": 4.17,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1183,
+ "output_tokens": 71,
+ "user": "房间东西 2.8 米，南北 2.4 米（x 从 0 到 2.8，y 从 0 到 2.4）。门在南墙，x 从 0.1 到 0.9，往屋里开。窗在北墙，x 从 0.8 到 2，窗台高 0.9。\n话：就一张单人床，没了"
+}

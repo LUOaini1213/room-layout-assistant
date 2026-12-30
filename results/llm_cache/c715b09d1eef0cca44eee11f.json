@@ -1,0 +1,8 @@
+{
+ "text": "{\n  \"fits\": true,\n  \"items\": [\n    {\n      \"type\": \"bed_double\",\n      \"back\": \"N\",\n      \"x\": 1.25,\n      \"y\": 3.0\n    }\n  ],\n  \"not_done\": []\n}",
+ "seconds": 4.16,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1194,
+ "output_tokens": 70,
+ "user": "房间东西 4 米，南北 3.3 米（x 从 0 到 4，y 从 0 到 3.3）。门在西墙，y 从 0.2 到 1.1，往屋里开。窗在东墙，y 从 0.9 到 2.4，窗台高 0.9。\n话：13平，双人床放在房间正当中四面都不挨墙，床头要顶着墙"
+}

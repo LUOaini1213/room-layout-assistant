@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"bed_double\",\"count\":1},{\"type\":\"wardrobe\",\"count\":1}],\"wishes\":[{\"kind\":\"open_area\",\"value\":2,\"value2\":2}],\"unsupported\":[\"房间 3 米 3 乘 2 米 8\"]}",
+ "seconds": 4.22,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1124,
+ "output_tokens": 60,
+ "user": "话：能不能放下一张双人床跟一个衣柜，再空出两米见方的一块给娃爬？房间3米3乘2米8"
+}

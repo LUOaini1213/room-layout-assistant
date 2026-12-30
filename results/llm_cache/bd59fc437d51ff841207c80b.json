@@ -1,0 +1,8 @@
+{
+ "text": "{\n  \"fits\": true,\n  \"items\": [\n    {\n      \"type\": \"bed_double\",\n      \"back\": \"N\",\n      \"x\": 0.75,\n      \"y\": 1.25\n    },\n    {\n      \"type\": \"wardrobe\",\n      \"back\": \"W\",\n      \"x\": 3.65,\n      \"y\": 0.45\n    }\n  ],\n  \"not_done\": []\n}",
+ "seconds": 5.38,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1189,
+ "output_tokens": 116,
+ "user": "房间东西 4 米，南北 3 米（x 从 0 到 4，y 从 0 到 3）。门在西墙，y 从 0.2 到 1.1，往屋里开。窗在东墙，y 从 0.9 到 2.1，窗台高 0.9。\n话：12平左右的主卧，双人床，衣柜，别的不要，看着清爽点"
+}

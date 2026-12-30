@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"bed_double\",\"count\":1,\"w\":1.5}],\"wishes\":[],\"unsupported\":[\"房间 4 乘 3 米 4\"]}",
+ "seconds": 3.85,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1113,
+ "output_tokens": 39,
+ "user": "话：床头靠北墙，床头朝南，一米五的床，房间4乘3米4"
+}

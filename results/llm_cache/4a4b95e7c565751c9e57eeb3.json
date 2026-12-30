@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"bed_single\",\"count\":1,\"w\":1.2},{\"type\":\"desk\",\"count\":1}],\"wishes\":[],\"unsupported\":[\"3.3 乘 2.7\",\"衣贵\"]}",
+ "seconds": 3.89,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1115,
+ "output_tokens": 48,
+ "user": "话：3.3乘2.7  一米二宽的单人床  衣贵  书桌"
+}

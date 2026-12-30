@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"bed_double\",\"count\":1},{\"type\":\"wardrobe\",\"count\":1}],\"wishes\":[{\"kind\":\"against_wall\",\"item\":\"bed_double\"}],\"unsupported\":[\"今天楼下又在装修吵死了，电钻响了一上午。对了房间 4 米 1 乘 3 米 2，谢谢啊\"]}",
+ "seconds": 4.65,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1130,
+ "output_tokens": 73,
+ "user": "话：今天楼下又在装修吵死了，电钻响了一上午。对了房间4米1乘3米2，双人床床头靠墙，再放个衣柜，谢谢啊"
+}

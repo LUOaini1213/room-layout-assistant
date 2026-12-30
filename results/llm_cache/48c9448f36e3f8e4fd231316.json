@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"bunk_bed\",\"count\":1},{\"type\":\"desk\",\"count\":1}],\"wishes\":[],\"unsupported\":[\"儿子房间，3 米 2 乘 3 米，要上下铺，还有个写字台，写字台靠窗，亮堂点\"]}",
+ "seconds": 4.46,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1120,
+ "output_tokens": 62,
+ "user": "话：儿子房间，3米2乘3米，要上下铺，还有个写字台，写字台靠窗，亮堂点"
+}

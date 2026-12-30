@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"bed_single\",\"count\":1}],\"wishes\":[],\"unsupported\":[]}",
+ "seconds": 3.01,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1100,
+ "output_tokens": 22,
+ "user": "话：就一张单人床，没了"
+}

@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"bed_king\",\"count\":1}],\"wishes\":[{\"kind\":\"sides_free\",\"item\":\"bed_king\",\"value\":0.9}],\"unsupported\":[\"老人坐轮椅\",\"房间2米4乘2米3\"]}",
+ "seconds": 4.22,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1119,
+ "output_tokens": 53,
+ "user": "话：老人坐轮椅，房间2米4乘2米3，要一米八的床，床边起码留90公分"
+}

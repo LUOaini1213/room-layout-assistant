@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"bed_double\",\"count\":1}],\"wishes\":[{\"kind\":\"centered\",\"item\":\"bed_double\"},{\"kind\":\"not_against_wall\",\"item\":\"bed_double\",\"wall\":\"N\"},{\"kind\":\"not_against_wall\",\"item\":\"bed_double\",\"wall\":\"S\"},{\"kind\":\"not_against_wall\",\"item\":\"bed_double\",\"wall\":\"E\"},{\"kind\":\"not_against_wall\",\"item\":\"bed_double\",\"wall\":\"W\"}],\"unsupported\":[\"13 平\"]}",
+ "seconds": 5.31,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1113,
+ "output_tokens": 100,
+ "user": "话：13平，双人床放在房间正当中四面都不挨墙，床头要顶着墙"
+}

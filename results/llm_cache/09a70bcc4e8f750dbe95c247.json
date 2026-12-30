@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"bed_single\",\"count\":1,\"w\":1.5},{\"type\":\"dresser\",\"count\":1}],\"wishes\":[{\"kind\":\"sides_free\",\"item\":\"bed_single\",\"value\":0.8}],\"unsupported\":[\"我表姐说床对着镜子不好，我也不懂，先不管这个。房间 3 米 7 乘 3 米 1，周末我妈来吃饭还得买菜\"]}",
+ "seconds": 5.37,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1141,
+ "output_tokens": 91,
+ "user": "话：我表姐说床对着镜子不好，我也不懂，先不管这个。房间3米7乘3米1，一米五的床，梳妆台，床有一边留80公分走路，周末我妈来吃饭还得买菜"
+}

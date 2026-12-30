@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"bed_king\",\"count\":1},{\"type\":\"wardrobe\",\"count\":1,\"w\":2.0},{\"type\":\"desk\",\"count\":1,\"w\":1.4}],\"wishes\":[],\"unsupported\":[\"5 平米的储物间改卧室\"]}",
+ "seconds": 4.33,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1119,
+ "output_tokens": 60,
+ "user": "话：5平米的储物间改卧室，一张一米八的床，两米的衣柜，一米四的书桌，都得放进去"
+}

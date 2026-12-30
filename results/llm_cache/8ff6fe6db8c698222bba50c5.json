@@ -1,0 +1,8 @@
+{
+ "text": "{\n  \"fits\": true,\n  \"items\": [\n    {\n      \"type\": \"bed_king\",\n      \"back\": \"N\",\n      \"x\": 0.15,\n      \"y\": 1.2\n    },\n    {\n      \"type\": \"desk\",\n      \"back\": \"W\",\n      \"x\": 1.65,\n      \"y\": 0.75\n    },\n    {\n      \"type\": \"wardrobe\",\n      \"back\": \"S\",\n      \"x\": 1.8,\n      \"y\": 0.3\n    }\n  ],\n  \"not_done\": []\n}",
+ "seconds": 6.63,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1198,
+ "output_tokens": 157,
+ "user": "房间东西 2.2 米，南北 2 米（x 从 0 到 2.2，y 从 0 到 2）。门在南墙，x 从 0.1 到 0.8，往屋里开。窗在北墙，x 从 0.6 到 1.6，窗台高 0.9。\n话：2米2乘2米的小房间，想放张一米八的大床，再放个书桌和衣柜"
+}
