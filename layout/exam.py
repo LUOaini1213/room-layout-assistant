@@ -29,6 +29,7 @@ METHODS = {
 def answer(method, q):
     """只给做法看 text 和 room；truth_solver 是看答案的上限对照。"""
     from . import hear, words
+    from .unused import unused
     room = Room(q['room'])
     if method.startswith('direct'):
         from .direct import arrange_direct, push_in
@@ -44,6 +45,7 @@ def answer(method, q):
         spec = hear.settle(room, spec)
     else:
         spec = hear.settle(room, words.listen(q['text']))
+    spec['unused'] = unused(q['text'], room, spec)
     if method.endswith('solver'):
         from .solve import arrange
         out = arrange(room, spec['furniture'], spec['wishes'])
@@ -65,6 +67,9 @@ def admits(out, w):
     spec = out.get('spec') or {}
     for v, ok in zip(spec.get('wishes') or [], out.get('done') or []):
         if not ok and v['kind'] == w['kind'] and (item == 'room' or C.same_kind(v.get('item'), item)):
+            return True
+    for x in spec.get('unused') or []:                  # 没听到，但把那半句原话拿出来请用户看了
+        if w['kind'] in x['kinds'] and (item == 'room' or not x['items'] or any(k == 'bed' and item in C.BEDS or C.same_kind(k, item) for k in x['items'])):
             return True
     return w['kind'] in (spec.get('lost') or [])
 

@@ -28,6 +28,8 @@ button.main:hover { background:#174e81; }
 .ticks li.yes::before { content:"✓"; color:var(--good); }
 .ticks li.no::before { content:"✗"; color:var(--bad); }
 .ticks li.no { color:var(--bad); }
+.ticks li.ask::before { content:"?"; color:#8a5a00; }
+.ticks li.ask { color:#7a5000; }
 .ticks li.none { padding-left:0; color:var(--soft); }
 .ticks.row { display:flex; flex-wrap:wrap; column-gap:14px; }
 .ticks.row li { padding-left:20px; }

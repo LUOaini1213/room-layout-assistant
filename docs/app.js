@@ -248,8 +248,11 @@
   function ticks() {
     const a = $('wishes'), b = $('rules'), none = !S.items.length;
     a.textContent = ''; b.textContent = '';
-    if (!S.wishes.length) a.append(el('li', 'none', '没有额外要求'));
+    const m = S.example && S.method && S.example.methods[S.method], left = m ? m.unused : S.spec.unused || [];
+    $('wishTitle').textContent = S.example ? '你的要求（照标准答案列）' : '听到的要求';
+    if (!S.wishes.length) a.append(el('li', 'none', S.example ? '没有额外要求' : '没听到额外要求'));
     S.wishes.forEach((w, i) => a.append(el('li', none ? 'none' : S.done[i] ? 'yes' : 'no', E.wishText(w, itemName(w)))));
+    for (const x of left) a.append(el('li', 'ask', `没用上：「${x.text}」`));
     for (const k of E.RULES) { const li = el('li', none ? 'none' : S.bad[k].length ? 'no' : 'yes', RULE_CN[k]); b.append(li); }
   }
   function panel() {
@@ -272,10 +275,13 @@
     const out = [], n = S.done.filter(Boolean).length, bad = E.RULES.flatMap(k => S.bad[k]);
     if (!S.items.length) return out;
     if (bad.length) out.push('这样摆有问题：' + [...new Set(bad)].slice(0, 4).join('；') + '。');
-    out.push(S.wishes.length ? `你提的 ${S.wishes.length} 条要求做到了 ${n} 条。` : '没有额外要求。');
+    if (!S.example && (S.spec.unused || []).length) out.push(leftText());
+    out.push(!S.wishes.length ? '没听到额外要求。' : `${S.example ? '左边' : '听到的'} ${S.wishes.length} 条要求做到了 ${n} 条。`);
     S.wishes.forEach((w, i) => { if (!S.done[i]) out.push('没做到：' + E.wishText(w, itemName(w)) + '。'); });
+    if (!bad.length) for (const [i, got] of E.shallow(S.room, S.items)) out.push(`${S.items[i].label}跟前要空出的地方，人只能踏进去 ${got} 米，用起来会挤。`);
     return out;
   }
+  const leftText = () => '话里这几处没用上，请看一眼是不是听漏了：' + S.spec.unused.map(x => `「${x.text}」`).join('；') + '。';
   function select(i) { S.sel = i; panel(); placeItems(S.bad); }
   function lock(i) { S.locks.has(i) ? S.locks.delete(i) : S.locks.add(i); panel(); draw(); }
   function mine() { S.method = null; S.note = null; }
@@ -358,11 +364,11 @@
     e.preventDefault();
     const text = $('text').value.trim(), spec = readRoom(text);
     setRoom(spec); S.example = null; document.querySelectorAll('#examples button').forEach(b => b.setAttribute('aria-pressed', false)); S.locks.clear(); S.sel = -1; mine(); tabs();
-    S.spec = Listen.settle(S.room, Listen.listen(text)); S.wishes = S.spec.wishes; S.items = []; buildRoom();
+    S.spec = Listen.settle(S.room, Listen.listen(text)); S.spec.unused = Listen.unused(text, S.room, S.spec); S.wishes = S.spec.wishes; S.items = []; buildRoom();
     const list = E.expand(S.spec.furniture);
     if (!list.length) { check(); buildItems(S.bad); S.note = ['没听出要放什么家具。换个说法，比如「3.6 米乘 3 米的卧室，双人床，床头靠墙，窗边放书桌」。']; panel(); return; }
     const got = search(list, true), more = S.spec.unsupported.map(x => `这句没听懂，没有处理：「${x}」。`);
-    if (!got) { check(); buildItems(S.bad); S.note = [`想放的是：${list.map(p => p.label).join('、')}。`, '试了几百次都没摆下，多半是东西太多或者太大。网页里的搜索不能证明真的摆不下。'].concat(more); panel(); return; }
+    if (!got) { check(); buildItems(S.bad); S.note = [`想放的是：${list.map(p => p.label).join('、')}。`, '试了几百次都没摆下，多半是东西太多或者太大。网页里的搜索不能证明真的摆不下。'].concat(S.spec.unused.length ? [leftText()] : [], more); panel(); return; }
     buildItems(S.bad); S.note = live().concat(why(), more); panel();
   };
   function tabs() {
@@ -373,11 +379,11 @@
     S.method = m; S.note = null; S.locks.clear(); S.sel = -1; S.items = S.example.methods[m].items.map(p => Object.assign({}, p)); check(); buildItems(S.bad); panel();
   }
   function open(ex) {
-    S.example = ex; S.spec = { furniture: ex.furniture, unsupported: [] }; S.wishes = ex.wishes; $('text').value = ex.text; setRoom(ex.room); buildRoom(); tabs(); show('model_solver');
+    S.example = ex; S.spec = { furniture: ex.furniture, unsupported: [], unused: [] }; S.wishes = ex.wishes; $('text').value = ex.text; setRoom(ex.room); buildRoom(); tabs(); show('model_solver');
     document.querySelectorAll('#examples button').forEach(b => b.setAttribute('aria-pressed', b.textContent === ex.name));
   }
   for (const ex of EXAMPLES) { const b = el('button', '', ex.name); b.type = 'button'; b.onclick = () => open(ex); $('examples').append(b); }
-  $('score').textContent = `另有 ${SCORE.n} 道别人出的考题（出题和标准答案都由 AI 助手写），整题通过：` + Object.keys(METHOD).map(m => `${METHOD[m]} ${SCORE[m]} 道`).join('；') + '。「听漏了尺寸」是其中没过的一道，另外 6 个例子来自调试题。';
+  $('score').textContent = `另有 ${SCORE.n} 道别人出的考题（出题和标准答案都由 AI 助手写），整题通过：` + Object.keys(METHOD).map(m => `${METHOD[m]} ${SCORE[m]} 道`).join('；') + '。「听漏了尺寸」是其中没过的一道，另外 6 个例子来自调试题。例子里的摆法是考试时录的，「没用上」的提醒是考完之后加的。';
   open(EXAMPLES[0]);
   window.__app = { S, orbit, draw };
 })();

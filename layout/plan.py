@@ -10,6 +10,7 @@ from . import hear, words
 from .explain import explain, wish_text
 from .room import Room
 from .solve import arrange
+from .unused import unused
 
 
 def guess_room(text):
@@ -29,6 +30,7 @@ def plan(text, room=None, listener='words'):
     spec = hear.listen(text)[0] if listener == 'model' else words.listen(text)
     r = Room(room)
     spec = hear.settle(r, spec)
+    spec['unused'] = unused(text, r, spec)
     out = arrange(r, spec['furniture'], spec['wishes'])
     return {'text': text, 'room': room, 'spec': spec, 'out': out, 'say': explain(r, spec, out)}
 

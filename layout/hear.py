@@ -9,6 +9,7 @@ from . import catalog as C
 from . import words
 from .llm import ask
 from .room import turn_walls
+from .unused import unused
 
 WALL_WORDS = ['any', 'N', 'S', 'E', 'W', 'window_wall', 'door_wall', 'opposite_door', 'opposite_window',
               'left_of_door', 'right_of_door', 'long_wall', 'short_wall']
@@ -91,6 +92,14 @@ def gaps(text, spec, wishes=True):
     return list(dict.fromkeys(out))[:5]
 
 
+HINT = {'wish': '像是一条摆放要求，没有对应的 wishes', 'size': '里的尺寸没写进清单', 'count': '里的件数没写对', 'thing': '里的东西没写进清单'}
+
+
+def left(text, spec):
+    """所有要提醒模型的话：点了名却漏掉的，加上原话里没用上的半句。房间多大这时还不知道，跟房间有关的数不查。"""
+    return (gaps(text, spec) + [f"「{x['text']}」{HINT[x['why']]}" for x in unused(text, None, spec)])[:6]
+
+
 def again(text, raw, notes):
     """把核对结果告诉模型，请它看着原话重写一次。改不改由它定。"""
     return f"话：{text}\n你刚才的回答：{json.dumps(raw, ensure_ascii=False)}\n核对发现：{'；'.join(notes)}。请对照原话重新输出完整的 JSON；核对得不对的就不用改。"
@@ -102,13 +111,13 @@ def listen(text, recheck=True):
     if not raw:
         return {'furniture': [], 'wishes': [], 'unsupported': [], 'broken': True}, sec, cached
     spec = tidy(raw, text)
-    notes = gaps(text, spec) if recheck else []
+    notes = left(text, spec) if recheck else []
     if notes:
         raw2, sec2, cached2 = ask(SYSTEM, again(text, raw, notes), SCHEMA, 500)
         sec, cached = round(sec + sec2, 2), cached and cached2
         if raw2:
             new = tidy(raw2, text)
-            if len(gaps(text, new)) <= len(notes):
+            if len(left(text, new)) <= len(notes):
                 spec = {**new, 'rechecked': notes}
         for kind, said in {k: s for s, k in missed(text, spec)}.items():      # 提醒过还是漏，就由程序补上，并且说出来
             spec['furniture'].append({'type': kind, 'count': 1})
@@ -143,6 +152,8 @@ def tidy(raw, text):
             g['name'] = str(f.get('name') or '其他')[:12]
         if g.get('d') and g['d'] == g.get('w') and heard.count(g['d']) < 2 and t != 'other':
             g.pop('d')                       # 只说了一个数，算宽
+        if t == 'bed_single' and g.get('w', 0) >= 1.3:       # 种类和宽度打架时信宽度，和关键词表一个规矩
+            t = g['type'] = 'bed_king' if g['w'] >= 1.75 else 'bed_double'
         key = (t, g.get('name'), g.get('w'), g.get('d'))
         if key in furn:
             furn[key]['count'] = min(6, furn[key]['count'] + n) if n else n

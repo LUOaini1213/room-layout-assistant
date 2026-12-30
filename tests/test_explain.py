@@ -12,7 +12,7 @@ def say(room, furniture, wishes, **k):
 
 def test_impossible_wish_is_admitted_with_the_reason():
     lines = say(ROOM, [{'type': 'bed_double'}, {'type': 'desk'}], [{'kind': 'against_wall', 'item': 'bed_double', 'wall': 'W'}])
-    assert lines[0] == '都摆下了，你提的 1 条要求做到了 0 条。'
+    assert lines[0] == '都摆下了，听到的 1 条要求做到了 0 条。'
     assert any(x.startswith('没做到：双人床床头靠西墙') and '怎么摆都做不到' in x for x in lines)
     assert any('西墙那边放不下它' in x for x in lines)
 
@@ -61,3 +61,28 @@ def test_when_either_wish_could_go_it_says_one_fewer():
 def test_what_was_not_understood_is_said():
     lines = say(ROOM, [{'type': 'desk'}], [], unsupported=['温馨一点'], filled=['书桌'])
     assert any('温馨一点' in x for x in lines) and any('程序按原话补上' in x for x in lines)
+
+
+def test_left_over_words_come_right_after_the_verdict():
+    left = [{'text': '衣柜要两米的', 'why': 'size', 'kinds': [], 'items': ['wardrobe']}]
+    lines = say(ROOM, [{'type': 'desk'}], [{'kind': 'in_corner', 'item': 'desk'}], unused=left)
+    assert lines[0] == '都摆下了，听到的 1 条要求做到了。' and '「衣柜要两米的」' in lines[1] and '听漏' in lines[1]
+
+
+def test_when_nothing_fits_it_lists_what_it_heard():
+    lines = say({**ROOM, 'w': 2.0, 'd': 2.0, 'windows': []}, [{'type': 'bed_king'}, {'type': 'piano'}], [], unused=[{'text': '钢琴卖掉了'}])
+    assert lines[0].startswith('摆不下') and '「钢琴卖掉了」' in lines[1] and lines[2] == '听到要放的是：1.8米大床、立式钢琴。'
+
+
+def test_tight_access_is_mentioned_but_not_failed():
+    """衣柜前 0.6 米空着，可是前面一大盆绿植挡着路，人只能从边上踏进去 0.2 米。"""
+    from layout.check import hard, shallow
+    from layout.room import Room
+    room = Room({'w': 3.0, 'd': 2.6, 'doors': [{'wall': 'W', 'offset': 0.0, 'width': 0.8}], 'windows': []})
+    items = [{'type': 'wardrobe', 'w': 1.2, 'd': .6, 'h': 2.0, 'x': 1.8, 'y': 2.0, 'back': 'N', 'label': '衣柜'},
+             {'type': 'plant', 'w': 1.0, 'd': 1.35, 'h': 1.2, 'x': 2.0, 'y': 0, 'back': 'N', 'label': '绿植'}]
+    assert not any(hard(room, items).values()) and shallow(room, items) == [('衣柜', 0.2)]
+    out = {'status': 'ok', 'items': items, 'done': []}
+    spec = {'furniture': [], 'wishes': [], 'unsupported': []}
+    assert any(x.startswith('衣柜跟前') and '0.2 米' in x for x in explain(room, spec, out, why=False))
+    assert shallow(room, [items[0]]) == []

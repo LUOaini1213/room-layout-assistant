@@ -9,10 +9,11 @@ import pytest
 from layout import catalog as C
 from layout import words
 from layout.browser import available, run
-from layout.check import RULES, hard, wish_ok
+from layout.check import RULES, hard, shallow, wish_ok
 from layout.export import dxf, read_back
 from layout.hear import settle
 from layout.room import Room
+from layout.unused import CUES, PATTERNS, unused
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 node = pytest.mark.skipif(not available(), reason='没有 node')
@@ -48,8 +49,20 @@ def test_same_verdicts_on_random_layouts(dev):
         room, bad = Room(j['room']), hard(j['room'], j['items'])
         assert g['rules'] == [not bad[k] for k in RULES], j
         assert g['wishes'] == [wish_ok(room, j['items'], w) for w in j['wishes']], j
+        assert [(j['items'][i]['label'], got) for i, got in g['shallow']] == shallow(room, j['items']), j
         seen |= {(w['kind'], ok) for w, ok in zip(j['wishes'], g['wishes'])} | {(k, not bad[k]) for k in RULES}
     assert len(seen) >= 2 * (len(RULES) + 10)          # 对的错的都碰到过，不是全对着空气核
+
+
+@node
+def test_same_tight_spots():
+    """正式考题里人只能踏进去一点点的那几件，两边找出来的要一样。"""
+    from layout.exam import load
+    qs = {q['id']: q for q in load(os.path.join(HERE, 'data', 'exam.jsonl'))}
+    rows = [r for r in load(os.path.join(HERE, 'results', 'exam', 'rows.jsonl')) if r['method'] in ('model_solver', 'words_rules') and r['out']['items']]
+    got = run([{'do': 'check', 'room': qs[r['id']]['room'], 'items': r['out']['items'], 'wishes': []} for r in rows])
+    want = [shallow(Room(qs[r['id']]['room']), r['out']['items']) for r in rows]
+    assert [[(r['out']['items'][i]['label'], m) for i, m in g['shallow']] for r, g in zip(rows, got)] == want and sum(map(len, want)) >= 5
 
 
 @node
@@ -68,6 +81,23 @@ def test_same_ears(dev):
     got = run([{'do': 'listen', 'room': room, 'text': t} for t in texts])
     for t, g in zip(texts, got):
         assert g == json.loads(json.dumps(settle(Room(room), words.listen(t)))), t
+
+
+@node
+def test_same_reminders(dev):
+    """拿录下来的各种听法（有对的也有听漏的）去对账，网页和 Python 提醒的必须是同几句。"""
+    from layout.exam import load
+    jobs = []
+    for name in ('dev', 'exam'):
+        qs = {q['id']: q for q in load(os.path.join(HERE, 'data', name + '.jsonl'))}
+        for r in load(os.path.join(HERE, 'results', name, 'rows.jsonl')):
+            if r['out'].get('spec') and r['method'] in ('model_solver', 'once_solver', 'words_solver'):
+                q = qs[r['id']]
+                jobs.append({'do': 'unused', 'text': q['text'], 'room': q['room'], 'spec': r['out']['spec']})
+                jobs.append({**jobs[-1], 'spec': {**r['out']['spec'], 'wishes': [], 'furniture': r['out']['spec']['furniture'][1:]}})
+    got = run(jobs)
+    assert [json.loads(json.dumps(unused(j['text'], Room(j['room']), j['spec']))) for j in jobs] == got
+    assert {x['why'] for g in got for x in g} == {'wish', 'size', 'count', 'thing'} and sum(map(bool, got)) > 100
 
 
 @node
@@ -115,6 +145,7 @@ def test_page_works_offline_and_uses_the_current_catalogue():
     cat = open(os.path.join(HERE, 'docs', 'catalog.js'), encoding='utf-8').read()
     d = json.loads(cat[cat.index('{'):cat.index('};') + 1])
     assert d['furniture'] == json.loads(json.dumps(C.FURNITURE)) and d['words'] == json.loads(json.dumps(words.WORDS))
+    assert (d['cues'], d['notice']) == (json.loads(json.dumps(CUES)), PATTERNS)
 
 
 def test_exam_format_document_matches_the_program():

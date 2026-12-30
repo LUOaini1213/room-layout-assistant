@@ -156,6 +156,32 @@
           if (this.seen[y * this.nx + x] >= 0) return true;
       return false;
     }
+    deep(z) {
+      let best = [0, 0];
+      const p = this.p;
+      this.seen.forEach((s, k) => {
+        if (s < 0) return;
+        const x = k % this.nx, y = (k - x) / this.nx, a = Math.min(x + p, z[2]) - Math.max(x, z[0]), b = Math.min(y + p, z[3]) - Math.max(y, z[1]);
+        if (a <= 0 || b <= 0) return;
+        const fa = [a / Math.min(p, z[2] - z[0]), a], fb = [b / Math.min(p, z[3] - z[1]), b], f = fa[0] < fb[0] || (fa[0] === fb[0] && a < b) ? fa : fb;
+        if (f[0] > best[0] || (f[0] === best[0] && f[1] > best[1])) best = f;
+      });
+      return best;
+    }
+  }
+
+  /* 空着、也走得到，但人连一半都站不进去的：[[编号, 能踏进去几米]]。只用来提醒，不算没过 */
+  function shallow(room, items) {
+    const bodies = items.map(rect), w = new Walk(room, bodies, u(C.walk)), out = [];
+    items.forEach((p, i) => {
+      let top = null;
+      for (const o of freeZones(room, bodies, i, p)) {
+        const d = o.map(z => w.deep(z)).sort((a, b) => a[0] - b[0] || a[1] - b[1])[0];
+        if (!top || d[0] > top[0] || (d[0] === top[0] && d[1] > top[1])) top = d;
+      }
+      if (top && top[0] > 0 && top[0] < 0.5) out.push([i, m(top[1])]);
+    });
+    return out;
   }
 
   function freeZones(room, bodies, i, p) {
@@ -483,6 +509,6 @@
     return out.concat(['0', 'ENDSEC', '0', 'EOF']).join('\n') + '\n';
   }
 
-  return { init, Room, rect, zones, freeZones, hard, clean, wishOk, wishText, expand, places, arrange, openArea, dxf, nameOf, pick,
+  return { init, Room, rect, zones, freeZones, hard, shallow, clean, wishOk, wishText, expand, places, arrange, openArea, dxf, nameOf, pick,
     u, m, hit, gap, grow, OPP, RULES, DIR, WALLS, isBed, same, family, get C() { return C; } };
 });

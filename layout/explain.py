@@ -1,6 +1,6 @@
 """把布置说成人话。理由不是编的：把主要那件换到别的墙重新解一次，看会丢掉什么。"""
 from . import catalog as C
-from .check import wish_ok
+from .check import shallow, wish_ok
 from .places import places
 from .room import Room
 
@@ -158,6 +158,11 @@ def why_not(room, items, wishes, w):
     return '和其他几条加在一起时没能做到'
 
 
+def unused_text(left):
+    """没用上的原话放在最前面说：听漏了，程序自己不知道，只有用户看得出来。"""
+    return '话里这几处没用上，请看一眼是不是听漏了：' + '；'.join(f"「{x['text']}」" for x in left) + '。'
+
+
 def explain(room, spec, out, why=True):
     """返回几句话的列表。"""
     room = room if isinstance(room, Room) else Room(room)
@@ -165,6 +170,8 @@ def explain(room, spec, out, why=True):
     lines = []
     if out['status'] == 'impossible':
         lines.append('摆不下。' + PROOF.get(out['proof'], '').format(drop=out.get('drop')))
+        if spec['furniture']:
+            lines.append('听到要放的是：' + '、'.join(p['label'] for p in C.expand(spec['furniture'])) + '。')
         for x in out.get('alone') or []:
             lines.append(f'{x}单独放进来都不行，它比这间房能用的地方还大。')
         if out.get('drop') and out['proof'] != 'greedy':
@@ -178,9 +185,9 @@ def explain(room, spec, out, why=True):
         if not wishes:
             lines.append('都摆下了，每件都走得到跟前。')
         elif n == len(wishes):
-            lines.append(f'都摆下了，你提的 {n} 条要求全做到了。' if n > 1 else '都摆下了，你提的要求做到了。')
+            lines.append(f'都摆下了，听到的 {n} 条要求全做到了。' if n > 1 else '都摆下了，听到的 1 条要求做到了。')
         else:
-            lines.append(f'都摆下了，你提的 {len(wishes)} 条要求做到了 {n} 条。')
+            lines.append(f'都摆下了，听到的 {len(wishes)} 条要求做到了 {n} 条。')
         if why:
             lines.append(why_text(room, out['items'], wishes))
             for w, ok in zip(wishes, done):
@@ -190,6 +197,10 @@ def explain(room, spec, out, why=True):
             for w, ok in zip(wishes, done):
                 if not ok:
                     lines.append(f'没做到：{wish_text(w)}。')
+        for name, got in shallow(room, out['items']):
+            lines.append(f'{name}跟前要空出的地方，人只能踏进去 {got:g} 米，用起来会挤。')
+    if spec.get('unused'):
+        lines.insert(1, unused_text(spec['unused']))
     for x in spec.get('unsupported') or []:
         lines.append(f'这句我管不了，没有处理：「{x}」。')
     if spec.get('filled'):

@@ -4,6 +4,7 @@ import pytest
 from layout import hear, words
 from layout.exam import admits, grade
 from layout.room import Room
+from layout.unused import unused
 
 
 @pytest.mark.parametrize('s,want', [('1米8', 1.8), ('一米八', 1.8), ('80公分', 0.8), ('1.4 米', 1.4), ('三米', 3.0),
@@ -83,6 +84,57 @@ def q(fits=True, wishes=()):
     return {'room': ROOM, 'must': {'fits': fits, 'furniture': [{'type': 'desk'}], 'wishes': list(wishes)}}
 
 
+BIG = Room({'w': 4.0, 'd': 3.0, 'doors': [{'wall': 'S', 'offset': .2, 'width': .9}], 'windows': [{'wall': 'E', 'offset': .5, 'width': 1.5}]})
+
+
+def left(text, furniture, wishes=(), room=BIG, **k):
+    return [(x['text'], x['why']) for x in unused(text, room, {'furniture': furniture, 'wishes': list(wishes), **k})]
+
+
+WARDROBE, BED, CRIB = {'type': 'wardrobe', 'count': 1}, {'type': 'bed_double', 'count': 1}, {'type': 'crib', 'count': 1}
+
+
+@pytest.mark.parametrize('text,furniture,wishes,want', [
+    ('4米乘3米，衣柜要两米的', [WARDROBE], [], [('衣柜要两米的', 'size')]),
+    ('4米乘3米，衣柜要两米的', [{**WARDROBE, 'w': 2.0}], [], []),
+    ('5米乘3米的房间，衣柜一个', [WARDROBE], [], [('5米乘3米的房间', 'size')]),                         # 房间按 4×3 摆的
+    ('房间12平，衣柜一个', [WARDROBE], [], []), ('房间20平，衣柜一个', [WARDROBE], [], [('房间20平', 'size')]),
+    ('双人床旁边放婴儿床', [BED, CRIB], [], [('双人床旁边放婴儿床', 'wish')]),
+    ('双人床旁边放婴儿床', [BED, CRIB], [{'kind': 'near', 'item': 'crib', 'target': 'bed_double'}], []),
+    ('床离门近一点', [BED], [{'kind': 'near', 'item': 'bed_double', 'target': 'window'}], [('床离门近一点', 'wish')]),      # 听成了离窗近
+    ('床不要靠窗', [BED], [{'kind': 'near', 'item': 'bed_double', 'target': 'window'}], [('床不要靠窗', 'wish')]),          # 听反了
+    ('床特别靠近窗', [BED], [{'kind': 'near', 'item': 'bed_double', 'target': 'window'}], []),                             # 「特别」不是「别」
+    ('床靠北墙，衣柜也靠墙', [BED, WARDROBE], [{'kind': 'against_wall', 'item': 'bed_double', 'wall': 'N'}], [('衣柜也靠墙', 'wish')]),
+    ('过道至少90公分，放张床', [BED], [{'kind': 'open_area', 'w': .9, 'd': 3}], [('过道至少90公分', 'wish')]),
+    ('空出两米乘两米，放张床', [BED], [{'kind': 'open_area', 'w': 2.0, 'd': 1.5}], [('空出两米乘两米', 'size')]),
+    ('床别放角落', [BED], [], [('床别放角落', 'wish')]),                                                                  # 没有这种要求可用，也要说
+    ('床头柜两个，双人床', [{'type': 'nightstand', 'count': 1}, BED], [], [('床头柜两个', 'count')]),
+    ('双人床，再加个鱼缸', [BED], [], [('再加个鱼缸', 'thing')]), ('双人床，衣柜', [BED], [], [('衣柜', 'thing')]),
+    ('以前有个大衣柜，都卖掉了，双人床', [BED], [], []), ('双人床，门口别挡，别挡着窗户', [BED], [], [])])
+def test_words_that_went_nowhere_are_pointed_out(text, furniture, wishes, want):
+    assert left(text, furniture, wishes) == want
+
+
+def test_already_declined_words_are_not_repeated_and_room_is_optional():
+    assert left('双人床，放个鱼缸', [BED], unsupported=['放个 鱼缸']) == []
+    assert left('5米乘3米的房间，衣柜要两米的', [WARDROBE], room=None) == [('衣柜要两米的', 'size')]
+
+
+def test_model_is_asked_again_about_a_missed_size(monkeypatch):
+    first = {'furniture': [{'type': 'wardrobe', 'count': 1}], 'wishes': [], 'unsupported': []}
+    asked = []
+    monkeypatch.setattr(hear, 'ask', lambda *a: (asked.append(a[1]), ([first, {**first, 'furniture': [{'type': 'wardrobe', 'count': 1, 'w': 2}]}][len(asked) - 1], 1.0, False))[1])
+    assert hear.listen('衣柜要两米的')[0]['furniture'] == [{'type': 'wardrobe', 'count': 1, 'w': 2.0}]
+    assert len(asked) == 2 and '「衣柜要两米的」' in asked[1]
+
+
+def test_bed_width_beats_the_name_of_the_bed():
+    raw = {'furniture': [{'type': 'bed_single', 'count': 1, 'w': 1.5}], 'wishes': [], 'unsupported': []}
+    assert hear.tidy(raw, '一米五的床')['furniture'][0]['type'] == 'bed_double'
+    raw['furniture'][0]['w'] = 1.2
+    assert hear.tidy(raw, '一米二宽的单人床')['furniture'][0]['type'] == 'bed_single'
+
+
 def test_grading():
     ok = {'status': 'ok', 'items': [DESK], 'done': [], 'spec': {'wishes': [], 'unsupported': []}}
     no = {'status': 'impossible', 'items': [], 'done': []}
@@ -96,6 +148,10 @@ def test_grading():
 def test_admitting():
     w = {'kind': 'in_corner', 'item': 'desk'}
     assert admits({'not_done': [{'item': 'desk', 'why': ''}]}, w) and not admits({'not_done': []}, w)
+    hint = {'text': '书桌放角落', 'why': 'wish', 'kinds': ['in_corner'], 'items': ['desk']}
+    assert admits({'spec': {'wishes': [], 'unused': [hint]}, 'done': []}, w)
+    assert not admits({'spec': {'wishes': [], 'unused': [{**hint, 'items': ['piano']}]}, 'done': []}, w)
+    assert not admits({'spec': {'wishes': [], 'unused': [{**hint, 'kinds': ['near']}]}, 'done': []}, w)
     assert admits({'spec': {'wishes': [w]}, 'done': [False]}, w) and not admits({'spec': {'wishes': []}, 'done': []}, w)
 
 

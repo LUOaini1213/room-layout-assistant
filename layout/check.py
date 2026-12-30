@@ -107,6 +107,15 @@ class Walk:
                     best = d
         return best
 
+    def deep(self, zone):
+        """人最多能站进这块空地多少：(站进去的比例, 踏进去几格)。整个人站得进、或者把空地占满了都算 1。"""
+        best = (0, 0)
+        for x, y in self.seen:
+            a, b = min(x + self.p, zone[2]) - max(x, zone[0]), min(y + self.p, zone[3]) - max(y, zone[1])
+            if a > 0 and b > 0:
+                best = max(best, min((a / min(self.p, zone[2] - zone[0]), a), (b / min(self.p, zone[3] - zone[1]), b)))
+        return best
+
 
 def free_zones(room, bodies, i, kind, back):
     """第 i 件家具真正空着、也在屋里的使用空间方案。"""
@@ -149,6 +158,18 @@ def hard(room, items, walk=C.WALK):
         if not any(s in w.seen for s in w.starts(o)):
             bad['walk'].append(f'走不到第 {k} 扇门')
     return bad
+
+
+def shallow(room, items):
+    """空着、也走得到，但人连一半都站不进去的：[(名字, 能踏进去几米)]。不影响算不算过，只用来提醒。"""
+    bodies = [rect(p) for p in items]
+    w = Walk(room, bodies, C.u(C.WALK))
+    out = []
+    for i, p in enumerate(items):
+        options = [min(w.deep(z) for z in o) for o in free_zones(room, bodies, i, p['type'], p['back'])]
+        if options and 0 < max(options)[0] < 0.5:
+            out.append((p.get('label') or C.name_of(p), C.m(max(options)[1])))
+    return out
 
 
 def steps(room, items):

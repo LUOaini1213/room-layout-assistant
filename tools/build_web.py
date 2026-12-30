@@ -4,6 +4,7 @@ from layout.check import RULE_CN, RULES
 from layout.exam import load
 from layout.explain import explain, wish_text
 from layout.room import Room
+from layout.unused import unused
 
 PICK = [('d01', '小卧室'), ('d02', '主卧'), ('d05', '儿童房'), ('d10', '缺一个角'), ('d17', '客餐厅'), ('d08', '东西太多')]
 FROM_EXAM = [('b45', '听漏了尺寸')]
@@ -34,12 +35,19 @@ def misheard(q, out):
             for f in said for p in out['items'] if p['type'] == f['type'] and p['w'] != f['w']]
 
 
+def left(q, r):
+    """录好的摆法不动；「哪半句没用上」是考完之后加的，拿当时听到的东西现算。"""
+    spec = r['out'].get('spec')
+    return unused(q['text'], Room(q['room']), spec) if spec else []
+
+
 def speech(q, r):
     g, out = r['grade'], r['out']
-    if r['method'] == 'model_solver':
-        return explain(Room(q['room']), out['spec'], out) + misheard(q, out)
-    if r['method'] == 'words_rules':
-        return explain(Room(q['room']), out['spec'], out, why=False) + misheard(q, out)
+    if out.get('spec'):
+        spec = {**out['spec'], 'unused': left(q, r)}
+        heard = '；'.join(wish_text(w) for w in spec['wishes'])
+        return [f"它听到的要求有 {len(spec['wishes'])} 条：{heard}。" if heard else '它没听到摆放要求。'] + \
+            explain(Room(q['room']), spec, out, why=r['method'] == 'model_solver') + misheard(q, out)
     if out['status'] != 'ok':
         return ['模型说摆不下。']
     lines = ['模型自己说都摆好了。' if not out['not_done'] else
@@ -68,7 +76,7 @@ def main():
         out.append({'id': i, 'name': name, 'text': q['text'], 'room': q['room'], 'furniture': q['must']['furniture'],
                     'wishes': [{k: v for k, v in w.items() if k != 'possible'} for w in q['must']['wishes']],
                     'methods': {m: {'items': rows[i, m]['out']['items'], 'pass': rows[i, m]['grade']['pass'],
-                                    'short': short(rows[i, m]['grade']), 'say': speech(q, rows[i, m])} for m in THREE}})
+                                    'short': short(rows[i, m]['grade']), 'unused': [{'text': x['text']} for x in left(q, rows[i, m])], 'say': speech(q, rows[i, m])} for m in THREE}})
     with open('docs/examples.js', 'w', encoding='utf-8', newline='\n') as f:
         f.write('var EXAMPLES = ' + json.dumps(out, ensure_ascii=False, indent=1) + ';\n')
         f.write('var SCORE = ' + json.dumps({'n': score['direct']['questions'], **{m: score[m]['passed'] for m in THREE}}) + ';\n')
