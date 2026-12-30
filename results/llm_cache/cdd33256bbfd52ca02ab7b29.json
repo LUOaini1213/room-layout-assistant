@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"bed_double\",\"count\":1},{\"type\":\"desk\",\"count\":1,\"w\":1.5},{\"type\":\"storage\",\"count\":3}],\"wishes\":[{\"kind\":\"facing\",\"item\":\"bed_double\",\"target\":\"window\"},{\"kind\":\"near\",\"item\":\"desk\",\"target\":\"window\"}],\"unsupported\":[\"小房 3 米多宽，4 米长，要买床，书桌，玩具箱。窗户要靠一侧，有光线\"]}",
+ "seconds": 5.38,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1152,
+ "output_tokens": 99,
+ "user": "话：小房 3米多宽，4米长，要买床，书桌，玩具箱。书桌要宽一点，至少1.5米，玩具箱最好能放3个，把床对着窗户，窗户要靠一侧，书桌要摆在窗边，有光线。"
+}

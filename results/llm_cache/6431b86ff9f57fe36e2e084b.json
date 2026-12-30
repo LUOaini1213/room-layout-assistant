@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"desk\",\"count\":1},{\"type\":\"bookshelf\",\"count\":1},{\"type\":\"armchair\",\"count\":1}],\"wishes\":[],\"unsupported\":[\"书房长 10 米，宽 6 米\",\"书桌宽度一定要够，要 120 以上\",\"书柜要宽一些，至少 100 宽\",\"还有个椅子，要舒服的\"]}",
+ "seconds": 5.06,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1142,
+ "output_tokens": 85,
+ "user": "话：书房长10米，宽6米，要放一张书桌、一个书柜，书桌宽度一定要够，要120以上，书柜要宽一些，至少100宽，还有个椅子，要舒服的。"
+}

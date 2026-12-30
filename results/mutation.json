@@ -172,5 +172,65 @@
   "change": "网页听不懂墙角",
   "caught": true,
   "by": "test_same_ears"
+ },
+ {
+  "file": "layout/unused.py",
+  "change": "「不要靠窗」当成「靠窗」去对账",
+  "caught": true,
+  "by": "test_same_reminders"
+ },
+ {
+  "file": "layout/unused.py",
+  "change": "听错了哪面墙也不提醒",
+  "caught": true,
+  "by": "test_words_that_went_nowhere_are_pointed_out[\\u5e8a\\u9760\\u5317\\u5899-furniture11-wishes11-want11]"
+ },
+ {
+  "file": "layout/unused.py",
+  "change": "没用上的尺寸不提醒",
+  "caught": true,
+  "by": "test_same_reminders"
+ },
+ {
+  "file": "layout/hear.py",
+  "change": "没用上的尺寸不拿去再问模型",
+  "caught": true,
+  "by": "test_model_is_asked_again_about_a_missed_size"
+ },
+ {
+  "file": "layout/hear.py",
+  "change": "1.5 米宽的床照样叫单人床",
+  "caught": true,
+  "by": "test_bed_width_beats_the_name_of_the_bed"
+ },
+ {
+  "file": "layout/explain.py",
+  "change": "没用上的原话不告诉用户",
+  "caught": true,
+  "by": "test_left_over_words_come_right_after_the_verdict"
+ },
+ {
+  "file": "layout/check.py",
+  "change": "柜子前站不进人也不说",
+  "caught": true,
+  "by": "test_same_tight_spots"
+ },
+ {
+  "file": "layout/exam.py",
+  "change": "随便一句提醒都算说出来了",
+  "caught": true,
+  "by": "test_admitting"
+ },
+ {
+  "file": "docs/listen.js",
+  "change": "网页里差半米也算用上了",
+  "caught": true,
+  "by": "test_same_reminders"
+ },
+ {
+  "file": "docs/engine.js",
+  "change": "网页对站不进人的地方不敏感",
+  "caught": true,
+  "by": "test_same_tight_spots"
  }
 ]

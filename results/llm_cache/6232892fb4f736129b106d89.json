@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"desk\",\"count\":1},{\"type\":\"bookshelf\",\"count\":1},{\"type\":\"armchair\",\"count\":1}],\"wishes\":[],\"unsupported\":[\"书房大概 11 米长 13 米\",\"书架要够长，至少 2.5 米\",\"书桌宽度不限\",\"沙发要舒服点\",\"最好有扶手\"]}",
+ "seconds": 4.76,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1139,
+ "output_tokens": 78,
+ "user": "话：书房大概11米长13米，想买一张书桌，一个书架，还有个懒人沙发，书架要够长，至少2.5米，书桌宽度不限，沙发要舒服点，最好有扶手。"
+}

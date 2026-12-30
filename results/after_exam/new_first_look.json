@@ -1,0 +1,1111 @@
+{
+ "code": "ab3a4f7",
+ "sentences": [
+  {
+   "id": "n01",
+   "heard": {
+    "furniture": [
+     {
+      "type": "bed_double",
+      "count": 1
+     },
+     {
+      "type": "desk",
+      "count": 1
+     },
+     {
+      "type": "wardrobe",
+      "count": 1
+     },
+     {
+      "type": "sofa_2",
+      "count": 1
+     }
+    ],
+    "rechecked": [
+     "话里提到了「小沙发」，清单里没有 sofa_2",
+     "「衣柜至少1.8米宽」里的尺寸没写进清单"
+    ]
+   },
+   "reminders": [
+    "衣柜至少1.8米宽"
+   ]
+  },
+  {
+   "id": "n02",
+   "heard": {
+    "furniture": [
+     {
+      "type": "bed_king",
+      "count": 1
+     },
+     {
+      "type": "dresser",
+      "count": 1
+     },
+     {
+      "type": "tv_stand",
+      "count": 1
+     }
+    ],
+    "wishes": [
+     {
+      "kind": "facing",
+      "item": "bed_king",
+      "target": "window"
+     },
+     {
+      "kind": "against_wall",
+      "item": "dresser"
+     }
+    ]
+   },
+   "reminders": []
+  },
+  {
+   "id": "n03",
+   "heard": {
+    "furniture": [
+     {
+      "type": "bed_single",
+      "count": 1
+     },
+     {
+      "type": "desk",
+      "count": 1,
+      "w": 0.5
+     },
+     {
+      "type": "storage",
+      "count": 1
+     }
+    ],
+    "rechecked": [
+     "单人床可能还有一条 against_wall 的要求没写",
+     "「床箱最好不要太靠墙」像是一条摆放要求，没有对应的 wishes"
+    ]
+   },
+   "reminders": [
+    "床箱最好不要太靠墙"
+   ]
+  },
+  {
+   "id": "n04",
+   "heard": {
+    "furniture": [
+     {
+      "type": "bed_king",
+      "count": 1
+     },
+     {
+      "type": "dresser",
+      "count": 1
+     },
+     {
+      "type": "tv_stand",
+      "count": 1
+     },
+     {
+      "type": "sofa_3",
+      "count": 1
+     }
+    ],
+    "rechecked": [
+     "双人床可能还有一条 near 的要求没写"
+    ]
+   },
+   "reminders": []
+  },
+  {
+   "id": "n05",
+   "heard": {
+    "furniture": [
+     {
+      "type": "bed_double",
+      "count": 1
+     },
+     {
+      "type": "desk",
+      "count": 1
+     },
+     {
+      "type": "chest",
+      "count": 1
+     }
+    ],
+    "unsupported": [
+     "柜子的话就随便吧，最好别太占地方",
+     "要整齐一点"
+    ]
+   },
+   "reminders": []
+  },
+  {
+   "id": "n06",
+   "heard": {
+    "furniture": [
+     {
+      "type": "sofa_3",
+      "count": 1
+     },
+     {
+      "type": "tv_stand",
+      "count": 1
+     },
+     {
+      "type": "coffee_table",
+      "count": 1
+     }
+    ],
+    "wishes": [
+     {
+      "kind": "facing",
+      "item": "sofa_3",
+      "target": "tv_stand"
+     },
+     {
+      "kind": "near",
+      "item": "coffee_table",
+      "target": "sofa_3"
+     },
+     {
+      "kind": "against_wall",
+      "item": "tv_stand"
+     }
+    ]
+   },
+   "reminders": []
+  },
+  {
+   "id": "n07",
+   "heard": {
+    "furniture": [
+     {
+      "type": "sofa_3",
+      "count": 1
+     },
+     {
+      "type": "tv_stand",
+      "count": 1
+     },
+     {
+      "type": "bookshelf",
+      "count": 1
+     }
+    ],
+    "wishes": [
+     {
+      "kind": "near",
+      "item": "bookshelf",
+      "target": "window"
+     }
+    ],
+    "rechecked": [
+     "书架可能还有一条 near 的要求没写",
+     "「书架要靠窗摆」像是一条摆放要求，没有对应的 wishes"
+    ]
+   },
+   "reminders": []
+  },
+  {
+   "id": "n08",
+   "heard": {
+    "furniture": [
+     {
+      "type": "sofa_3",
+      "count": 1
+     },
+     {
+      "type": "desk",
+      "count": 1
+     },
+     {
+      "type": "tv_stand",
+      "count": 1
+     },
+     {
+      "type": "dining_table_4",
+      "count": 1
+     },
+     {
+      "type": "sofa_2",
+      "count": 1
+     }
+    ],
+    "rechecked": [
+     "话里提到了「小沙发」，清单里没有 sofa_2",
+     "电视柜可能还有一条 near 的要求没写",
+     "「要沙发、餐桌、电视」里的东西没写进清单",
+     "「餐桌可以排4个」里的东西没写进清单",
+     "「电视摆在沙发旁边」像是一条摆放要求，没有对应的 wishes"
+    ],
+    "filled": [
+     "小沙发"
+    ]
+   },
+   "reminders": [
+    "电视摆在沙发旁边"
+   ]
+  },
+  {
+   "id": "n09",
+   "heard": {
+    "furniture": [
+     {
+      "type": "sofa_2",
+      "count": 1,
+      "w": 1.8
+     },
+     {
+      "type": "tv_stand",
+      "count": 1
+     },
+     {
+      "type": "other",
+      "count": 1,
+      "name": "其他"
+     }
+    ],
+    "wishes": [
+     {
+      "kind": "near",
+      "item": "other",
+      "target": "sofa_2"
+     }
+    ],
+    "rechecked": [
+     "「落地灯放在沙发旁边」像是一条摆放要求，没有对应的 wishes"
+    ]
+   },
+   "reminders": []
+  },
+  {
+   "id": "n10",
+   "heard": {
+    "furniture": [
+     {
+      "type": "sofa_3",
+      "count": 1
+     },
+     {
+      "type": "tv_stand",
+      "count": 1
+     },
+     {
+      "type": "dining_table_6",
+      "count": 1
+     }
+    ],
+    "wishes": [
+     {
+      "kind": "near",
+      "item": "sofa_3",
+      "target": "window"
+     },
+     {
+      "kind": "against_wall",
+      "item": "tv_stand"
+     }
+    ],
+    "rechecked": [
+     "三人沙发可能还有一条 near 的要求没写",
+     "电视柜可能还有一条 against_wall 的要求没写",
+     "「希望沙发摆在窗户旁边」像是一条摆放要求，没有对应的 wishes",
+     "「电视柜可以靠墙放」像是一条摆放要求，没有对应的 wishes"
+    ]
+   },
+   "reminders": []
+  },
+  {
+   "id": "n11",
+   "heard": {
+    "furniture": [
+     {
+      "type": "desk",
+      "count": 1
+     },
+     {
+      "type": "bookshelf",
+      "count": 1
+     },
+     {
+      "type": "armchair",
+      "count": 1
+     }
+    ]
+   },
+   "reminders": []
+  },
+  {
+   "id": "n12",
+   "heard": {
+    "furniture": [
+     {
+      "type": "desk",
+      "count": 1
+     },
+     {
+      "type": "storage",
+      "count": 1
+     },
+     {
+      "type": "sofa_3",
+      "count": 1
+     },
+     {
+      "type": "coffee_table",
+      "count": 1
+     }
+    ]
+   },
+   "reminders": []
+  },
+  {
+   "id": "n13",
+   "heard": {
+    "furniture": [
+     {
+      "type": "desk",
+      "count": 1
+     },
+     {
+      "type": "bookshelf",
+      "count": 1
+     },
+     {
+      "type": "armchair",
+      "count": 1
+     }
+    ],
+    "unsupported": [
+     "最好有扶手"
+    ]
+   },
+   "reminders": [
+    "至少2.5米"
+   ]
+  },
+  {
+   "id": "n14",
+   "heard": {
+    "furniture": [
+     {
+      "type": "desk",
+      "count": 1
+     },
+     {
+      "type": "bookshelf",
+      "count": 1
+     },
+     {
+      "type": "armchair",
+      "count": 1
+     }
+    ],
+    "unsupported": [
+     "还有个椅子，要舒服的"
+    ]
+   },
+   "reminders": []
+  },
+  {
+   "id": "n15",
+   "heard": {
+    "furniture": [
+     {
+      "type": "desk",
+      "count": 1
+     },
+     {
+      "type": "bookshelf",
+      "count": 1
+     },
+     {
+      "type": "armchair",
+      "count": 1
+     }
+    ]
+   },
+   "reminders": []
+  },
+  {
+   "id": "n16",
+   "heard": {
+    "furniture": [
+     {
+      "type": "bed_single",
+      "count": 1
+     },
+     {
+      "type": "desk",
+      "count": 1
+     },
+     {
+      "type": "storage",
+      "count": 1
+     }
+    ],
+    "wishes": [
+     {
+      "kind": "near",
+      "item": "desk",
+      "target": "window"
+     }
+    ],
+    "unsupported": [
+     "装修的还行啊",
+     "能让宝宝多晒晒太阳",
+     "玩具柜也要能放很多玩具",
+     "最好别太拥挤"
+    ],
+    "rechecked": [
+     "双人床可能还有一条 near 的要求没写",
+     "「桌子最好能摆在窗边」像是一条摆放要求，没有对应的 wishes"
+    ]
+   },
+   "reminders": []
+  },
+  {
+   "id": "n17",
+   "heard": {
+    "furniture": [
+     {
+      "type": "bed_single",
+      "count": 1
+     },
+     {
+      "type": "desk",
+      "count": 1,
+      "w": 1.2
+     },
+     {
+      "type": "storage",
+      "count": 1
+     }
+    ],
+    "wishes": [
+     {
+      "kind": "in_corner",
+      "item": "bed_single"
+     },
+     {
+      "kind": "facing",
+      "item": "desk",
+      "target": "door"
+     }
+    ]
+   },
+   "reminders": []
+  },
+  {
+   "id": "n18",
+   "heard": {
+    "furniture": [
+     {
+      "type": "bed_double",
+      "count": 1
+     },
+     {
+      "type": "desk",
+      "count": 1,
+      "w": 1.5
+     },
+     {
+      "type": "storage",
+      "count": 3
+     }
+    ],
+    "wishes": [
+     {
+      "kind": "facing",
+      "item": "bed_double",
+      "target": "window"
+     },
+     {
+      "kind": "near",
+      "item": "desk",
+      "target": "window"
+     }
+    ]
+   },
+   "reminders": []
+  },
+  {
+   "id": "n19",
+   "heard": {
+    "furniture": [
+     {
+      "type": "bed_double",
+      "count": 1
+     },
+     {
+      "type": "desk",
+      "count": 1,
+      "w": 1.1
+     },
+     {
+      "type": "storage",
+      "count": 1
+     }
+    ],
+    "wishes": [
+     {
+      "kind": "in_corner",
+      "item": "bed_double"
+     },
+     {
+      "kind": "near",
+      "item": "storage",
+      "target": "bed_double"
+     }
+    ],
+    "rechecked": [
+     "「最好能留出走动的地方」像是一条摆放要求，没有对应的 wishes"
+    ]
+   },
+   "reminders": [
+    "最好能留出走动的地方"
+   ]
+  },
+  {
+   "id": "n20",
+   "heard": {
+    "furniture": [
+     {
+      "type": "bed_double",
+      "count": 1
+     },
+     {
+      "type": "desk",
+      "count": 1,
+      "w": 1.3
+     },
+     {
+      "type": "storage",
+      "count": 2
+     }
+    ],
+    "wishes": [
+     {
+      "kind": "near",
+      "item": "desk",
+      "target": "window"
+     },
+     {
+      "kind": "against_wall",
+      "item": "desk"
+     },
+     {
+      "kind": "against_wall",
+      "item": "storage"
+     }
+    ],
+    "rechecked": [
+     "书桌可能还有一条 near 的要求没写",
+     "书桌可能还有一条 against_wall 的要求没写",
+     "「书桌靠窗」像是一条摆放要求，没有对应的 wishes",
+     "「宝宝柜靠墙」像是一条摆放要求，没有对应的 wishes"
+    ]
+   },
+   "reminders": []
+  },
+  {
+   "id": "n21",
+   "heard": {
+    "furniture": [
+     {
+      "type": "dining_table_6",
+      "count": 1
+     },
+     {
+      "type": "armchair",
+      "count": 4
+     }
+    ],
+    "wishes": [
+     {
+      "kind": "against_wall",
+      "item": "dining_table_6"
+     }
+    ]
+   },
+   "reminders": []
+  },
+  {
+   "id": "n22",
+   "heard": {
+    "furniture": [
+     {
+      "type": "dining_table_4",
+      "count": 1
+     },
+     {
+      "type": "other",
+      "count": 2,
+      "name": "其他"
+     },
+     {
+      "type": "tv_stand",
+      "count": 1
+     }
+    ],
+    "rechecked": [
+     "话里提到了「电视」，清单里没有 tv_stand",
+     "电视柜可能还有一条 facing 的要求没写",
+     "「桌子要对着电视」像是一条摆放要求，没有对应的 wishes"
+    ],
+    "filled": [
+     "电视"
+    ]
+   },
+   "reminders": [
+    "桌子要对着电视"
+   ]
+  },
+  {
+   "id": "n23",
+   "heard": {
+    "furniture": [
+     {
+      "type": "dining_table_4",
+      "count": 1
+     },
+     {
+      "type": "other",
+      "count": 4,
+      "name": "其他"
+     }
+    ],
+    "unsupported": [
+     "希望桌子可以铺上个大餐布",
+     "摆放不要太紧凑"
+    ]
+   },
+   "reminders": []
+  },
+  {
+   "id": "n24",
+   "heard": {
+    "furniture": [
+     {
+      "type": "dining_table_6",
+      "count": 1,
+      "w": 1.5
+     }
+    ],
+    "unsupported": [
+     "椅子 5 把",
+     "桌子要大一点",
+     "椅子要能放好 4 把"
+    ]
+   },
+   "reminders": []
+  },
+  {
+   "id": "n25",
+   "heard": {
+    "furniture": [
+     {
+      "type": "dining_table_2",
+      "count": 1
+     },
+     {
+      "type": "other",
+      "count": 3,
+      "name": "椅子"
+     }
+    ],
+    "wishes": [
+     {
+      "kind": "open_area",
+      "w": 4.0,
+      "d": 3.0
+     }
+    ]
+   },
+   "reminders": [
+    "至少1米"
+   ]
+  },
+  {
+   "id": "n26",
+   "heard": {
+    "furniture": [
+     {
+      "type": "bed_king",
+      "count": 1
+     },
+     {
+      "type": "desk",
+      "count": 1
+     },
+     {
+      "type": "coffee_table",
+      "count": 1
+     }
+    ],
+    "wishes": [
+     {
+      "kind": "facing",
+      "item": "bed_king",
+      "target": "window"
+     },
+     {
+      "kind": "not_facing_door",
+      "item": "desk"
+     }
+    ]
+   },
+   "reminders": []
+  },
+  {
+   "id": "n27",
+   "heard": {
+    "furniture": [
+     {
+      "type": "dresser",
+      "count": 1
+     },
+     {
+      "type": "desk",
+      "count": 1
+     },
+     {
+      "type": "tv_stand",
+      "count": 1
+     }
+    ]
+   },
+   "reminders": []
+  },
+  {
+   "id": "n28",
+   "heard": {
+    "furniture": [
+     {
+      "type": "bed_double",
+      "count": 1
+     },
+     {
+      "type": "wardrobe",
+      "count": 1
+     },
+     {
+      "type": "coffee_table",
+      "count": 1
+     },
+     {
+      "type": "plant",
+      "count": 1
+     }
+    ],
+    "rechecked": [
+     "茶几可能还有一条 near 的要求没写"
+    ]
+   },
+   "reminders": []
+  },
+  {
+   "id": "n29",
+   "heard": {
+    "furniture": [
+     {
+      "type": "bed_double",
+      "count": 1
+     },
+     {
+      "type": "nightstand",
+      "count": 1
+     },
+     {
+      "type": "desk",
+      "count": 1
+     }
+    ]
+   },
+   "reminders": []
+  },
+  {
+   "id": "n30",
+   "heard": {
+    "furniture": [
+     {
+      "type": "bed_king",
+      "count": 1
+     },
+     {
+      "type": "desk",
+      "count": 1
+     },
+     {
+      "type": "sofa_3",
+      "count": 1
+     },
+     {
+      "type": "sofa_2",
+      "count": 1
+     }
+    ],
+    "rechecked": [
+     "话里提到了「小沙发」，清单里没有 sofa_2"
+    ],
+    "filled": [
+     "小沙发"
+    ]
+   },
+   "reminders": []
+  },
+  {
+   "id": "n31",
+   "heard": {
+    "furniture": [
+     {
+      "type": "bed_double",
+      "count": 1
+     },
+     {
+      "type": "desk",
+      "count": 1
+     },
+     {
+      "type": "wardrobe",
+      "count": 1
+     }
+    ]
+   },
+   "reminders": []
+  },
+  {
+   "id": "n32",
+   "heard": {
+    "furniture": [
+     {
+      "type": "bed_double",
+      "count": 1
+     },
+     {
+      "type": "tv_stand",
+      "count": 1
+     }
+    ],
+    "wishes": [
+     {
+      "kind": "facing",
+      "item": "tv_stand",
+      "target": "window"
+     }
+    ]
+   },
+   "reminders": []
+  },
+  {
+   "id": "n33",
+   "heard": {
+    "furniture": [
+     {
+      "type": "bed_king",
+      "count": 1
+     },
+     {
+      "type": "bookshelf",
+      "count": 1
+     },
+     {
+      "type": "sofa_2",
+      "count": 1
+     }
+    ],
+    "wishes": [
+     {
+      "kind": "near",
+      "item": "sofa_2",
+      "target": "window"
+     }
+    ],
+    "rechecked": [
+     "话里提到了「小沙发」，清单里没有 sofa_2",
+     "双人沙发可能还有一条 near 的要求没写",
+     "「沙发最好靠窗边」像是一条摆放要求，没有对应的 wishes"
+    ]
+   },
+   "reminders": []
+  },
+  {
+   "id": "n34",
+   "heard": {
+    "furniture": [
+     {
+      "type": "bed_double",
+      "count": 1
+     },
+     {
+      "type": "desk",
+      "count": 1
+     },
+     {
+      "type": "other",
+      "count": 1,
+      "name": "小凳子"
+     }
+    ]
+   },
+   "reminders": []
+  },
+  {
+   "id": "n35",
+   "heard": {
+    "furniture": [
+     {
+      "type": "bed_double",
+      "count": 1
+     },
+     {
+      "type": "nightstand",
+      "count": 1
+     },
+     {
+      "type": "desk",
+      "count": 1
+     }
+    ],
+    "wishes": [
+     {
+      "kind": "in_corner",
+      "item": "desk"
+     },
+     {
+      "kind": "not_facing_door",
+      "item": "bed_double"
+     }
+    ]
+   },
+   "reminders": []
+  },
+  {
+   "id": "n36",
+   "heard": {
+    "furniture": [
+     {
+      "type": "sofa_3",
+      "count": 6
+     },
+     {
+      "type": "tv_stand",
+      "count": 1,
+      "w": 1.8
+     },
+     {
+      "type": "dining_table_6",
+      "count": 1
+     }
+    ]
+   },
+   "reminders": []
+  },
+  {
+   "id": "n37",
+   "heard": {
+    "furniture": [
+     {
+      "type": "sofa_3",
+      "count": 1
+     },
+     {
+      "type": "coffee_table",
+      "count": 1,
+      "w": 1.2
+     },
+     {
+      "type": "bookshelf",
+      "count": 1
+     }
+    ],
+    "unsupported": [
+     "有点吓人！"
+    ],
+    "rechecked": [
+     "「最好能放下8个人」里的东西没写进清单"
+    ]
+   },
+   "reminders": [
+    "最好能放下8个人",
+    "至少2米"
+   ]
+  },
+  {
+   "id": "n38",
+   "heard": {
+    "furniture": [
+     {
+      "type": "sofa_3",
+      "count": 1,
+      "w": 1.5
+     },
+     {
+      "type": "coffee_table",
+      "count": 1,
+      "w": 0.8
+     },
+     {
+      "type": "tv_stand",
+      "count": 1
+     }
+    ],
+    "unsupported": [
+     "要宽一点"
+    ],
+    "rechecked": [
+     "「能放下4个人」里的东西没写进清单"
+    ]
+   },
+   "reminders": [
+    "能放下4个人"
+   ]
+  },
+  {
+   "id": "n39",
+   "heard": {
+    "furniture": [
+     {
+      "type": "sofa_3",
+      "count": 1,
+      "w": 1.6
+     },
+     {
+      "type": "coffee_table",
+      "count": 1,
+      "w": 1.0
+     }
+    ],
+    "rechecked": [
+     "「最好能放5个人」里的东西没写进清单"
+    ]
+   },
+   "reminders": [
+    "最好能放5个人"
+   ]
+  },
+  {
+   "id": "n40",
+   "heard": {
+    "furniture": [
+     {
+      "type": "sofa_3",
+      "count": 1,
+      "w": 1.8
+     },
+     {
+      "type": "tv_stand",
+      "count": 1,
+      "w": 1.2
+     },
+     {
+      "type": "dining_table_6",
+      "count": 1
+     }
+    ]
+   },
+   "reminders": []
+  }
+ ]
+}

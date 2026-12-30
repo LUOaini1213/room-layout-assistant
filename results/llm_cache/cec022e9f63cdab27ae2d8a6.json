@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"dining_table_6\",\"count\":1},{\"type\":\"armchair\",\"count\":4}],\"wishes\":[{\"kind\":\"against_wall\",\"item\":\"dining_table_6\"}],\"unsupported\":[\"餐厅是 5 米 x 4 米，想摆一张餐桌，再来一把椅子大概 4 把，最好桌子能够放一个大餐盘，椅子摆成一排\"]}",
+ "seconds": 4.88,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1134,
+ "output_tokens": 85,
+ "user": "话：餐厅是 5米 x 4米，想摆一张餐桌，再来一把椅子大概4把，最好桌子能够放一个大餐盘，桌子靠墙放，椅子摆成一排。"
+}

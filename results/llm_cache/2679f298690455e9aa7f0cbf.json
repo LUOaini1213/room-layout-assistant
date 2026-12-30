@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"sofa_3\",\"count\":1,\"w\":1.8},{\"type\":\"tv_stand\",\"count\":1,\"w\":1.2},{\"type\":\"dining_table_6\",\"count\":1}],\"wishes\":[],\"unsupported\":[\"客餐厅 25 米长 30 米宽，预算有限！\"]}",
+ "seconds": 4.55,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1155,
+ "output_tokens": 75,
+ "user": "话：客餐厅25米长30米宽，预算有限！想买个沙发、电视柜、餐桌。沙发要宽一点，至少1.8米，电视柜要能放我的游戏机，1.2米宽就够了，餐桌要小巧，6把椅子，最好是椭圆形。"
+}

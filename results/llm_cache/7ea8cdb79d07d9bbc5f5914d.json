@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"bed_single\",\"count\":1},{\"type\":\"desk\",\"count\":1,\"w\":1.2},{\"type\":\"storage\",\"count\":1}],\"wishes\":[{\"kind\":\"in_corner\",\"item\":\"bed_single\"},{\"kind\":\"facing\",\"item\":\"desk\",\"target\":\"door\"}],\"unsupported\":[\"房间多大、是什么房间\"]}",
+ "seconds": 4.67,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1148,
+ "output_tokens": 72,
+ "user": "话：kiddos room 3m x 4m，想找你们搞点家具，必须要有床，书桌，还有一个低矮的储物架，书桌大概 1.2米宽吧，不然太挤了，把床摆在墙角，书桌对着门。"
+}

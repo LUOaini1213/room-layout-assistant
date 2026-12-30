@@ -18,11 +18,12 @@
 
 {{RESULT}}
 
+{{AFTER}}
 ## 怎么算对
 
 五条规矩必须守：家具不重叠（连同用它时要空出来的地方）、不出房间、不挡门、不挡窗、一个 0.75 米宽的人能从门口走到每件家具跟前。用户的要求分 13 种（靠哪面墙、靠窗、对着电视、两边能下床、留一块空地……），每种都有写死的定义，见 [docs/exam-format.md](docs/exam-format.md)。
 
-「走到跟前」指踏进那块要空出的地方（至少 5 厘米），不要求整个人都站得进去。
+「走到跟前」指踏进那块要空出的地方（至少 5 厘米），不要求整个人都站得进去。人连一半都站不进去的，照样算过，但说明里会提醒「用起来会挤」。
 
 0.75 米来自英国政府的建筑法规指引 Approved Document M；床、沙发、餐桌、衣柜等尺寸也来自它的家具表。查不到出处的数都标了「假设」，全部列在 [DESIGN.md](DESIGN.md)。
 
@@ -50,7 +51,7 @@ python tools/recheck.py data/exam.jsonl results/exam/rows.jsonl      # 用第二
 python -m pytest -q
 ```
 
-要重现上面表里的成绩，先换回定稿版的程序：`git checkout frozen-before-exam -- layout docs`。现在的程序考完后修过听件数的错，用关键词听的那几行会和表里不同。
+要重现上面表里的成绩，先换回定稿版的程序：`git checkout frozen-before-exam -- layout docs`。直接跑现在的程序，得到的是「看过题之后」的结果（results/after_exam），和表里不同。
 
 自己出题也可以：按 [docs/exam-format.md](docs/exam-format.md) 写一个文件，跑 `python -m layout.exam 你的题.jsonl --out 结果文件夹`，断了再跑一次会接着来。
 
@@ -58,8 +59,7 @@ python -m pytest -q
 
 ## 还没做的
 
-- 没听到的要求和尺寸，它自己不知道。下一步该做的是：把话里说过、却没用上的数字和词列出来，请用户看一眼。这是考试里失分最多的地方。
-- 没有让大模型「摆完、看检查结果、再改」反复几轮。这样做也许能缩小差距，没有试。
+{{TODO}}- 没有让大模型「摆完、看检查结果、再改」反复几轮。这样做也许能缩小差距，没有试。
 - 只试了一个能在 4 GB 显卡上跑的小模型，更大的模型直接给坐标会不会好很多，不知道。
 - 不管插座、采光计算、承重、消防和风格；家具都按直角摆。
 
@@ -69,7 +69,7 @@ python -m pytest -q
 
 作者 Wenjie Luo（GitHub LUOaini1213），MIT 许可。代码在 AI 编程助手协助下写成；调试题、考题和标准答案都由 AI 助手编写，还没有真人核过。考题、出题说明和参考摆法在 data/ 里。
 
-成绩是定稿版（本地标签 frozen-before-exam）考出来的。考完之后修过几处小错，列在 DESIGN.md 末尾，没有拿修过的版本重新算成绩。立体画面用 three.js（MIT 许可，见 docs/vendor）。
+成绩是定稿版（本地标签 frozen-before-exam）考出来的，之后没有改过。考完之后改了什么，列在 DESIGN.md 末尾。立体画面用 three.js（MIT 许可，见 docs/vendor）。
 
 ## Summary in English
 

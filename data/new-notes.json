@@ -1,0 +1,264 @@
+{
+ "who": "AI 助手核对的，就是写这套程序的那个，不是真人，也不算盲核",
+ "when": "提醒的规则定下来（提交 ab3a4f7）之后才打开这 40 句；当时听到什么、提醒了什么，存在 results/after_exam/new_first_look.json",
+ "how": "一处算一次。算听错或听漏：家具种类、件数不对，多出或少了家具；话里说了宽或深、和实际摆的差 5 厘米以上（「至少」多少而默认尺寸已经够的不算）；说了格式里 13 种要求之一却没听到、听反、听成别的，或者凭空多出一条。不算：表里没有又没说尺寸的东西（落地灯、小凳子），风格，高度，能坐几个人",
+ "rooms": "句子是 gemma3:4b 写的，原样没改；房间大小照话里说的填，由 AI 助手填；门窗位置是统一假设的。有几句的房间大得不真实（30 米乘 40 米），只查听话，不拿来摆",
+ "sentences": {
+  "n01": {
+   "misheard_flagged": [
+    "没听到衣柜至少 1.8 米宽"
+   ],
+   "misheard_silent": [],
+   "false_alarm": []
+  },
+  "n02": {
+   "misheard_flagged": [],
+   "misheard_silent": [],
+   "false_alarm": []
+  },
+  "n03": {
+   "misheard_flagged": [
+    "没听到床箱不要靠墙"
+   ],
+   "misheard_silent": [],
+   "false_alarm": []
+  },
+  "n04": {
+   "misheard_flagged": [],
+   "misheard_silent": [
+    "懒人沙发听成三人沙发",
+    "没听到床不靠门"
+   ],
+   "false_alarm": []
+  },
+  "n05": {
+   "misheard_flagged": [],
+   "misheard_silent": [],
+   "false_alarm": []
+  },
+  "n06": {
+   "misheard_flagged": [],
+   "misheard_silent": [],
+   "false_alarm": []
+  },
+  "n07": {
+   "misheard_flagged": [],
+   "misheard_silent": [],
+   "false_alarm": []
+  },
+  "n08": {
+   "misheard_flagged": [
+    "没听到电视摆在沙发旁边"
+   ],
+   "misheard_silent": [
+    "多出一张话里没有的书桌"
+   ],
+   "false_alarm": []
+  },
+  "n09": {
+   "misheard_flagged": [],
+   "misheard_silent": [],
+   "false_alarm": []
+  },
+  "n10": {
+   "misheard_flagged": [],
+   "misheard_silent": [],
+   "false_alarm": []
+  },
+  "n11": {
+   "misheard_flagged": [],
+   "misheard_silent": [
+    "一把椅子听成单人沙发"
+   ],
+   "false_alarm": []
+  },
+  "n12": {
+   "misheard_flagged": [],
+   "misheard_silent": [],
+   "false_alarm": []
+  },
+  "n13": {
+   "misheard_flagged": [
+    "没听到书架至少 2.5 米"
+   ],
+   "misheard_silent": [],
+   "false_alarm": []
+  },
+  "n14": {
+   "misheard_flagged": [],
+   "misheard_silent": [
+    "没听到书桌 120 以上（话里没写单位）",
+    "没听到书柜至少 100 宽（话里没写单位）",
+    "椅子听成单人沙发"
+   ],
+   "false_alarm": []
+  },
+  "n15": {
+   "misheard_flagged": [],
+   "misheard_silent": [
+    "没听到书桌至少 140（话里没写单位）"
+   ],
+   "false_alarm": []
+  },
+  "n16": {
+   "misheard_flagged": [],
+   "misheard_silent": [],
+   "false_alarm": []
+  },
+  "n17": {
+   "misheard_flagged": [],
+   "misheard_silent": [],
+   "false_alarm": []
+  },
+  "n18": {
+   "misheard_flagged": [],
+   "misheard_silent": [],
+   "false_alarm": []
+  },
+  "n19": {
+   "misheard_flagged": [],
+   "misheard_silent": [],
+   "false_alarm": [
+    "最好能留出走动的地方：走得开本来就是必须守的规矩"
+   ]
+  },
+  "n20": {
+   "misheard_flagged": [],
+   "misheard_silent": [
+    "编出一条书桌靠墙",
+    "没听到床放中间"
+   ],
+   "false_alarm": []
+  },
+  "n21": {
+   "misheard_flagged": [],
+   "misheard_silent": [
+    "四把椅子的餐桌听成六人餐桌",
+    "四把椅子听成四张单人沙发"
+   ],
+   "false_alarm": []
+  },
+  "n22": {
+   "misheard_flagged": [
+    "没听到桌子对着电视"
+   ],
+   "misheard_silent": [],
+   "false_alarm": []
+  },
+  "n23": {
+   "misheard_flagged": [],
+   "misheard_silent": [],
+   "false_alarm": []
+  },
+  "n24": {
+   "misheard_flagged": [],
+   "misheard_silent": [],
+   "false_alarm": []
+  },
+  "n25": {
+   "misheard_flagged": [
+    "没听到桌子至少 1 米，按 0.8 米摆"
+   ],
+   "misheard_silent": [
+    "把房间 4×3 米听成要留一块 4×3 米的空地"
+   ],
+   "false_alarm": []
+  },
+  "n26": {
+   "misheard_flagged": [],
+   "misheard_silent": [
+    "「书桌不要挡路」听成书桌不正对着门"
+   ],
+   "false_alarm": []
+  },
+  "n27": {
+   "misheard_flagged": [],
+   "misheard_silent": [
+    "没听到梳妆台边有窗"
+   ],
+   "false_alarm": []
+  },
+  "n28": {
+   "misheard_flagged": [],
+   "misheard_silent": [
+    "没听到小花盆放茶几边"
+   ],
+   "false_alarm": []
+  },
+  "n29": {
+   "misheard_flagged": [],
+   "misheard_silent": [],
+   "false_alarm": []
+  },
+  "n30": {
+   "misheard_flagged": [],
+   "misheard_silent": [
+    "一张小沙发摆成两张沙发"
+   ],
+   "false_alarm": []
+  },
+  "n31": {
+   "misheard_flagged": [],
+   "misheard_silent": [],
+   "false_alarm": []
+  },
+  "n32": {
+   "misheard_flagged": [],
+   "misheard_silent": [
+    "没听到电视柜 80 宽（话里没写单位）"
+   ],
+   "false_alarm": []
+  },
+  "n33": {
+   "misheard_flagged": [],
+   "misheard_silent": [],
+   "false_alarm": []
+  },
+  "n34": {
+   "misheard_flagged": [],
+   "misheard_silent": [
+    "没听到书桌至少 120 宽（话里没写单位）"
+   ],
+   "false_alarm": []
+  },
+  "n35": {
+   "misheard_flagged": [],
+   "misheard_silent": [
+    "「不要挡路」听成床不正对着门"
+   ],
+   "false_alarm": []
+  },
+  "n36": {
+   "misheard_flagged": [],
+   "misheard_silent": [],
+   "false_alarm": []
+  },
+  "n37": {
+   "misheard_flagged": [],
+   "misheard_silent": [],
+   "false_alarm": [
+    "最好能放下8个人：说的是沙发能坐几个人，不是还要放什么"
+   ],
+   "note": "「至少2米」说的是书柜高度，程序不管高度，提醒没用上是对的，不算乱提醒，也不算听错"
+  },
+  "n38": {
+   "misheard_flagged": [],
+   "misheard_silent": [],
+   "false_alarm": [
+    "能放下4个人：说的是沙发能坐几个人，不是还要放什么"
+   ]
+  },
+  "n39": {
+   "misheard_flagged": [],
+   "misheard_silent": [],
+   "false_alarm": [
+    "最好能放5个人：说的是沙发能坐几个人，不是还要放什么"
+   ]
+  },
+  "n40": {
+   "misheard_flagged": [],
+   "misheard_silent": [],
+   "false_alarm": []
+  }
+ }
+}

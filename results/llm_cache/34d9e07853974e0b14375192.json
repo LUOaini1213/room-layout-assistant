@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"bed_king\",\"count\":1},{\"type\":\"dresser\",\"count\":1},{\"type\":\"tv_stand\",\"count\":1}],\"wishes\":[{\"kind\":\"facing\",\"item\":\"bed_king\",\"target\":\"window\"},{\"kind\":\"against_wall\",\"item\":\"dresser\"}],\"unsupported\":[\"卧室是 5.2 米 X4.8 米。\"]}",
+ "seconds": 4.68,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1142,
+ "output_tokens": 81,
+ "user": "话：卧室是5.2米X4.8米。要买一张大床，一个梳妆台，还有一个电视柜，最好把床对着窗户，梳妆台靠墙，电视柜的话…随便，只要不碍事。"
+}

@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"bed_double\",\"count\":1},{\"type\":\"desk\",\"count\":1},{\"type\":\"chest\",\"count\":1}],\"wishes\":[],\"unsupported\":[\"卧室是 4 米 X5 米\",\"柜子的话就随便吧，最好别太占地方\",\"床要能躺着\",\"书桌要能放电脑\",\"要整齐一点\"]}",
+ "seconds": 4.7,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1143,
+ "output_tokens": 76,
+ "user": "话：那个…卧室是4米X5米。要放一张床，书桌，还有柜子… 柜子的话就随便吧，最好别太占地方，床要能躺着，书桌要能放电脑，要整齐一点。"
+}

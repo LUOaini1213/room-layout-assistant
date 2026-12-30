@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"desk\",\"count\":1},{\"type\":\"storage\",\"count\":1},{\"type\":\"sofa_3\",\"count\":1},{\"type\":\"coffee_table\",\"count\":1}],\"wishes\":[],\"unsupported\":[\"书房8.5米长10米，要摆一张书桌、一个文件柜，还有个沙发，沙发最好能放个茶几，书桌宽度要够我放书，至少90宽，文件柜要高一点，能到天花板\"]}",
+ "seconds": 5.37,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1145,
+ "output_tokens": 99,
+ "user": "话：书房8.5米长10米，要摆一张书桌、一个文件柜，还有个沙发，沙发最好能放个茶几，书桌宽度要够我放书，至少90宽，文件柜要高一点，能到天花板。"
+}

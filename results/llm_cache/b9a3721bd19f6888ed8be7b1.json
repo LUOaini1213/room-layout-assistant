@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"bed_double\",\"count\":1},{\"type\":\"nightstand\",\"count\":1},{\"type\":\"desk\",\"count\":1}],\"wishes\":[],\"unsupported\":[\"请问，我家老人的房是 9 米宽，10 米长，我想买一张床，一个床头柜，和一张小书桌，床要能放下双人床，书桌要够宽，能放电脑，谢谢安排！\"]}",
+ "seconds": 4.95,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1142,
+ "output_tokens": 90,
+ "user": "话：请问，我家老人的房是9米宽，10米长，我想买一张床，一个床头柜，和一张小书桌，床要能放下双人床，书桌要够宽，能放电脑，谢谢安排！"
+}

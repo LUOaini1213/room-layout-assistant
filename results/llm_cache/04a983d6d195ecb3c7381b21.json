@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"sofa_2\",\"count\":1,\"w\":1.8},{\"type\":\"tv_stand\",\"count\":1},{\"type\":\"other\",\"count\":1}],\"wishes\":[],\"unsupported\":[\"客厅 13 米长，11 米宽。要沙发、电视柜、落地灯，沙发宽大概 180cm 左右，电视柜要能放个 Xbox，落地灯放在沙发旁边，别影响看电视。\"]}",
+ "seconds": 5.41,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1142,
+ "output_tokens": 99,
+ "user": "话：客厅13米长，11米宽。要沙发、电视柜、落地灯，沙发宽大概180cm左右，电视柜要能放个Xbox，落地灯放在沙发旁边，别影响看电视。"
+}

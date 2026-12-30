@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"sofa_3\",\"count\":1},{\"type\":\"tv_stand\",\"count\":1},{\"type\":\"bookshelf\",\"count\":1}],\"wishes\":[],\"unsupported\":[\"客厅是 20x10 米，希望电视柜别太窄，至少 120 宽，沙发要能坐下 5 个人，东西摆放整齐点儿\"]}",
+ "seconds": 4.89,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1140,
+ "output_tokens": 81,
+ "user": "话：客厅是20x10米，要沙发、电视、书架，希望电视柜别太窄，至少120宽，沙发要能坐下5个人，书架要靠窗摆，东西摆放整齐点儿。"
+}

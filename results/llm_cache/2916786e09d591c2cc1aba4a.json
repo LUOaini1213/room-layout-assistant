@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"sofa_3\",\"count\":1},{\"type\":\"tv_stand\",\"count\":1},{\"type\":\"dining_table_6\",\"count\":1}],\"wishes\":[],\"unsupported\":[\"客厅 16 米长，14 米宽。\"]}",
+ "seconds": 4.25,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1139,
+ "output_tokens": 59,
+ "user": "话：客厅16米长，14米宽。沙发、电视、餐椅要，希望沙发摆在窗户旁边，电视柜可以靠墙放，餐椅要能坐6个，空间要开阔点儿。"
+}

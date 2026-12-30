@@ -71,6 +71,24 @@ def exam_part(x):
     return re.sub(r'(\n- [^\n]+)\n\n(?=- )', r'\1\n', text)
 
 
+def after_part(old, new, notice):
+    """考完之后改的东西。数从 results/after_exam/ 来，另列，不和成绩混在一起。"""
+    a, b, c = (new[k] for k in MAIN)
+    before, w, extra = old['model_solver'], new['words_solver'], notice['new']
+    flagged = [k for k, v in notice['exam_failures_flagged'].items() if v]
+    misheard = extra['misheard_flagged'] + extra['misheard_silent']
+    out = ['## 考完之后改了什么（不是成绩）',
+           '没达到的那条，毛病是听漏了自己不知道。所以加了一步对账：把原话里的每个长度、件数和摆放说法，拿去和听到的家具、要求比。对不上的半句先拿去再问模型一次，'
+           '还对不上，就把原话列给用户看，例如「话里这几处没用上，请看一眼是不是听漏了：「衣柜要两米的」」。网页里也有。',
+           f"看过题之后，用改过的程序在同一套 {b['questions']} 道题上又跑了一次：大模型听、求解器摆过 {b['passed']} 道（考试时 {before['passed']} 道），"
+           f"没做到的要求 {b['unmet']} 处，说出来 {b['unmet_admitted']} 处（考试时 {before['unmet']} 处说出 {before['unmet_admitted']} 处）；"
+           f"大模型直接给坐标 {a['passed']} 道，写死的规则 {c['passed']} 道，关键词听、求解器摆 {w['passed']} 道。**这些题已经看过，这几个数不能当成绩**，上面的表才是。",
+           f"提醒准不准，另外查过：请另一个没看过程序的本机模型（gemma3:4b）写了 {extra['sentences']} 句新话，提醒的规则定下来之后才打开，由 AI 助手逐句对照原话核对。"
+           f"听错或听漏的 {misheard} 处里，提醒了 {extra['misheard_flagged']} 处；没听错却提醒了的有 {extra['false_alarm']} 处。所以没有提醒不等于全听对了。"]
+    assert len(flagged) <= len(notice['exam_failures_flagged'])
+    return '\n\n'.join(out)
+
+
 def yes(x):
     return '达到' if x else '**没达到**'
 
@@ -86,7 +104,7 @@ def build():
         body = exam_part(x)
         eng = (f"On {n} questions written by another AI assistant that had not seen the code, full passes were {a['passed']} (model gives coordinates), {b['passed']} (model listens, solver places) and {c['passed']} (fixed rules). "
                f"All {n - b['passed']} failures of the second approach were misheard sentences, not bad placements; a simple retry search placed almost as well as the solver ({x['model_search']['passed']}). "
-               'It does not notice requirements it failed to hear.')
+               'In the exam it did not notice requirements it failed to hear; a reminder that lists unused parts of the sentence was added afterwards and has not been through a fresh exam.')
     else:
         head = (f"正式考试还没考。在自己写的 {n} 句调试题上，大模型直接给坐标通过 {a['passed']} 句，大模型听、求解器摆通过 {b['passed']} 句；这些句子参与了调试，不能当成绩。")
         body = (f'正式考题由别人出，程序定稿之后才考，现在还没有成绩。下面是自己写的 {n} 句调试题，提示词、关键词表和规则都对着这些句子改过，'
@@ -99,9 +117,13 @@ def build():
              '所以网页里用反复试够用；求解器多出来的好处是，家具本身塞不进去时能给出证明。')
     body += (f"\n\n求解器摆一间房用时的中位数是 {b['place_seconds_median']:g} 秒，最长 {b['place_seconds_max']:g} 秒；大模型听一句话的中位数是 {b['model_seconds_median']:g} 秒"
              '（4 核笔记本，求解 2 个线程、每次限时 5 秒，模型在 4 GB 显卡上，同时有别的程序在跑）。')
+    after, notice = read('after_exam/summary.json'), read('after_exam/notice.json')
+    ok = bool(exam and after and notice and 'new' in notice)
+    extra = after_part(x, after['methods'], notice) if ok else ''
+    todo = ('- 提醒「没用上的原话」只在看过的题和一小批新句子上查过。要知道整体好了多少，得请别人另出一批新题再考。\n' if ok else '')
     m = f"改坏 {len(mut)} 处关键代码，测试抓住了 {sum(q['caught'] for q in mut)} 处（results/mutation.json）。" if mut else ''
     t = open(os.path.join(HERE, 'tools', 'README.tmpl.md'), encoding='utf-8').read()
-    for k, v in (('HEADLINE', head), ('RESULT', body), ('MUTATION', m), ('ENGLISH', eng)):
+    for k, v in (('HEADLINE', head), ('RESULT', body), ('MUTATION', m), ('ENGLISH', eng), ('AFTER', extra), ('TODO', todo)):
         t = t.replace('{{' + k + '}}', v)
     assert '{{' not in t
     return t

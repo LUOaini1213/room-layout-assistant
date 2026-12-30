@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"sofa_3\",\"count\":1,\"w\":1.6},{\"type\":\"coffee_table\",\"count\":1,\"w\":1}],\"wishes\":[],\"unsupported\":[\"18 米长 22 米宽的房子，简直是浪费！\"]}",
+ "seconds": 4.04,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1143,
+ "output_tokens": 59,
+ "user": "话：18米长22米宽的房子，简直是浪费！我只想摆个舒服的沙发，一个大沙发就行了，最好能放5个人，尺寸要合适，1.6米宽就够了，还有一张小茶几，1米左右就行！"
+}

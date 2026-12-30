@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"bed_single\",\"count\":1},{\"type\":\"desk\",\"count\":1,\"w\":0.5},{\"type\":\"storage\",\"count\":1}],\"wishes\":[{\"kind\":\"not_against_wall\",\"item\":\"storage\"}],\"unsupported\":[\"喂，我卧室是 3.5 米长，4 米宽。\"]}",
+ "seconds": 4.5,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1146,
+ "output_tokens": 73,
+ "user": "话：喂，我卧室是3.5米长，4米宽。要买一张单人床，一个书桌，跟一个小床箱，书桌要50cm宽，不然太挤了！床箱最好不要太靠墙，留点空间。"
+}

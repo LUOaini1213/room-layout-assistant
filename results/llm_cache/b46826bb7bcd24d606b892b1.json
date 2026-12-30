@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"desk\",\"count\":1},{\"type\":\"bookshelf\",\"count\":1},{\"type\":\"armchair\",\"count\":1}],\"wishes\":[],\"unsupported\":[\"书房 14 米长 16 米\",\"书桌要宽，至少 140\",\"书柜宽度可以适中\",\"躺椅要舒服\"]}",
+ "seconds": 4.64,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1139,
+ "output_tokens": 72,
+ "user": "话：书房14米长16米，我要一张大书桌，书柜，还有个躺椅，要摆放整齐，书桌要宽，至少140，书柜宽度可以适中，躺椅要舒服！"
+}

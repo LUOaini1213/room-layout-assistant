@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"bed_double\",\"count\":1},{\"type\":\"tv_stand\",\"count\":1,\"w\":0.8}],\"wishes\":[{\"kind\":\"facing\",\"item\":\"tv_stand\",\"target\":\"window\"}],\"unsupported\":[\"你好，我家租的 3 米 X3.5 米，要买一张床和电视柜，电视柜大概 80 宽吧，不然太挤了！最好电视柜正对着窗，显得宽敞点。\"]}",
+ "seconds": 5.22,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1140,
+ "output_tokens": 101,
+ "user": "话：你好，我家租的 3米X3.5米，要买一张床和电视柜，电视柜大概80宽吧，不然太挤了！最好电视柜正对着窗，显得宽敞点。"
+}

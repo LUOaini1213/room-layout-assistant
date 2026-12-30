@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"bed_double\",\"count\":1},{\"type\":\"nightstand\",\"count\":1},{\"type\":\"desk\",\"count\":1}],\"wishes\":[{\"kind\":\"in_corner\",\"item\":\"desk\"},{\"kind\":\"not_facing_door\",\"item\":\"bed_double\"}],\"unsupported\":[\"你好！房间 3 米 X3 米，要买一张床、一个床头柜、还有个小书桌，床大概 1.5 米长\"]}",
+ "seconds": 5.07,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1139,
+ "output_tokens": 94,
+ "user": "话：你好！房间 3米X3米，要买一张床、一个床头柜、还有个小书桌，床大概1.5米长，其他东西的话，希望书桌能放在角落，不要挡路。"
+}

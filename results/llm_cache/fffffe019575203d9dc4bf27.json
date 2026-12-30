@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"bed_double\",\"count\":1},{\"type\":\"desk\",\"count\":1},{\"type\":\"wardrobe\",\"count\":1}],\"wishes\":[],\"unsupported\":[\"哎呀，打扰了！我房 3.5 米 x 4 米\"]}",
+ "seconds": 4.01,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1138,
+ "output_tokens": 57,
+ "user": "话：哎呀，打扰了！我房 3.5米 x 4米，要买个床，一个书桌，还有个衣柜，求摆放建议，希望书桌不要太占地方，最好能留点走动空间。"
+}

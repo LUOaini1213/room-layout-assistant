@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"dining_table_2\",\"count\":1},{\"type\":\"other\",\"count\":3,\"name\":\"椅子\"}],\"wishes\":[{\"kind\":\"open_area\",\"value\":4,\"value2\":3}],\"unsupported\":[\"桌子能宽一些，至少 1 米；椅子摆成对，对角摆放，有条不紊\"]}",
+ "seconds": 4.4,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1134,
+ "output_tokens": 71,
+ "user": "话：大概4米长，3米宽，要一张餐桌和椅子，大概3把椅子，希望桌子能宽一些，至少1米，椅子摆成对，对角摆放，有条不紊。"
+}

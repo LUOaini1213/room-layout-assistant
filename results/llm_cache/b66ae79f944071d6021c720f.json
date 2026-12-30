@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"bed_king\",\"count\":1},{\"type\":\"desk\",\"count\":1},{\"type\":\"coffee_table\",\"count\":1}],\"wishes\":[{\"kind\":\"facing\",\"item\":\"bed_king\",\"target\":\"window\"},{\"kind\":\"not_facing_door\",\"item\":\"desk\"}],\"unsupported\":[\"那个... 老妈的房我最近有点忙，那间 12 米宽，8 米长的房间，空间要开阔一点点\"]}",
+ "seconds": 5.16,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1151,
+ "output_tokens": 96,
+ "user": "话：那个... 老妈的房我最近有点忙，想请你们帮我看看，那间12米宽，8米长的房间，我想放一张大床、一个书桌和一张茶几，最好床能对着窗户，书桌也不要挡路，空间要开阔一点点。"
+}

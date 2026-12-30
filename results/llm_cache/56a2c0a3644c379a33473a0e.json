@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"sofa_3\",\"count\":1},{\"type\":\"coffee_table\",\"count\":1},{\"type\":\"bookshelf\",\"count\":1}],\"wishes\":[],\"unsupported\":[\"30 米长 40 米宽，有点吓人！\"]}",
+ "seconds": 4.03,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1146,
+ "output_tokens": 57,
+ "user": "话：30米长40米宽，有点吓人！想放沙发，一个大U型沙发，最好能放下8个人，还有茶几，要大一点，至少1.2米宽。再来个书柜，要高一点，至少2米！"
+}

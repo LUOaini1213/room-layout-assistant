@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"desk\",\"count\":1},{\"type\":\"bookshelf\",\"count\":1},{\"type\":\"armchair\",\"count\":1}],\"wishes\":[],\"unsupported\":[\"书房 12 米长 15 米宽，想放一张书桌、书柜和一把椅子，书桌最好能放个电脑，椅子靠背要舒服点，桌子要宽一些，至少 80 宽\"]}",
+ "seconds": 5.08,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1139,
+ "output_tokens": 89,
+ "user": "话：书房12米长15米宽，想放一张书桌、书柜和一把椅子，书桌最好能放个电脑，椅子靠背要舒服点，桌子要宽一些，至少80宽。"
+}

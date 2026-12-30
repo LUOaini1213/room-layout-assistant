@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"sofa_3\",\"count\":1},{\"type\":\"desk\",\"count\":1,\"w\":0.6},{\"type\":\"tv_stand\",\"count\":1}],\"wishes\":[],\"unsupported\":[\"客厅 18m x 9m，要沙发、餐桌、电视。沙发要大一点，最好能放个小沙发，餐桌可以排 4 个，电视摆在沙发旁边，别太拥挤\"]}",
+ "seconds": 5.1,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1135,
+ "output_tokens": 90,
+ "user": "话：客厅18m x 9m，要沙发、餐桌、电视。沙发要大一点，最好能放个小沙发，餐桌可以排4个，电视摆在沙发旁边，别太拥挤。"
+}
