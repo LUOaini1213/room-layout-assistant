@@ -1,0 +1,8 @@
+{
+ "text": "{\n  \"fits\": true,\n  \"items\": [\n    {\n      \"type\": \"bed_king\",\n      \"back\": \"N\",\n      \"x\": 0.25,\n      \"y\": 1.3\n    },\n    {\n      \"type\": \"wardrobe\",\n      \"back\": \"S\",\n      \"x\": 1.85,\n      \"y\": 0.4\n    }\n  ],\n  \"not_done\": []\n}",
+ "seconds": 7.15,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1202,
+ "output_tokens": 115,
+ "user": "房间东西 2.2 米，南北 2 米（x 从 0 到 2.2，y 从 0 到 2）。门在南墙，x 从 0.1 到 0.8，往屋里开。窗在北墙，x 从 0.6 到 1.6，窗台高 0.9。\n话：2 米 2 乘 2 米的小间，想塞进 1.8 米的大床和一个衣柜"
+}

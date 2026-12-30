@@ -1,0 +1,8 @@
+{
+ "text": "{\n  \"fits\": true,\n  \"items\": [\n    {\n      \"type\": \"tv_stand\",\n      \"back\": \"S\",\n      \"x\": 1.7,\n      \"y\": 0\n    },\n    {\n      \"type\": \"sofa_2\",\n      \"back\": \"N\",\n      \"x\": 1.95,\n      \"y\": 3.6\n    },\n    {\n      \"type\": \"side_table\",\n      \"back\": \"S\",\n      \"x\": 2.4,\n      \"y\": 3.15\n    }\n  ],\n  \"not_done\": []\n}",
+ "seconds": 6.9,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1197,
+ "output_tokens": 155,
+ "user": "房间东西 4.4 米，南北 3.6 米（x 从 0 到 4.4，y 从 0 到 3.6）。门在南墙，x 从 2.8 到 3.7，往屋里开。窗在北墙，x 从 1.4 到 3，窗台高 0.9。\n话：电视柜在西墙正中间，沙发面对着它，双人的就行，边几挨着沙发"
+}

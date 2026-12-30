@@ -1,0 +1,152 @@
+[
+ {
+  "file": "layout/room.py",
+  "change": "压 5 厘米不算重叠",
+  "caught": true,
+  "by": "test_wish[18]"
+ },
+ {
+  "file": "layout/check.py",
+  "change": "不再检查挡窗",
+  "caught": true,
+  "by": "test_same_verdicts_on_random_layouts"
+ },
+ {
+  "file": "layout/check.py",
+  "change": "门前只看 5 厘米",
+  "caught": true,
+  "by": "test_same_verdicts_on_random_layouts"
+ },
+ {
+  "file": "layout/check.py",
+  "change": "不再检查走不走得到",
+  "caught": true,
+  "by": "test_same_verdicts_on_random_layouts"
+ },
+ {
+  "file": "layout/check.py",
+  "change": "不管第二扇门",
+  "caught": true,
+  "by": "test_same_verdicts_on_random_layouts"
+ },
+ {
+  "file": "layout/check.py",
+  "change": "电视背对沙发也算对着",
+  "caught": true,
+  "by": "test_same_verdicts_on_random_layouts"
+ },
+ {
+  "file": "layout/check.py",
+  "change": "床头柜隔半米也算贴着床",
+  "caught": true,
+  "by": "test_same_verdicts_on_random_layouts"
+ },
+ {
+  "file": "layout/check.py",
+  "change": "有一件做到就算全做到",
+  "caught": true,
+  "by": "test_wish[38]"
+ },
+ {
+  "file": "layout/room.py",
+  "change": "家具可以摆进凹角",
+  "caught": true,
+  "by": "test_same_verdicts_on_random_layouts"
+ },
+ {
+  "file": "layout/room.py",
+  "change": "左右手弄反",
+  "caught": true,
+  "by": "test_same_ears"
+ },
+ {
+  "file": "layout/catalog.py",
+  "change": "家具算小 5 厘米",
+  "caught": true,
+  "by": "test_same_verdicts_on_random_layouts"
+ },
+ {
+  "file": "layout/solve.py",
+  "change": "求解器不管使用空间",
+  "caught": true,
+  "by": "test_matches_brute_force[room0-types0-wishes0]"
+ },
+ {
+  "file": "layout/solve.py",
+  "change": "求解器不管走路",
+  "caught": true,
+  "by": "test_debug_questions_with_true_requirements"
+ },
+ {
+  "file": "layout/solve.py",
+  "change": "求解器躲着要求走",
+  "caught": true,
+  "by": "test_debug_questions_with_true_requirements"
+ },
+ {
+  "file": "layout/solve.py",
+  "change": "锁住的家具也会动",
+  "caught": false,
+  "by": null
+ },
+ {
+  "file": "layout/solve.py",
+  "change": "一律说「证明摆不下」",
+  "caught": true,
+  "by": "test_free_model_does_not_cry_wolf"
+ },
+ {
+  "file": "layout/hear.py",
+  "change": "模型编的尺寸照收",
+  "caught": true,
+  "by": "test_model_numbers_must_be_in_the_sentence"
+ },
+ {
+  "file": "layout/hear.py",
+  "change": "不核对模型漏了家具",
+  "caught": true,
+  "by": "test_gaps_point_out_what_the_model_missed"
+ },
+ {
+  "file": "layout/words.py",
+  "change": "1米8 听成 1 米",
+  "caught": true,
+  "by": "test_same_ears"
+ },
+ {
+  "file": "layout/exam.py",
+  "change": "打分不看家具对不对",
+  "caught": true,
+  "by": "test_grading"
+ },
+ {
+  "file": "layout/exam.py",
+  "change": "摆不下的题一律给过",
+  "caught": true,
+  "by": "test_grading"
+ },
+ {
+  "file": "layout/export.py",
+  "change": "图纸比例差十倍",
+  "caught": true,
+  "by": "test_dxf_sizes_read_back"
+ },
+ {
+  "file": "docs/engine.js",
+  "change": "网页不查重叠",
+  "caught": true,
+  "by": "test_same_verdicts_on_random_layouts"
+ },
+ {
+  "file": "docs/engine.js",
+  "change": "网页把床尾当床头",
+  "caught": false,
+  "by": null
+ },
+ {
+  "file": "docs/listen.js",
+  "change": "网页听不懂墙角",
+  "caught": true,
+  "by": "test_same_ears"
+ }
+]

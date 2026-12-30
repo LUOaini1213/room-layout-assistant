@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"bed_double\",\"count\":1,\"w\":1.5}],\"wishes\":[{\"kind\":\"not_facing_door\",\"item\":\"bed_double\",\"target\":\"door\"},{\"kind\":\"against_wall\",\"item\":\"dresser\",\"wall\":\"window_wall\"}],\"unsupported\":[\"3米6*4米2的房间\"]}",
+ "seconds": 4.76,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1122,
+ "output_tokens": 67,
+ "user": "话：3米6*4米2的房间 放个1米5的床 床尾不要正对着门 化妆台要靠窗"
+}

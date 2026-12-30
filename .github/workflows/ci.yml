@@ -1,0 +1,22 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install -r requirements.txt
+      - run: python tools/export_catalog.py && git diff --exit-code docs/catalog.js
+        env:
+          PYTHONPATH: .
+      - run: python tools/build_readme.py --check
+        env:
+          PYTHONPATH: .
+      - run: python -m pytest -q

@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"bed_double\",\"count\":1},{\"type\":\"desk\",\"count\":1}],\"wishes\":[{\"kind\":\"against_wall\",\"item\":\"bed_double\"},{\"kind\":\"near\",\"item\":\"desk\",\"target\":\"window\"}],\"unsupported\":[\"3.6 米乘 3 米的卧室，门口别挡\"]}",
+ "seconds": 9.83,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1121,
+ "output_tokens": 67,
+ "user": "话：3.6 米乘 3 米的卧室，双人床，床头靠墙，窗边放书桌，门口别挡"
+}

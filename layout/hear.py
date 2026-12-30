@@ -2,6 +2,9 @@
 
 模型说的每个尺寸都要在原话里找得到，找不到就按标准尺寸；方位词由程序换成东南西北。
 """
+import json
+import re
+
 from . import catalog as C
 from . import words
 from .llm import ask
@@ -28,19 +31,23 @@ TYPES = '；'.join(f'{k}={v[0]}' for k, v in C.FURNITURE.items() if k != 'other'
 SYSTEM = f"""你把用户的一句话变成家具清单和摆放要求，只输出 JSON。不要自己加东西，不要给坐标。
 
 家具种类：{TYPES}；other=表里没有的东西（写 name、w、d）。
-没说多大的床写 bed_double；1.8 米的床写 bed_king；只说沙发写 sofa_3；只说餐桌写 dining_table_4；放电视的柜子、电视都写 tv_stand。
-furniture：每种一项，count 是件数。话里说了这件家具多宽才写 w（米），说了多深才写 d，没说就不写。
+斗柜、五斗橱、抽屉柜写 chest；化妆台写 dresser；写字台、电脑桌写 desk；小圆桌写 side_table。
+没说多大的床写 bed_double；1.8 米的床写 bed_king；双人沙发写 sofa_2；没说几人的沙发写 sofa_3；没说几人的餐桌写 dining_table_4；电视、放电视的柜子都写 tv_stand。
+furniture：话里提到的每一种家具都要写，一种一项，count 是件数。话里说了这件家具多宽才写 w（米），说了多深才写 d，没说就不写。
 
 要求 wishes 的 kind：
 """ + '\n'.join(f'- {k}：{a}。例：{b}' for k, a, b in KIND_HELP) + """
 
 item 是主语家具，target 是另一样东西：window、door 或某种家具。
 wall 只能取：N 北、S 南、E 东、W 西；window_wall 有窗的墙；door_wall 有门的墙；opposite_door 门对面的墙；opposite_window 窗对面的墙；left_of_door 进门左手边的墙；right_of_door 进门右手边的墙；long_wall 长的墙；short_wall 短的墙；any 随便哪面墙。
-一句里有几个要求就写几条，没有就写空列表。
-下面这些不用写成要求：房间多大、门口别挡、别挡窗户、要走得开。
-unsupported：和摆放位置无关、上面写不下的话（风格、价格、颜色、灯光、心情），照抄原话；没有就写空列表。
+一件家具有几个要求就分开写几条；后半句没说主语，就接着说前面那件。没有要求就写空列表。
+下面这些不要写成要求，也不要写进 unsupported：房间多大、是什么房间、门口别挡、别挡窗户、要走得开。
+unsupported：只写和摆放位置无关的话（风格、价格、颜色、灯光、心情），照抄原话；没有就写空列表。
 
-例子
+例子一
+话：进门右手边那面墙正中放斗柜，离窗远点，电视对着双人沙发，衣柜别挡窗，预算紧。
+{"furniture":[{"type":"chest","count":1},{"type":"tv_stand","count":1},{"type":"sofa_2","count":1},{"type":"wardrobe","count":1}],"wishes":[{"kind":"against_wall","item":"chest","wall":"right_of_door"},{"kind":"centered","item":"chest"},{"kind":"far","item":"chest","target":"window"},{"kind":"facing","item":"tv_stand","target":"sofa_2"}],"unsupported":["预算紧"]}
+例子二
 话：儿童房放一张小床和 1.2 米宽的写字台，写字台挨着窗，床靠墙角放，颜色活泼点。
 {"furniture":[{"type":"bed_single","count":1},{"type":"desk","count":1,"w":1.2}],"wishes":[{"kind":"near","item":"desk","target":"window"},{"kind":"in_corner","item":"bed_single"}],"unsupported":["颜色活泼点"]}"""
 
@@ -57,10 +64,56 @@ SCHEMA = {'type': 'object', 'required': ['furniture', 'wishes', 'unsupported'], 
     'unsupported': {'type': 'array', 'maxItems': 5, 'items': {'type': 'string'}}}}
 
 
-def listen(text):
-    """返回 (要求, 秒, 是不是缓存)；要求格式和 words.listen 一样。"""
+ROOM_TALK = re.compile(r'[\d一二两三四五六七八九十半]\s*米|米\s*\d|面积|平方|门|窗|过道|阳台|(?:房间?|卧|客厅?|餐厅?|书房|厅|室|屋|间)(?:里|内)?$|缺.{0,3}角')
+VAGUE = ('沙发', '餐桌', '饭桌', '大床', '小床')      # 这些词本身没说清是哪种，不拿来挑模型的错
+
+
+def missed(text, spec):
+    """原话里点了名、清单里却没有的家具：[(原词, 种类)]。「不要电视」这种不算。"""
+    have = {f['type'] for f in spec['furniture']}
+    return [(text[a:b], kind) for a, b, kind in words.mentions(text)
+            if kind != 'bed' and text[a:b] not in VAGUE and kind not in have
+            and not re.search(r'(?:不要|不放|不用|不摆|没有|别放|不买|不需要|拿走|扔掉).{0,3}$', text[max(0, a - 7):a])]
+
+
+def gaps(text, spec, wishes=True):
+    """拿关键词表核对模型的回答：原话里白纸黑字的家具、要求，它有没有漏。返回要提醒它的话。"""
+    out = [f'话里提到了「{said}」，清单里没有 {kind}' for said, kind in missed(text, spec)]
+    if wishes:
+        got = {(w['kind'], w.get('item')) for w in spec['wishes']}
+        for w in words.listen(text)['wishes']:
+            if (w['kind'], w.get('item')) in got:
+                continue
+            if any(k == w['kind'] and i and w.get('item') and C.same_kind(i, w['item']) for k, i in got):
+                continue
+            name = C.FURNITURE[w['item']][0] if w.get('item') else '整个房间'
+            out.append(f"{name}可能还有一条 {w['kind']} 的要求没写")
+    return list(dict.fromkeys(out))[:5]
+
+
+def again(text, raw, notes):
+    """把核对结果告诉模型，请它看着原话重写一次。改不改由它定。"""
+    return f"话：{text}\n你刚才的回答：{json.dumps(raw, ensure_ascii=False)}\n核对发现：{'；'.join(notes)}。请对照原话重新输出完整的 JSON；核对得不对的就不用改。"
+
+
+def listen(text, recheck=True):
+    """返回 (要求, 秒, 是不是缓存)；要求格式和 words.listen 一样。漏了东西就提醒一次，最多一次。"""
     raw, sec, cached = ask(SYSTEM, f'话：{text}', SCHEMA, 500)
-    return (tidy(raw, text) if raw else {'furniture': [], 'wishes': [], 'unsupported': [], 'broken': True}), sec, cached
+    if not raw:
+        return {'furniture': [], 'wishes': [], 'unsupported': [], 'broken': True}, sec, cached
+    spec = tidy(raw, text)
+    notes = gaps(text, spec) if recheck else []
+    if notes:
+        raw2, sec2, cached2 = ask(SYSTEM, again(text, raw, notes), SCHEMA, 500)
+        sec, cached = round(sec + sec2, 2), cached and cached2
+        if raw2:
+            new = tidy(raw2, text)
+            if len(gaps(text, new)) <= len(notes):
+                spec = {**new, 'rechecked': notes}
+        for kind, said in {k: s for s, k in missed(text, spec)}.items():      # 提醒过还是漏，就由程序补上，并且说出来
+            spec['furniture'].append({'type': kind, 'count': 1})
+            spec.setdefault('filled', []).append(said)
+    return spec, sec, cached
 
 
 def _said(v, heard):
@@ -96,7 +149,8 @@ def tidy(raw, text):
         else:
             furn[key] = g
     out = {'furniture': list(furn.values()), 'wishes': [],
-           'unsupported': [str(x) for x in raw.get('unsupported') or [] if str(x).strip()]}
+           'unsupported': [str(x).strip('，。 ') for x in raw.get('unsupported') or []
+                           if str(x).strip() and not ROOM_TALK.search(str(x).strip('，。 ')) and not words.mentions(str(x))]}
     for w in raw.get('wishes') or []:
         k = w.get('kind')
         g = {'kind': k}

@@ -1,0 +1,8 @@
+{
+ "text": "{\n  \"fits\": true,\n  \"items\": [\n    {\n      \"type\": \"bed_double\",\n      \"back\": \"N\",\n      \"x\": 0.5,\n      \"y\": 1.6\n    },\n    {\n      \"type\": \"crib\",\n      \"back\": \"S\",\n      \"x\": 2.8,\n      \"y\": 0.4\n    },\n    {\n      \"type\": \"dresser\",\n      \"back\": \"N\",\n      \"x\": 3.5,\n      \"y\": 1.6\n    }\n  ],\n  \"not_done\": []\n}",
+ "seconds": 8.25,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1197,
+ "output_tokens": 153,
+ "user": "房间东西 4.2 米，南北 3.6 米（x 从 0 到 4.2，y 从 0 到 3.6）。门在南墙，x 从 0.2 到 1.1，往屋里开。窗在北墙，x 从 2.6 到 4，窗台高 0.9。\n话：双人床旁边放婴儿床，婴儿床离窗户远一点，再放个五斗柜"
+}

@@ -19,6 +19,9 @@ METHODS = {
     'words_rules': '③ 写死的规则',
     'words_solver': '④ 关键词听、求解器摆（对照）',
     'model_rules': '⑤ 模型听、规则摆（对照）',
+    'model_search': '⑥ 模型听、反复试着摆（对照）',
+    'once_solver': '⑦ ②去掉漏项核对（对照）',
+    'direct_pushed': '⑧ ①里出界的家具替它推回屋里（对照）',
     'truth_solver': '标准答案直接给求解器（上限）',
 }
 
@@ -27,22 +30,26 @@ def answer(method, q):
     """只给做法看 text 和 room；truth_solver 是看答案的上限对照。"""
     from . import hear, words
     room = Room(q['room'])
-    if method == 'direct':
-        from .direct import arrange_direct
-        return arrange_direct(q['room'], q['text'])
+    if method.startswith('direct'):
+        from .direct import arrange_direct, push_in
+        out = arrange_direct(q['room'], q['text'])
+        return push_in(room, out) if method == 'direct_pushed' else out
     sec, cached = 0, False
     if method == 'truth_solver':
         m = q['must']
         spec = {'furniture': m['furniture'], 'wishes': [{k: v for k, v in w.items() if k not in ('possible',)}
                                                        for w in m.get('wishes') or []], 'unsupported': []}
-    elif method.startswith('model'):
-        spec, sec, cached = hear.listen(q['text'])
+    elif method.startswith(('model', 'once')):
+        spec, sec, cached = hear.listen(q['text'], recheck=not method.startswith('once'))
         spec = hear.settle(room, spec)
     else:
         spec = hear.settle(room, words.listen(q['text']))
     if method.endswith('solver'):
         from .solve import arrange
         out = arrange(room, spec['furniture'], spec['wishes'])
+    elif method.endswith('search'):
+        from .browser import arrange_search
+        out = arrange_search(q['room'], spec['furniture'], spec['wishes'])
     else:
         from .rules import arrange_greedy
         out = arrange_greedy(room, spec['furniture'], spec['wishes'])
@@ -152,6 +159,10 @@ def main(argv=None):
     x = a.parse_args(argv)
     qs = load(x.questions)[:x.limit or None]
     methods = x.methods.split(',')
+    from . import browser
+    if 'model_search' in methods and not browser.available():
+        print('没装 node，跳过 ⑥')
+        methods.remove('model_search')
     t0 = time.time()
     if x.only_model:
         from . import hear
@@ -180,7 +191,10 @@ def main(argv=None):
                 if time.time() - t0 > x.minutes * 60:
                     print('时间到，还没跑完，请再跑一次同样的命令')
                     return 75
-                out = answer(m, q)
+                try:
+                    out = answer(m, q)
+                except Exception as e:                     # 一题出错不拖累整场，这题这种做法算没过
+                    out = {'status': 'broken', 'items': [], 'done': [], 'seconds': 0, 'llm_seconds': 0, 'error': repr(e)}
                 r = {'id': q['id'], 'method': m, 'grade': grade(q, out), 'seconds': out['seconds'],
                      'llm_seconds': out['llm_seconds'], 'out': out, 'questions_sha256': stamp}
                 f.write(json.dumps(r, ensure_ascii=False) + '\n')
@@ -188,8 +202,11 @@ def main(argv=None):
                 rows.append(r)
                 print(q['id'], m, '通过' if r['grade']['pass'] else '没过', out['status'], flush=True)
     s = summarise(rows)
+    doubt = [r['id'] for r in rows if r['method'] == 'truth_solver' and not r['grade']['pass']]
+    if doubt:
+        print('标准答案直接给求解器也没过，请核对这几题的答案（或者是求解器没摆出来）：', '、'.join(doubt))
     with open(os.path.join(x.out, 'summary.json'), 'w', encoding='utf-8', newline='\n') as f:
-        json.dump({'questions': os.path.basename(x.questions), 'questions_sha256': stamp, 'methods': s}, f, ensure_ascii=False, indent=1)
+        json.dump({'questions': os.path.basename(x.questions), 'questions_sha256': stamp, 'check_these': doubt, 'methods': s}, f, ensure_ascii=False, indent=1)
     with open(os.path.join(x.out, 'summary.md'), 'w', encoding='utf-8', newline='\n') as f:
         f.write(table(s) + '\n')
     print(table(s))

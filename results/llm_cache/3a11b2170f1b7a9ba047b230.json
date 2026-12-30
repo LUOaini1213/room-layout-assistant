@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"piano\",\"count\":1},{\"type\":\"sofa_3\",\"count\":1},{\"type\":\"plant\",\"count\":1}],\"wishes\":[{\"kind\":\"against_wall\",\"item\":\"piano\",\"wall\":\"E\"},{\"kind\":\"not_under_window\",\"item\":\"piano\"},{\"kind\":\"in_corner\",\"item\":\"plant\"}],\"unsupported\":[\"预算五千以内\"]}",
+ "seconds": 5.05,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1114,
+ "output_tokens": 78,
+ "user": "话：钢琴靠东墙，不要放在窗户底下，沙发一张，绿植摆墙角，预算五千以内"
+}

@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"bed_double\",\"count\":1},{\"type\":\"sofa_3\",\"count\":1},{\"type\":\"desk\",\"count\":1},{\"type\":\"wardrobe\",\"count\":1}],\"wishes\":[],\"unsupported\":[\"房间 2.8 乘 2.6 米\"]}",
+ "seconds": 4.65,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1122,
+ "output_tokens": 63,
+ "user": "话：房间 2.8 乘 2.6 米，放双人床、三人沙发、书桌、衣柜，沙发靠窗"
+}

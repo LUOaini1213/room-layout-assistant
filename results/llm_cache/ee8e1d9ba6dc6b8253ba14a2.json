@@ -1,0 +1,8 @@
+{
+ "text": "{\n  \"fits\": true,\n  \"items\": [\n    {\n      \"type\": \"bed_double\",\n      \"back\": \"W\",\n      \"x\": 0.75,\n      \"y\": 2.4\n    },\n    {\n      \"type\": \"desk\",\n      \"back\": \"N\",\n      \"x\": 1.8,\n      \"y\": 0.75\n    }\n  ],\n  \"not_done\": []\n}",
+ "seconds": 7.34,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1189,
+ "output_tokens": 113,
+ "user": "房间东西 3.8 米，南北 2.4 米（x 从 0 到 3.8，y 从 0 到 2.4）。门在西墙，y 从 0.1 到 1，往屋里开。窗在东墙，y 从 0.5 到 1.7，窗台高 0.9。\n话：双人床床头想靠西墙，另外放一张书桌"
+}

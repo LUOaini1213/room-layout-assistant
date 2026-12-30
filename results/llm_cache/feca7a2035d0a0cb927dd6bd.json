@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"shoe_cabinet\",\"count\":1},{\"type\":\"side_table\",\"count\":1},{\"type\":\"armchair\",\"count\":2}],\"wishes\":[{\"kind\":\"against_wall\",\"item\":\"shoe_cabinet\",\"wall\":\"left_of_door\"},{\"kind\":\"near\",\"item\":\"shoe_cabinet\",\"target\":\"door\"}],\"unsupported\":[]}",
+ "seconds": 5.31,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1118,
+ "output_tokens": 75,
+ "user": "话：进门左手边那面墙放鞋柜，离门近一点，再摆个小圆桌和两把扶手椅"
+}

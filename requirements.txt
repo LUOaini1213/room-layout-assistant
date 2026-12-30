@@ -1,0 +1,4 @@
+numpy==2.4.6
+ortools==9.15.6755
+ezdxf==1.4.5
+pytest==9.2.0

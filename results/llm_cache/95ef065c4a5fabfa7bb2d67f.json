@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"bed_king\",\"count\":1},{\"type\":\"wardrobe\",\"count\":1}],\"wishes\":[],\"unsupported\":[\"2 米 2 乘 2 米的小间\"]}",
+ "seconds": 4.28,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1121,
+ "output_tokens": 45,
+ "user": "话：2 米 2 乘 2 米的小间，想塞进 1.8 米的大床和一个衣柜"
+}

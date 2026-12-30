@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"sofa_2\",\"count\":1},{\"type\":\"tv_stand\",\"count\":1},{\"type\":\"coffee_table\",\"count\":1}],\"wishes\":[{\"kind\":\"facing\",\"item\":\"sofa_2\",\"target\":\"tv_stand\"},{\"kind\":\"aisle\",\"value\":0.8}],\"unsupported\":[\"客厅连着阳台\"]}",
+ "seconds": 5.07,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1118,
+ "output_tokens": 73,
+ "user": "话：客厅连着阳台，放双人沙发、电视柜、茶几，沙发要正对电视，去阳台的路别堵"
+}

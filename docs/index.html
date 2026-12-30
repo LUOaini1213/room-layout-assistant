@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>说一句话，摆一间房</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>说一句话，摆一间房</h1>
+  <p>先保证不重叠、不挡门窗、走得过去，再尽量照你说的摆。拖过的家具会锁住，剩下的可以重排。</p>
+</header>
+<main>
+  <section class="side" aria-label="要求">
+    <form id="ask">
+      <label for="text">你的一句话</label>
+      <textarea id="text" rows="3" spellcheck="false"></textarea>
+      <details id="roomBox">
+        <summary>房间：<span id="roomSay"></span></summary>
+        <div class="grid">
+          <label>东西宽（米）<input id="rw" type="number" min="1.5" max="9" step="0.05"></label>
+          <label>南北深（米）<input id="rd" type="number" min="1.5" max="9" step="0.05"></label>
+          <label>门在哪面墙<select id="doorWall"><option value="S">南墙</option><option value="N">北墙</option><option value="W">西墙</option><option value="E">东墙</option></select></label>
+          <label>门离墙角（米）<input id="doorAt" type="number" min="0" max="8" step="0.05"></label>
+          <label>窗在哪面墙<select id="winWall"><option value="E">东墙</option><option value="N">北墙</option><option value="W">西墙</option><option value="S">南墙</option><option value="">没有窗</option></select></label>
+          <label>窗宽（米）<input id="winW" type="number" min="0.4" max="6" step="0.05"></label>
+        </div>
+        <p class="hint">图上方是北。改完点「照这句话摆」。</p>
+      </details>
+      <button class="main" type="submit">照这句话摆</button>
+    </form>
+    <div>
+      <h2>录好的例子</h2>
+      <div id="examples" class="chips"></div>
+    </div>
+    <div>
+      <h2>你的要求</h2>
+      <ul id="wishes" class="ticks"></ul>
+      <h2>一定要守的规矩</h2>
+      <ul id="rules" class="ticks row"></ul>
+    </div>
+    <div>
+      <h2>家具</h2>
+      <ul id="items" class="items"></ul>
+      <div class="add"><select id="addType" aria-label="选一件家具"></select><button id="addBtn" type="button">加一件</button></div>
+    </div>
+    <p class="hint">网页不联网，听话用的是关键词表，摆放用的是「换着顺序反复试」的简单搜索，和例子里的大模型、求解器不是一套，也不能证明一间房真的摆不下。家具尺寸是通用值，买之前请量自家的。</p>
+  </section>
+  <section class="stage" aria-label="房间">
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div id="view"><div id="labels"></div><div id="banner" hidden></div></div>
+    <div class="tools">
+      <button id="again" class="main" type="button">重排没锁住的</button>
+      <button id="turn" type="button" disabled>转 90 度</button>
+      <button id="lock" type="button" disabled>锁住</button>
+      <button id="mode" type="button">看平面图</button>
+      <button id="save" type="button">存平面图（DXF）</button>
+    </div>
+    <div class="say" aria-live="polite"><h2 id="sayTitle">为什么这样摆</h2><div id="say"></div></div>
+  </section>
+</main>
+<footer>作者 Wenjie Luo，MIT 许可。立体画面用 three.js r160（MIT 许可，见 vendor/three.LICENSE.txt）。通行净宽和部分家具尺寸参考英国《Approved Document M》第 1 卷，其余为假设，见仓库里的 DESIGN.md。</footer>
+<script src="vendor/three.min.js"></script>
+<script src="catalog.js"></script>
+<script src="engine.js"></script>
+<script src="listen.js"></script>
+<script src="examples.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

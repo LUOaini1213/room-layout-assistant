@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"desk\",\"count\":1,\"w\":1.4},{\"type\":\"bookshelf\",\"count\":2},{\"type\":\"armchair\",\"count\":1}],\"wishes\":[{\"kind\":\"facing\",\"item\":\"desk\",\"target\":\"window\"},{\"kind\":\"against_wall\",\"item\":\"bookshelf\",\"wall\":\"E\"},{\"kind\":\"in_corner\",\"item\":\"armchair\"}],\"unsupported\":[\"小书房\"]}",
+ "seconds": 5.49,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1124,
+ "output_tokens": 84,
+ "user": "话：小书房，1.4 米宽的写字台对着窗，两个书架都靠东边那面墙，角落里再塞一把休闲椅"
+}

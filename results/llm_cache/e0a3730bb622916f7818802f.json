@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"dining_table_4\",\"count\":1},{\"type\":\"fridge\",\"count\":1},{\"type\":\"storage\",\"count\":1}],\"wishes\":[{\"kind\":\"near\",\"item\":\"dining_table_4\",\"target\":\"door\"},{\"kind\":\"in_corner\",\"item\":\"fridge\"},{\"kind\":\"against_wall\",\"item\":\"storage\",\"wall\":\"N\"}],\"unsupported\":[]}",
+ "seconds": 5.19,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1112,
+ "output_tokens": 81,
+ "user": "话：餐厅摆四人饭桌，冰箱放墙角，再要一个储物柜靠北墙"
+}

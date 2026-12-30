@@ -15,10 +15,8 @@ def clash(p, q):
     return hit(p.r, q.r) or any(hit(z, q.r) for z in p.zones) or any(hit(z, p.r) for z in q.zones)
 
 
-def arrange_greedy(spec, furniture, wishes):
-    t0 = time.time()
-    room = spec if isinstance(spec, Room) else Room(spec)
-    items = C.expand(furniture)
+def one_pass(room, items, wishes, cands):
+    """按顺序放一遍。返回 (放好的位置, None)；放不下返回 (None, 卡在第几件)。"""
     order = sorted(range(len(items)), key=lambda i: (ORDER.index(items[i]['type']), i))
     placed = {}
     pairs = pair_comfort(items)
@@ -42,16 +40,26 @@ def arrange_greedy(spec, furniture, wishes):
         return s
 
     for i in order:
-        cands = [p for p in places(room, items[i]) if not any(clash(p, q) for q in placed.values())]
-        ranked = sorted(cands, key=lambda p: -score(i, p))
+        free = [p for p in cands[i] if not any(clash(p, q) for q in placed.values())]
+        ranked = sorted(free, key=lambda p: -score(i, p))
         for p in ranked[:60]:
             trial = [placed[j].dict() for j in placed] + [p.dict()]
             if not any(hard(room, trial)[k] for k in RULES):
                 placed[i] = p
                 break
         else:
-            return {'status': 'impossible', 'items': [], 'done': [], 'proof': 'greedy', 'drop': items[i]['label'],
-                    'seconds': round(time.time() - t0, 2)}
-    out = [placed[i].dict() for i in range(len(items))]
+            return None, i
+    return [placed[i] for i in range(len(items))], None
+
+
+def arrange_greedy(spec, furniture, wishes):
+    t0 = time.time()
+    room = spec if isinstance(spec, Room) else Room(spec)
+    items = C.expand(furniture)
+    got, stuck = one_pass(room, items, wishes, [places(room, it) for it in items])
+    if not got:
+        return {'status': 'impossible', 'items': [], 'done': [], 'proof': 'greedy', 'drop': items[stuck]['label'],
+                'seconds': round(time.time() - t0, 2)}
+    out = [p.dict() for p in got]
     return {'status': 'ok', 'items': out, 'done': [wish_ok(room, out, w) for w in wishes], 'proof': None,
             'drop': None, 'steps': steps(room, out), 'seconds': round(time.time() - t0, 2)}

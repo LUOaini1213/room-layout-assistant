@@ -1,0 +1,112 @@
+"""听话的部分：不碰大模型，只测关键词表和「核对模型回答」的程序。"""
+import pytest
+
+from layout import hear, words
+from layout.exam import admits, grade
+from layout.room import Room
+
+
+@pytest.mark.parametrize('s,want', [('1米8', 1.8), ('一米八', 1.8), ('80公分', 0.8), ('1.4 米', 1.4), ('三米', 3.0),
+                                    ('60 厘米', 0.6), ('1200mm', 1.2), ('两米半', 2.5), ('一点五米', 1.5)])
+def test_lengths(s, want):
+    assert words.metres(s) == pytest.approx(want)
+
+
+def test_room_size():
+    assert words.room_size('3.6 米乘 3 米的卧室') == (3.6, 3.0)
+    assert words.room_size('360x300 的房间') == (3.6, 3.0)
+    assert words.room_size('一间卧室') is None
+
+
+def test_counts_and_sizes():
+    got = words.listen('一米八的大床，配两个床头柜，1.4米宽的书桌')
+    assert got['furniture'] == [{'type': 'bed_king', 'count': 1}, {'type': 'nightstand', 'count': 2}, {'type': 'desk', 'count': 1, 'w': 1.4}]
+
+
+def test_unknown_words_are_reported():
+    assert words.listen('放一张书桌，气氛浪漫一点')['unsupported'] == ['气氛浪漫一点']
+
+
+def test_model_numbers_must_be_in_the_sentence():
+    raw = {'furniture': [{'type': 'desk', 'count': 1, 'w': 1.6}, {'type': 'bookshelf', 'count': 1, 'w': 80}],
+           'wishes': [{'kind': 'aisle', 'value': 1.2}], 'unsupported': ['卧室 3 米', '温馨一点']}
+    got = hear.tidy(raw, '书桌一张，书架 80 厘米宽，过道宽一点，温馨一点')
+    assert got['furniture'] == [{'type': 'desk', 'count': 1}, {'type': 'bookshelf', 'count': 1, 'w': 0.8}]
+    assert got['wishes'] == [] and got['unsupported'] == ['温馨一点']
+
+
+def test_gaps_point_out_what_the_model_missed():
+    spec = {'furniture': [{'type': 'desk', 'count': 1}], 'wishes': []}
+    notes = hear.gaps('书桌靠窗，再放个衣柜', spec)
+    assert any('wardrobe' in n for n in notes) and any('near' in n for n in notes)
+    full = {'furniture': [{'type': 'desk'}, {'type': 'wardrobe'}], 'wishes': [{'kind': 'near', 'item': 'desk', 'target': 'window'}]}
+    assert hear.gaps('书桌靠窗，再放个衣柜', full) == []
+
+
+def test_forgotten_furniture_is_filled_in(monkeypatch):
+    answers = [{'furniture': [{'type': 'sofa_2', 'count': 1}], 'wishes': [], 'unsupported': ['客厅五米乘四米']}] * 2
+    asked = []
+    monkeypatch.setattr(hear, 'ask', lambda *a: (asked.append(a[1]), (answers[len(asked) - 1], 1.0, False))[1])
+    got, sec, _ = hear.listen('客厅五米乘四米，双人沙发，再放个电视')
+    assert len(asked) == 2 and '电视' in asked[1] and sec == 2.0          # 提醒了一次，只提醒一次
+    assert {'type': 'tv_stand', 'count': 1} in got['furniture'] and got['filled'] == ['电视'] and got['unsupported'] == []
+    asked.clear()
+    assert hear.listen('双人沙发，不要电视')[0]['furniture'] == [{'type': 'sofa_2', 'count': 1}] and len(asked) == 1
+
+
+def test_settle_turns_words_into_walls_and_drops_ghosts():
+    room = Room({'w': 3, 'd': 3, 'doors': [{'wall': 'S', 'offset': 0, 'width': .9}], 'windows': []})
+    spec = {'furniture': [{'type': 'desk', 'count': 1}], 'unsupported': [], 'wishes': [
+        {'kind': 'against_wall', 'item': 'desk', 'wall': 'opposite_door'}, {'kind': 'near', 'item': 'piano', 'target': 'door'},
+        {'kind': 'near', 'item': 'desk', 'target': 'window'}]}
+    got = hear.settle(room, spec)
+    assert got['wishes'] == [{'kind': 'against_wall', 'item': 'desk', 'wall': ['N']}] and got['lost'] == ['near', 'near']
+
+
+ROOM = {'w': 3.6, 'd': 3.0, 'doors': [{'wall': 'S', 'offset': .2, 'width': .9}], 'windows': []}
+DESK = {'type': 'desk', 'w': 1.05, 'd': .5, 'h': .75, 'x': 1.5, 'y': 2.5, 'back': 'N'}
+
+
+def q(fits=True, wishes=()):
+    return {'room': ROOM, 'must': {'fits': fits, 'furniture': [{'type': 'desk'}], 'wishes': list(wishes)}}
+
+
+def test_grading():
+    ok = {'status': 'ok', 'items': [DESK], 'done': [], 'spec': {'wishes': [], 'unsupported': []}}
+    no = {'status': 'impossible', 'items': [], 'done': []}
+    assert grade(q(), ok)['pass'] and not grade(q(), no)['pass'] and not grade(q(False), ok)['pass'] and grade(q(False), no)['pass']
+    assert not grade(q(wishes=[{'kind': 'in_corner', 'item': 'desk'}]), ok)['pass']
+    assert grade(q(wishes=[{'kind': 'in_corner', 'item': 'desk', 'possible': False}]), ok)['pass']
+    assert not grade(q(), {**ok, 'items': [DESK, {**DESK, 'x': 2.5, 'y': 0.0, 'back': 'S'}]})['pass']      # 多摆一件
+    assert not grade(q(), {**ok, 'items': [{**DESK, 'y': 2.6}]})['pass']                                  # 出了房间
+
+
+def test_admitting():
+    w = {'kind': 'in_corner', 'item': 'desk'}
+    assert admits({'not_done': [{'item': 'desk', 'why': ''}]}, w) and not admits({'not_done': []}, w)
+    assert admits({'spec': {'wishes': [w]}, 'done': [False]}, w) and not admits({'spec': {'wishes': []}, 'done': []}, w)
+
+
+def test_exam_runs_end_to_end_without_a_model(tmp_path, dev):
+    import json
+
+    from layout.exam import load, main
+    f = tmp_path / 'q.jsonl'
+    f.write_text('\n'.join(json.dumps(x, ensure_ascii=False) for x in (dev[0], dev[6])), encoding='utf-8')
+    args = [str(f), '--out', str(tmp_path / 'o'), '--methods', 'words_rules,truth_solver']
+    assert main(args) == 0 and main(args) == 0                       # 第二次接着跑，不重复写
+    rows = load(tmp_path / 'o' / 'rows.jsonl')
+    assert len(rows) == 4 and (tmp_path / 'o' / 'summary.md').read_text(encoding='utf-8').count('|') > 20
+    f.write_text(json.dumps(dev[1], ensure_ascii=False), encoding='utf-8')
+    assert main(args) == 2                                            # 换了题就不许混进同一个结果
+
+
+def test_direct_answers_are_read_as_given(monkeypatch):
+    from layout import direct
+    raw = {'fits': True, 'not_done': [], 'items': [{'type': 'desk', 'back': 'N', 'x': 1.0, 'y': 3.0, 'w': 9}]}
+    monkeypatch.setattr(direct, 'ask', lambda *a: (raw, 1.0, False))
+    out = direct.arrange_direct(ROOM, '一张书桌')
+    assert (out['items'][0]['w'], out['items'][0]['y'], out['status']) == (1.05, 3.0, 'ok')
+    assert direct.push_in(Room(ROOM), out)['items'][0]['y'] == 2.5
+    said = direct.tell_room({**ROOM, 'windows': [{'wall': 'E', 'offset': 0.5, 'width': 1.2}]})
+    assert '门在南墙，x 从 0.2 到 1.1，往屋里开' in said and '窗在东墙，y 从 0.5 到 1.7' in said

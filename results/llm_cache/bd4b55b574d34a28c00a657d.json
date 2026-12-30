@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"bunk_bed\",\"count\":1},{\"type\":\"desk\",\"count\":1},{\"type\":\"storage\",\"count\":1}],\"wishes\":[{\"kind\":\"in_corner\",\"item\":\"bunk_bed\"},{\"kind\":\"near\",\"item\":\"desk\",\"target\":\"window\"},{\"kind\":\"open_area\",\"value\":1.2,\"value2\":1.2}],\"unsupported\":[]}",
+ "seconds": 5.37,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1132,
+ "output_tokens": 80,
+ "user": "话：孩子房间要上下铺，靠墙角放，学习桌挨着窗户，还有个收纳柜，中间空出 1.2 乘 1.2 米给他玩积木"
+}

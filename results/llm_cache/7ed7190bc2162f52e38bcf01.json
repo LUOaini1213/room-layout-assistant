@@ -1,0 +1,8 @@
+{
+ "text": "{\n  \"fits\": true,\n  \"items\": [\n    {\n      \"type\": \"bed_king\",\n      \"back\": \"N\",\n      \"x\": 0.75,\n      \"y\": 2.85\n    },\n    {\n      \"type\": \"nightstand\",\n      \"back\": \"N\",\n      \"x\": 0.15,\n      \"y\": 2.85\n    },\n    {\n      \"type\": \"nightstand\",\n      \"back\": \"N\",\n      \"x\": 3.45,\n      \"y\": 2.85\n    },\n    {\n      \"type\": \"wardrobe\",\n      \"back\": \"S\",\n      \"x\": 1.9,\n      \"y\": 0.6\n    }\n  ],\n  \"not_done\": []\n}",
+ "seconds": 9.58,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1209,
+ "output_tokens": 202,
+ "user": "房间东西 4.2 米，南北 3.6 米（x 从 0 到 4.2，y 从 0 到 3.6）。门在南墙，x 从 0.2 到 1.1，往屋里开。窗在北墙，x 从 1.2 到 3，窗台高 0.9。\n话：主卧想放一米八的大床，两边都能下床，床头别在窗户下面，两个床头柜一边一个，再来个大衣柜，整体温馨一点"
+}

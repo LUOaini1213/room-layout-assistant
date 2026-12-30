@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"bed_single\",\"count\":1},{\"type\":\"desk\",\"count\":1},{\"type\":\"wardrobe\",\"count\":1},{\"type\":\"fridge\",\"count\":1}],\"wishes\":[{\"kind\":\"far\",\"item\":\"fridge\",\"target\":\"bed_single\"}],\"unsupported\":[\"出租屋 2.6 米宽 4 米长\"]}",
+ "seconds": 5.04,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1124,
+ "output_tokens": 76,
+ "user": "话：出租屋 2.6 米宽 4 米长，单人床、书桌、衣柜、冰箱都要，冰箱离床远点"
+}

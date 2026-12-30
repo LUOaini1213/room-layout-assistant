@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"sofa_2\",\"count\":1},{\"type\":\"other\",\"count\":1,\"w\":0.6,\"d\":0.5}],\"wishes\":[{\"kind\":\"facing\",\"item\":\"sofa_2\",\"target\":\"other\"},{\"kind\":\"in_corner\",\"item\":\"other\"}],\"unsupported\":[]}",
+ "seconds": 5.01,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1121,
+ "output_tokens": 69,
+ "user": "话：双人沙发和电视，沙发对着电视，猫爬架长 60 厘米宽 50 厘米，放角落"
+}

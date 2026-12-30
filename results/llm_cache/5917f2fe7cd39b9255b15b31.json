@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"sofa_3\",\"count\":1},{\"type\":\"bookshelf\",\"count\":1}],\"wishes\":[{\"kind\":\"far\",\"item\":\"sofa_3\",\"target\":\"window\"},{\"kind\":\"against_wall\",\"item\":\"bookshelf\",\"wall\":\"opposite_door\"}],\"unsupported\":[\"大客厅有落地窗\"]}",
+ "seconds": 5.22,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1117,
+ "output_tokens": 69,
+ "user": "话：大客厅有落地窗，沙发离窗远一些，沙发是三人的，书柜摆在门对面的墙边"
+}

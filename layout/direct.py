@@ -1,7 +1,6 @@
 """①大模型直接给坐标。给它的信息和②一样多：房间、门窗、尺寸表、五条规矩，也允许它说摆不下。"""
 from . import catalog as C
-from .check import wish_ok
-from .hear import _said
+from .hear import _said, again, gaps
 from .llm import ask
 from .room import Room
 from . import words
@@ -18,7 +17,7 @@ back 是 N 或 S 时，占地东西向是宽、南北向是深；back 是 E 或 
 
 家具尺寸（宽x深，米）：
 {TABLE}
-没说多大的床用 bed_double，只说沙发用 sofa_3，只说餐桌用 dining_table_4。表里没有的用 other，写 name、w、d。用户说了尺寸就写 w、d，否则不写。
+没说多大的床用 bed_double，双人沙发用 sofa_2，没说几人的沙发用 sofa_3，没说几人的餐桌用 dining_table_4，电视用 tv_stand。表里没有的用 other，写 name、w、d。用户说了尺寸就写 w、d，否则不写。
 
 五条规矩：
 1 家具不能重叠，每件要空出的地方里不能有别的家具。
@@ -65,7 +64,14 @@ def tell_room(spec):
 
 
 def arrange_direct(spec, text):
-    raw, sec, cached = ask(SYSTEM, f'{tell_room(spec)}\n话：{text}', SCHEMA, 900)
+    say = f'{tell_room(spec)}\n话：{text}'
+    raw, sec, cached = ask(SYSTEM, say, SCHEMA, 900)
+    if raw and raw.get('fits'):               # 和②一样，漏了家具就提醒一次
+        have = {'furniture': [{'type': p['type']} for p in raw.get('items') or []], 'wishes': []}
+        notes = gaps(text, have, wishes=False)
+        if notes:
+            raw2, sec2, c2 = ask(SYSTEM, tell_room(spec) + '\n' + again(text, raw, notes), SCHEMA, 900)
+            raw, sec, cached = raw2 or raw, round(sec + sec2, 2), cached and c2
     if not raw:
         return {'status': 'broken', 'items': [], 'not_done': [], 'llm_seconds': sec, 'cached': cached, 'seconds': 0}
     heard = words.lengths(text)
@@ -89,4 +95,14 @@ def arrange_direct(spec, text):
             'not_done': raw.get('not_done') or [], 'llm_seconds': sec, 'cached': cached, 'seconds': 0}
 
 
-__all__ = ['arrange_direct', 'tell_room', 'wish_ok']
+def push_in(room, out):
+    """出了房间的家具推回到最近的墙边。只当对照用：看①的错是不是只差这一步。"""
+    items = []
+    for p in out['items']:
+        w, d = (p['w'], p['d']) if p['back'] in 'NS' else (p['d'], p['w'])
+        items.append({**p, 'x': round(min(max(p['x'], 0), max(0, C.m(room.W) - w)), 2),
+                      'y': round(min(max(p['y'], 0), max(0, C.m(room.D) - d)), 2)})
+    return {**out, 'items': items}
+
+
+__all__ = ['arrange_direct', 'push_in', 'tell_room']

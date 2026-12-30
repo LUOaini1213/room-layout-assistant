@@ -1,0 +1,8 @@
+{
+ "text": "{\n  \"fits\": true,\n  \"items\": [\n    {\n      \"type\": \"sofa_3\",\n      \"back\": \"S\",\n      \"x\": 1.25,\n      \"y\": 0.75\n    },\n    {\n      \"type\": \"tv_stand\",\n      \"back\": \"N\",\n      \"x\": 4.0,\n      \"y\": 3.0\n    },\n    {\n      \"type\": \"coffee_table\",\n      \"back\": \"S\",\n      \"x\": 2.5,\n      \"y\": 1.75\n    }\n  ],\n  \"not_done\": []\n}",
+ "seconds": 8.44,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1192,
+ "output_tokens": 159,
+ "user": "房间东西 5 米，南北 4 米（x 从 0 到 5，y 从 0 到 4）。门在南墙，x 从 0.3 到 1.2，往屋里开。窗在东墙，y 从 1 到 3，窗台高 0.9。\n话：客厅五米乘四米，三人沙发对着电视，前面摆个茶几，过道至少留 90 公分"
+}

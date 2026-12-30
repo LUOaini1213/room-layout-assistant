@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"dining_table_6\",\"count\":1},{\"type\":\"sofa_3\",\"count\":1},{\"type\":\"tv_stand\",\"count\":1}],\"wishes\":[{\"kind\":\"near\",\"item\":\"dining_table_6\",\"target\":\"window\"},{\"kind\":\"facing\",\"item\":\"sofa_3\",\"target\":\"tv_stand\"},{\"kind\":\"open_area\",\"value\":1.5,\"value2\":1.5}],\"unsupported\":[\"6 米乘 4 米的客餐厅\"]}",
+ "seconds": 6.18,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1131,
+ "output_tokens": 106,
+ "user": "话：6 米乘 4 米的客餐厅，六人餐桌放窗边，三人沙发对着电视柜，留一块 1.5 米见方的空地练瑜伽"
+}

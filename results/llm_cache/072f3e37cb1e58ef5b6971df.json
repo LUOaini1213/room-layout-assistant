@@ -1,0 +1,8 @@
+{
+ "text": "{\"furniture\":[{\"type\":\"bed_double\",\"count\":1},{\"type\":\"wardrobe\",\"count\":1},{\"type\":\"dresser\",\"count\":1}],\"wishes\":[{\"kind\":\"against_wall\",\"item\":\"bed_double\",\"wall\":\"W\"},{\"kind\":\"not_against_wall\",\"item\":\"wardrobe\",\"target\":\"window\"},{\"kind\":\"near\",\"item\":\"dresser\",\"target\":\"window\"}],\"unsupported\":[\"这间房缺个角\"]}",
+ "seconds": 5.58,
+ "model": "qwen3.5:4b",
+ "prompt_tokens": 1119,
+ "output_tokens": 88,
+ "user": "话：这间房缺个角。床靠西墙放，双人的，衣柜别挡窗户，梳妆台放在窗户旁边"
+}
