@@ -15,10 +15,11 @@ CUES = [
     (r'居中|正中|正当中', ('centered', 'not_against_wall'), ()),
     (r'对着|正对|面对|朝着|朝向|面朝|冲着', ('facing', 'against_wall'), ('not_facing_door',)),
     (r'离.{0,8}?(?:远|以上|开外)|远离|隔开|分开', ('far', 'beside_head'), ('near',)),
-    (r'离.{0,6}?近|旁边|边上|附近|挨着|挨在|靠近|跟前|贴着|靠窗|临窗|窗(?:户|子|台)?(?:边|旁|前|下|底|口)|(?:放|摆|搁)(?:在)?门(?:口|边|旁)|门(?:口|边|旁)(?:放|摆)',
+    (r'离.{0,6}?近|旁边|边上|附近|挨着|挨在|靠近|跟前|贴着|靠窗|临窗|窗(?:户|子|台)?(?:边|旁|前|下|底|口)|(?:放|摆|搁)(?:在)?门(?:口|边|旁)|门(?:口|边|旁)(?:放|摆|搁|弄|来)|前(?:面|头)(?!.{0,3}(?:留|空))',
      ('near', 'beside_head', 'in_corner'), ('far', 'not_under_window', 'not_against_wall', 'not_facing_door')),
-    (r'(?:靠|贴|挨|顶|抵)(?:着|住|到|在)?墙|[东南西北](?:边|面|侧)?(?:的|那面|那边)?墙|靠[东南西北]|那(?:面|堵|边)?墙|对面(?:的)?墙|[左右]手(?:边|侧)',
-     ('against_wall', 'in_corner', 'centered', 'beside_head'), ('not_against_wall', 'not_under_window', 'far')),
+    (r'(?:靠|贴|挨|顶|抵)(?:着|住|到|在)?墙', ('against_wall', 'in_corner', 'centered', 'beside_head'), ('not_against_wall', 'not_under_window', 'far')),
+    (r'[东南西北](?:边|面|侧)?(?:的|那面|那边)?墙|靠[东南西北]|那(?:面|堵|边)?墙|对面(?:的)?墙|[左右]手(?:边|侧)', ('against_wall',), ('not_against_wall', 'not_under_window', 'far')),
+    (r'一边一个|一左一右|床边(?:配|放|摆|加)|床头(?:旁|边|两)', ('beside_head', 'near', 'sides_free'), ()),
     (r'(?:过道|通道|走道).{0,10}?(?:宽|窄|留|至少|不小于|得有|\d)|留.{0,4}(?:过道|通道|走道)', ('aisle', 'sides_free'), ('aisle', 'sides_free')),
     (r'空出|空地|腾出|留出|留块|留一块|活动(?:区|空间)', ('open_area', 'sides_free', 'aisle'), ()),
     (r'两(?:边|侧|头).{0,8}?(?:下床|上下|下人|下地|过人|走人|留|空)|左右.{0,4}(?:留|空)|(?:一边|一侧).{0,4}(?:留|空)',
@@ -33,8 +34,11 @@ PATTERNS = {
     'room': r'房|屋|卧|厅|书斋|面积|开间|进深|[平㎡]',
     'pair': rf'({_SIDE})\s*(厘米|公分|cm|CM)?\s*(?:乘以?|[xX×*])\s*({_SIDE})\s*(厘米|公分|cm|CM)?',
     'area': rf'({words.NUM})\s*(?:个)?\s*(?:平方米|平方|平米|平|㎡)',
-    'gone': rf'{words.NEG}|没有|不用|卖|扔|送人',        # 「以前有个大沙发，都卖掉了」
+    'wall': r'([东南西北])(?:边|面|侧)?(?:的|那面|那边)?墙',
+    'gone': r'不要|没有|不用|不放|不摆|不买|不需要|别放|卖|扔|送人|拿走|搬走',        # 「不要电视」「以前有个大沙发，都卖掉了」
+    'so': r'^(?:都|全|已经|早就|后来)',
     'thing': r'(?:放|摆|加|塞|添|搬)(?:进|上|入|来|下|在)?(?:一|两|几|\d)?(?:个|张|台|把|架|只|盏|块|组|套|件)[\u4e00-\u9fa5]',
+    'hole': r'窗|门',
     'place': r'窗|门|地方|空',
 }
 
@@ -82,6 +86,9 @@ def _wish_kinds(c, ms, wishes):
         return []
     holes = [t for t, p in (('window', '窗'), ('door', '门')) if p in c]
     plain = re.sub(PATTERNS['not_neg'], lambda t: '〇' * len(t.group()), c)
+    side = re.search(PATTERNS['wall'], c)
+    side = side and {'东': 'E', '南': 'S', '西': 'W', '北': 'N'}[side.group(1)]
+    several = len(set(ms)) > 1
     out = []
     for pat, yes, no in CUES:
         t = re.search(pat, c)
@@ -90,15 +97,18 @@ def _wish_kinds(c, ms, wishes):
         neg = _has('neg', plain[max(0, t.start() - 8):t.end()])
         want = no if neg else yes + (('against_wall', 'centered') if '墙' in c and 'near' in yes else ())
 
-        def fits(w):
+        def fits(w, who):
             if w['kind'] not in want:
                 return False
             if w['kind'] in ('aisle', 'open_area'):
                 return True
-            if ms and not any(_named(k, w.get('item')) or _named(k, w.get('target')) for k in ms):
-                return False
+            item, target = any(_named(k, w.get('item')) for k in who), any(_named(k, w.get('target')) for k in ms)
+            if ms and not (item or target) or several and w.get('target') in C.FURNITURE and not (item and target):
+                return False                            # 说的是另一件，或者挨着的对象不对
+            if side and w['kind'] in ('against_wall', 'not_against_wall') and side not in (w.get('wall') or ''):
+                return False                            # 说了北墙，听到的不是北墙
             return not (w['kind'] in ('near', 'far') and holes and w.get('target') in ('window', 'door') and w['target'] not in holes)
-        if not any(fits(w) for w in wishes):
+        if not all(any(fits(w, who) for w in wishes) for who in ([[k] for k in set(ms)] if several and '都' in c else [ms])):      # 「沙发和电视柜都靠墙」每件都要有
             out += [k for k in want or ('none',) if k not in out]
     return out
 
@@ -139,8 +149,7 @@ def unused(text, room, spec):
         s = room.spec
         cut = s.get('notch') or {}
         dims = [s['w'], s['d'], cut.get('w'), cut.get('d')]
-        for o in (s.get('doors') or []) + (s.get('windows') or []):
-            dims += [o['width'], o['offset'], o.get('sill')]
+    holes = [v for o in (room.spec.get('doors') or []) + (room.spec.get('windows') or []) for v in (o['width'], o.get('sill'))] if room else []
     counted = {f['type']: f['count'] for f in words.listen(text)['furniture'] if f['count'] > 1}
     everywhere = [k for _, _, k in words.mentions(text)]
     odd = any(not any(_named(k, f['type']) for k in everywhere) for f in furniture)      # 清单里有词表不认得的叫法，例如「四个人吃饭的桌子」
@@ -149,11 +158,11 @@ def unused(text, room, spec):
         ms = [k for _, _, k in words.mentions(c)]
         ms += ['other'] * any(f['type'] == 'other' and f.get('name') and f['name'] in c for f in furniture)
         mine = [f for f in furniture if any(_named(k, f['type']) for k in ms)] if ms else furniture
-        after = parts[n + 1] if n + 1 < len(parts) and not words.mentions(parts[n + 1]) else ''
+        after = parts[n + 1] if n + 1 < len(parts) and _has('so', parts[n + 1]) else ''
         kinds = _wish_kinds(c, ms, wishes)
         if kinds:
             why = 'wish'
-        elif _size_left(c, ms, mine, wishes, room, dims):
+        elif _size_left(c, ms, mine, wishes, room, dims + holes * _has('hole', c)):
             why = 'size'
         elif any(k in counted and sum(f.get('count') or 1 for f in furniture if C.same_kind(k, f['type'])) < counted[k] for k in ms):
             why = 'count'

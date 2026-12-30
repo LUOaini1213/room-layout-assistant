@@ -201,14 +201,21 @@
     if (N('skip', c)) return [];
     const holes = [['window', '窗'], ['door', '门']].filter(h => c.includes(h[1])).map(h => h[0]), out = [];
     const plain = c.replace(new RegExp(C.notice.not_neg, 'g'), t => '〇'.repeat(t.length));
+    const wall = c.match(new RegExp(C.notice.wall)), side = wall && { 东: 'E', 南: 'S', 西: 'W', 北: 'N' }[wall[1]], several = new Set(ms).size > 1;
     for (const [pat, yes, no] of C.cues) {
       const t = c.match(new RegExp(pat));
       if (!t) continue;
       const want = N('neg', plain.slice(Math.max(0, t.index - 8), t.index + t[0].length)) ? no : yes.concat(c.includes('墙') && yes.includes('near') ? ['against_wall', 'centered'] : []);
-      const fits = w => want.includes(w.kind) && (w.kind === 'aisle' || w.kind === 'open_area' ||
-        ((!ms.length || ms.some(k => named(k, w.item) || named(k, w.target))) &&
-          !((w.kind === 'near' || w.kind === 'far') && holes.length && (w.target === 'window' || w.target === 'door') && !holes.includes(w.target))));
-      if (!wishes.some(fits)) for (const k of want.length ? want : ['none']) if (!out.includes(k)) out.push(k);
+      const fits = (w, who) => {
+        if (!want.includes(w.kind)) return false;
+        if (w.kind === 'aisle' || w.kind === 'open_area') return true;
+        const item = who.some(k => named(k, w.item)), target = ms.some(k => named(k, w.target));
+        if ((ms.length && !item && !target) || (several && C.furniture[w.target] && !(item && target))) return false;
+        if (side && (w.kind === 'against_wall' || w.kind === 'not_against_wall') && !(w.wall || '').includes(side)) return false;
+        return !((w.kind === 'near' || w.kind === 'far') && holes.length && (w.target === 'window' || w.target === 'door') && !holes.includes(w.target));
+      };
+      const whos = several && c.includes('都') ? [...new Set(ms)].map(k => [k]) : [ms];
+      if (!whos.every(who => wishes.some(w => fits(w, who)))) for (const k of want.length ? want : ['none']) if (!out.includes(k)) out.push(k);
     }
     return out;
   }
@@ -227,10 +234,11 @@
   function unused(text, room, spec) {
     const { furniture, wishes } = spec, out = [], bare = s => s.replace(/\s/g, ''), told = (spec.unsupported || []).map(bare).filter(Boolean);
     let dims = [];
+    const holes = [];
     if (room) {
       const s = room.spec, cut = s.notch || {};
       dims = [s.w, s.d, cut.w, cut.d];
-      for (const o of (s.doors || []).concat(s.windows || [])) dims.push(o.width, o.offset, o.sill);
+      for (const o of (s.doors || []).concat(s.windows || [])) holes.push(o.width, o.sill);
     }
     const counted = new Map(listen(text).furniture.filter(f => f.count > 1).map(f => [f.type, f.count])), kindsIn = s => mentions(s).map(x => x[2]);
     const everywhere = kindsIn(text), odd = furniture.some(f => !everywhere.some(k => named(k, f.type)));
@@ -239,8 +247,8 @@
       const ms = kindsIn(c);
       if (furniture.some(f => f.type === 'other' && f.name && c.includes(f.name))) ms.push('other');
       const mine = ms.length ? furniture.filter(f => ms.some(k => named(k, f.type))) : furniture;
-      const after = n + 1 < parts.length && !kindsIn(parts[n + 1]).length ? parts[n + 1] : '', kinds = wishKinds(c, ms, wishes);
-      const why = kinds.length ? 'wish' : sizeLeft(c, ms, mine, wishes, room, dims) ? 'size' :
+      const after = n + 1 < parts.length && N('so', parts[n + 1]) ? parts[n + 1] : '', kinds = wishKinds(c, ms, wishes);
+      const why = kinds.length ? 'wish' : sizeLeft(c, ms, mine, wishes, room, N('hole', c) ? dims.concat(holes) : dims) ? 'size' :
         ms.some(k => counted.has(k) && furniture.filter(f => E.same(k, f.type)).reduce((s, f) => s + (f.count || 1), 0) < counted.get(k)) ? 'count' :
           (ms.some(k => !furniture.some(f => named(k, f.type))) && !N('gone', c + after)) || (!ms.length && !odd && N('thing', c) && !N('place', c)) ? 'thing' : null;
       if (why && !told.some(x => x.includes(bare(c)) || bare(c).includes(x))) out.push({ text: c, why, kinds, items: [...new Set(ms)] });

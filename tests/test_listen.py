@@ -105,11 +105,16 @@ WARDROBE, BED, CRIB = {'type': 'wardrobe', 'count': 1}, {'type': 'bed_double', '
     ('床不要靠窗', [BED], [{'kind': 'near', 'item': 'bed_double', 'target': 'window'}], [('床不要靠窗', 'wish')]),          # 听反了
     ('床特别靠近窗', [BED], [{'kind': 'near', 'item': 'bed_double', 'target': 'window'}], []),                             # 「特别」不是「别」
     ('床靠北墙，衣柜也靠墙', [BED, WARDROBE], [{'kind': 'against_wall', 'item': 'bed_double', 'wall': 'N'}], [('衣柜也靠墙', 'wish')]),
+    ('床靠北墙', [BED], [{'kind': 'against_wall', 'item': 'bed_double', 'wall': ['S']}], [('床靠北墙', 'wish')]),          # 听错了墙
+    ('床和衣柜都靠墙', [BED, WARDROBE], [{'kind': 'against_wall', 'item': 'bed_double'}], [('床和衣柜都靠墙', 'wish')]),      # 只听到一件
+    ('婴儿床挨着双人床，衣柜', [BED, CRIB, WARDROBE], [{'kind': 'near', 'item': 'crib', 'target': 'wardrobe'}], [('婴儿床挨着双人床', 'wish')]),
+    ('床头柜放门口，窗宽1米5，双人床', [BED, {'type': 'nightstand', 'count': 1}], [{'kind': 'near', 'item': 'nightstand', 'target': 'door'}], []),
     ('过道至少90公分，放张床', [BED], [{'kind': 'open_area', 'w': .9, 'd': 3}], [('过道至少90公分', 'wish')]),
     ('空出两米乘两米，放张床', [BED], [{'kind': 'open_area', 'w': 2.0, 'd': 1.5}], [('空出两米乘两米', 'size')]),
     ('床别放角落', [BED], [], [('床别放角落', 'wish')]),                                                                  # 没有这种要求可用，也要说
     ('床头柜两个，双人床', [{'type': 'nightstand', 'count': 1}, BED], [], [('床头柜两个', 'count')]),
     ('双人床，再加个鱼缸', [BED], [], [('再加个鱼缸', 'thing')]), ('双人床，衣柜', [BED], [], [('衣柜', 'thing')]),
+    ('能不能放下双人床和衣柜，别的不要', [BED], [], [('能不能放下双人床和衣柜', 'thing')]),
     ('以前有个大衣柜，都卖掉了，双人床', [BED], [], []), ('双人床，门口别挡，别挡着窗户', [BED], [], [])])
 def test_words_that_went_nowhere_are_pointed_out(text, furniture, wishes, want):
     assert left(text, furniture, wishes) == want
