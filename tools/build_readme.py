@@ -78,14 +78,15 @@ def after_part(old, new, notice):
     ok = {}
     for name in ('exam', 'after_exam'):
         ok[name] = {r['id'] for r in load(os.path.join(HERE, 'results', name, 'rows.jsonl')) if r['method'] == 'model_solver' and r['grade']['pass']}
+    gained, lost = ok['after_exam'] - ok['exam'], ok['exam'] - ok['after_exam']
     misheard = extra['misheard_flagged'] + extra['misheard_silent']
     return '\n\n'.join([
         '## 考完之后改了什么（不是成绩）',
         '没达到的那条，毛病是听漏了自己不知道。所以加了一步对账：把原话里的每个长度、件数和摆放说法，拿去和听到的家具、要求比。对不上的半句先拿去再问模型一次，'
         '还对不上，就把原话列给用户看，例如「话里这几处没用上，请看一眼是不是听漏了：「床最好离门近一点」」。网页里也有。',
-        f"看过题之后，用改过的程序在同一套 {b['questions']} 道题上又跑了一次：大模型听、求解器摆过 {b['passed']} 道"
-        f"（多过了 {len(ok['after_exam'] - ok['exam'])} 道，也有 {len(ok['exam'] - ok['after_exam'])} 道原来过的没过）；"
-        f"没做到的要求 {b['unmet']} 处，说出来 {b['unmet_admitted']} 处。同一次里，大模型直接给坐标 {a['passed']} 道，写死的规则 {c['passed']} 道，关键词听、求解器摆 {w['passed']} 道。"
+        f"看过题之后，边改边在同一套 {b['questions']} 道题上重跑，一共跑了三次。最后一次：大模型听、求解器摆过 {b['passed']} 道"
+        f"（多过了 {len(gained)} 道，" + (f'也有 {len(lost)} 道原来过的没过）；' if lost else '没有哪道原来过、现在反而没过）；') +
+        f"没做到的要求 {b['unmet']} 处，说出来 {b['unmet_admitted']} 处。这一次里，大模型直接给坐标 {a['passed']} 道，写死的规则 {c['passed']} 道，关键词听、求解器摆 {w['passed']} 道。"
         '**这些题已经看过，这几个数不能当成绩**，上面的表才是。',
         f"换成没见过的话，差得多。请另一个没看过程序的本机模型（gemma3:4b）写了 {extra['sentences']} 句，提醒的规则定下来之后才打开，由 AI 助手逐句核对：全听对的只有 {extra['sentences_heard_right']} 句；"
         f"听错或听漏的 {misheard} 处里，提醒了 {extra['misheard_flagged']} 处，另有 {extra['false_alarm']} 处乱提醒。**所以没有提醒，不等于全听对了**，摆完还是要对照自己的话看一眼「听到的要求」。"

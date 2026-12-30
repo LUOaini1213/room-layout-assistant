@@ -181,7 +181,7 @@
     const s = Math.max((W + 1) / w, (D + 1) / h) / 2;
     Object.assign(cam2, { left: -w * s, right: w * s, top: h * s, bottom: -h * s }); cam2.position.set(0, 20, 0); cam2.up.set(0, 0, -1); cam2.lookAt(0, 0, 0); cam2.updateProjectionMatrix();
     const v = 38 * Math.PI / 360, hv = Math.atan(Math.tan(v) * w / h);
-    orbit.r = Math.hypot(W, D) / 2 * (w < h ? 1.12 : .98) / Math.tan(Math.min(v, hv)) + .9;
+    orbit.r = Math.hypot(W, D) / 2 * (w < h ? 1.12 : 1.08) / Math.tan(Math.min(v, hv)) + .9;
   }
   function draw() { if (gl && !dirty) { dirty = true; requestAnimationFrame(paint); } }
   function paint() {
@@ -383,7 +383,7 @@
     document.querySelectorAll('#examples button').forEach(b => b.setAttribute('aria-pressed', b.textContent === ex.name));
   }
   for (const ex of EXAMPLES) { const b = el('button', '', ex.name); b.type = 'button'; b.onclick = () => open(ex); $('examples').append(b); }
-  $('score').textContent = `另有 ${SCORE.n} 道别人出的考题（出题和标准答案都由 AI 助手写），整题通过：` + Object.keys(METHOD).map(m => `${METHOD[m]} ${SCORE[m]} 道`).join('；') + '。「听漏了尺寸」是其中没过的一道，另外 6 个例子来自调试题。例子里的摆法是考试时录的，「没用上」的提醒是考完之后加的。';
+  $('score').textContent = `另有 ${SCORE.n} 道别人出的考题（出题和标准答案都由 AI 助手写），整题通过：` + Object.keys(METHOD).map(m => `${METHOD[m]} ${SCORE[m]} 道`).join('；') + '。「听漏了尺寸」是其中没过的一道，另外 6 个例子来自调试题。例子里的摆法是当时录好的，「没用上」的提醒是考完之后加的。';
   open(EXAMPLES[0]);
   window.__app = { S, orbit, draw };
 })();

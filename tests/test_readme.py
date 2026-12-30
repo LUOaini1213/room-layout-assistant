@@ -79,7 +79,7 @@ def test_the_later_rerun_is_kept_apart_from_the_score():
     with open(os.path.join(HERE, 'README.md'), encoding='utf-8') as f:
         text = f.read()
     first, later = text.split('## 考完之后改了什么（不是成绩）')
-    assert f"又跑了一次：大模型听、求解器摆过 {s['methods']['model_solver']['passed']} 道" in later and '不能当成绩' in later and '又跑了一次' not in first
+    assert f"最后一次：大模型听、求解器摆过 {s['methods']['model_solver']['passed']} 道" in later and '不能当成绩' in later and '重跑' not in first
 
 
 def test_new_sentence_notes_cover_every_sentence():
