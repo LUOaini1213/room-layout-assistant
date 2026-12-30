@@ -281,7 +281,7 @@
     if (!bad.length) for (const [i, got] of E.shallow(S.room, S.items)) out.push(`${S.items[i].label}跟前要空出的地方，人只能踏进去 ${got} 米，用起来会挤。`);
     return out;
   }
-  const leftText = () => '话里这几处没用上，请看一眼是不是听漏了：' + S.spec.unused.map(x => `「${x.text}」`).join('；') + '。换个说法再试一次，比如把「衣柜要两米的」说成「两米宽的衣柜」。';
+  const leftText = () => '话里这几处没用上，请看一眼是不是听漏了：' + S.spec.unused.map(x => `「${x.text}」`).join('；') + '。换个说法再试一次，比如把「衣柜跟床隔开」说成「衣柜离床远一点」。';
   function select(i) { S.sel = i; panel(); placeItems(S.bad); }
   function lock(i) { S.locks.has(i) ? S.locks.delete(i) : S.locks.add(i); panel(); draw(); }
   function mine() { S.method = null; S.note = null; }

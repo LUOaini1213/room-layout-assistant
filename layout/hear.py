@@ -142,6 +142,7 @@ def _said(v, heard):
 
 def tidy(raw, text):
     heard = words.lengths(text)
+    wide = words.lengths('，'.join(c for c in re.split(r'[，。；;,！!？?\n]', text) if not re.search(r'[离距]', c)))      # 「离沙发 40 公分」不是家具的宽
     furn = {}
     for f in raw.get('furniture') or []:
         t = f.get('type')
@@ -150,7 +151,7 @@ def tidy(raw, text):
         n = max(1, min(int(f.get('count') or 1), 6))
         g = {'type': t, 'count': n}
         for k in ('w', 'd'):
-            v = _said(f.get(k), heard)
+            v = _said(f.get(k), wide)
             if v and 0.2 <= v <= 4:
                 g[k] = v
         if t == 'other':

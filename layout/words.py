@@ -121,7 +121,7 @@ def listen(text):
         if t and not size:                          # 「米八大床」就是一米八
             size = 1 + DIGIT[t.group(1)] / 10
         t = re.fullmatch(AFTER, re.split(r'[，。；;,！!？?\n]', text[b:])[0])
-        if t and not size:
+        if t and not size and not re.search(r'[离距隔]', re.split(r'[，。；;,！!？?\n]', text[:a])[-1]):      # 「茶几离沙发 40 公分」说的是远近
             size = size_of(t.group(1))
         if kind == 'bed':
             if size:

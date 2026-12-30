@@ -2,7 +2,7 @@
 
 说一句「3.6 米乘 3 米的卧室，双人床床头靠墙，窗边放书桌」，程序给出一个摆得下、走得过去的家具布置，在网页里能转着看、拖一件、锁住它、重排其余的。
 在 60 道由另一个 AI 助手出、开发时没看过的题上，整题通过：大模型直接给坐标 2 道，大模型听、求解器摆 50 道，写死的规则 39 道。
-最大的局限：家具用的是通用尺寸，房间只能是矩形或缺一个角；句子和房间都是编出来的题，没有真人用过。
+最大的局限：会听漏、听错，而且多半自己不知道；家具用的是通用尺寸，句子和房间都是编出来的题，没有真人用过。
 
 ![网页截图](docs/img/page.png)
 
@@ -63,11 +63,18 @@
 
 求解器摆一间房用时的中位数是 0.4 秒，最长 8.14 秒；大模型听一句话的中位数是 5.22 秒（4 核笔记本，求解 2 个线程、每次限时 5 秒，模型在 4 GB 显卡上，同时有别的程序在跑）。
 
+## 考完之后改了什么（不是成绩）
+
+没达到的那条，毛病是听漏了自己不知道。所以加了一步对账：把原话里的每个长度、件数和摆放说法，拿去和听到的家具、要求比。对不上的半句先拿去再问模型一次，还对不上，就把原话列给用户看，例如「话里这几处没用上，请看一眼是不是听漏了：「床最好离门近一点」」。网页里也有。
+
+看过题之后，用改过的程序在同一套 60 道题上又跑了一次：大模型听、求解器摆过 54 道（多过了 5 道，也有 1 道原来过的没过）；没做到的要求 11 处，说出来 10 处。同一次里，大模型直接给坐标 2 道，写死的规则 42 道，关键词听、求解器摆 47 道。**这些题已经看过，这几个数不能当成绩**，上面的表才是。
+
+换成没见过的话，差得多。请另一个没看过程序的本机模型（gemma3:4b）写了 40 句，提醒的规则定下来之后才打开，由 AI 助手逐句核对：全听对的只有 21 句；听错或听漏的 26 处里，提醒了 6 处，另有 4 处乱提醒。**所以没有提醒，不等于全听对了**，摆完还是要对照自己的话看一眼「听到的要求」。看完这批句子又补了几处（没写单位的「至少 120 宽」、说在家具后面的尺寸等），补完没有再用新句子查过。
 ## 怎么算对
 
 五条规矩必须守：家具不重叠（连同用它时要空出来的地方）、不出房间、不挡门、不挡窗、一个 0.75 米宽的人能从门口走到每件家具跟前。用户的要求分 13 种（靠哪面墙、靠窗、对着电视、两边能下床、留一块空地……），每种都有写死的定义，见 [docs/exam-format.md](docs/exam-format.md)。
 
-「走到跟前」指踏进那块要空出的地方（至少 5 厘米），不要求整个人都站得进去。
+「走到跟前」指踏进那块要空出的地方（至少 5 厘米），不要求整个人都站得进去。人连一半都站不进去的，照样算过，但说明里会提醒「用起来会挤」。
 
 0.75 米来自英国政府的建筑法规指引 Approved Document M；床、沙发、餐桌、衣柜等尺寸也来自它的家具表。查不到出处的数都标了「假设」，全部列在 [DESIGN.md](DESIGN.md)。
 
@@ -95,7 +102,7 @@ python tools/recheck.py data/exam.jsonl results/exam/rows.jsonl      # 用第二
 python -m pytest -q
 ```
 
-要重现上面表里的成绩，先换回定稿版的程序：`git checkout frozen-before-exam -- layout docs`。现在的程序考完后修过听件数的错，用关键词听的那几行会和表里不同。
+要重现上面表里的成绩，先换回定稿版的程序：`git checkout frozen-before-exam -- layout docs`。直接跑现在的程序，得到的是「看过题之后」的结果（results/after_exam），和表里不同。
 
 自己出题也可以：按 [docs/exam-format.md](docs/exam-format.md) 写一个文件，跑 `python -m layout.exam 你的题.jsonl --out 结果文件夹`，断了再跑一次会接着来。
 
@@ -103,19 +110,19 @@ python -m pytest -q
 
 ## 还没做的
 
-- 没听到的要求和尺寸，它自己不知道。下一步该做的是：把话里说过、却没用上的数字和词列出来，请用户看一眼。这是考试里失分最多的地方。
+- 听话还是最弱的一环。考完之后补的那些，要请别人另出一批新题再考，才知道好了多少。
 - 没有让大模型「摆完、看检查结果、再改」反复几轮。这样做也许能缩小差距，没有试。
 - 只试了一个能在 4 GB 显卡上跑的小模型，更大的模型直接给坐标会不会好很多，不知道。
 - 不管插座、采光计算、承重、消防和风格；家具都按直角摆。
 
 ## 文件
 
-`layout/check.py` 是裁判，`layout/solve.py` 是求解器，`layout/hear.py` 管大模型听话，`layout/direct.py` 是模型直接摆，`layout/rules.py` 和 `layout/words.py` 是写死的规则。改坏 29 处关键代码，测试抓住了 29 处（results/mutation.json）。
+`layout/check.py` 是裁判，`layout/solve.py` 是求解器，`layout/hear.py` 管大模型听话，`layout/direct.py` 是模型直接摆，`layout/rules.py` 和 `layout/words.py` 是写死的规则。改坏 39 处关键代码，测试抓住了 39 处（results/mutation.json）。
 
 作者 Wenjie Luo（GitHub LUOaini1213），MIT 许可。代码在 AI 编程助手协助下写成；调试题、考题和标准答案都由 AI 助手编写，还没有真人核过。考题、出题说明和参考摆法在 data/ 里。
 
-成绩是定稿版（本地标签 frozen-before-exam）考出来的。考完之后修过几处小错，列在 DESIGN.md 末尾，没有拿修过的版本重新算成绩。立体画面用 three.js（MIT 许可，见 docs/vendor）。
+成绩是定稿版（本地标签 frozen-before-exam）考出来的，之后没有改过。考完之后改了什么，列在 DESIGN.md 末尾。立体画面用 three.js（MIT 许可，见 docs/vendor）。
 
 ## Summary in English
 
-Say one Chinese sentence about a room and get a furniture layout that fits and can be walked through, shown in a 3D page that works offline. The project asks how far a language model should go: give coordinates itself, or only turn the sentence into requirements and let a constraint solver place the furniture. On 60 questions written by another AI assistant that had not seen the code, full passes were 2 (model gives coordinates), 50 (model listens, solver places) and 39 (fixed rules). All 10 failures of the second approach were misheard sentences, not bad placements; a simple retry search placed almost as well as the solver (49). It does not notice requirements it failed to hear. Clearances and many furniture sizes come from the UK Approved Document M; the rest are marked as assumptions in DESIGN.md. Generic furniture sizes, rectangular rooms with at most one cut corner, and no real users so far.
+Say one Chinese sentence about a room and get a furniture layout that fits and can be walked through, shown in a 3D page that works offline. The project asks how far a language model should go: give coordinates itself, or only turn the sentence into requirements and let a constraint solver place the furniture. On 60 questions written by another AI assistant that had not seen the code, full passes were 2 (model gives coordinates), 50 (model listens, solver places) and 39 (fixed rules). All 10 failures of the second approach were misheard sentences, not bad placements; a simple retry search placed almost as well as the solver (49). In the exam it did not notice requirements it failed to hear; a reminder that lists unused parts of the sentence was added afterwards and has not been through a fresh exam. Clearances and many furniture sizes come from the UK Approved Document M; the rest are marked as assumptions in DESIGN.md. Generic furniture sizes, rectangular rooms with at most one cut corner, and no real users so far.

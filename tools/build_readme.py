@@ -75,18 +75,21 @@ def after_part(old, new, notice):
     """考完之后改的东西。数从 results/after_exam/ 来，另列，不和成绩混在一起。"""
     a, b, c = (new[k] for k in MAIN)
     before, w, extra = old['model_solver'], new['words_solver'], notice['new']
-    flagged = [k for k, v in notice['exam_failures_flagged'].items() if v]
+    ok = {}
+    for name in ('exam', 'after_exam'):
+        ok[name] = {r['id'] for r in load(os.path.join(HERE, 'results', name, 'rows.jsonl')) if r['method'] == 'model_solver' and r['grade']['pass']}
     misheard = extra['misheard_flagged'] + extra['misheard_silent']
-    out = ['## 考完之后改了什么（不是成绩）',
-           '没达到的那条，毛病是听漏了自己不知道。所以加了一步对账：把原话里的每个长度、件数和摆放说法，拿去和听到的家具、要求比。对不上的半句先拿去再问模型一次，'
-           '还对不上，就把原话列给用户看，例如「话里这几处没用上，请看一眼是不是听漏了：「衣柜要两米的」」。网页里也有。',
-           f"看过题之后，用改过的程序在同一套 {b['questions']} 道题上又跑了一次：大模型听、求解器摆过 {b['passed']} 道（考试时 {before['passed']} 道），"
-           f"没做到的要求 {b['unmet']} 处，说出来 {b['unmet_admitted']} 处（考试时 {before['unmet']} 处说出 {before['unmet_admitted']} 处）；"
-           f"大模型直接给坐标 {a['passed']} 道，写死的规则 {c['passed']} 道，关键词听、求解器摆 {w['passed']} 道。**这些题已经看过，这几个数不能当成绩**，上面的表才是。",
-           f"提醒准不准，另外查过：请另一个没看过程序的本机模型（gemma3:4b）写了 {extra['sentences']} 句新话，提醒的规则定下来之后才打开，由 AI 助手逐句对照原话核对。"
-           f"听错或听漏的 {misheard} 处里，提醒了 {extra['misheard_flagged']} 处；没听错却提醒了的有 {extra['false_alarm']} 处。所以没有提醒不等于全听对了。"]
-    assert len(flagged) <= len(notice['exam_failures_flagged'])
-    return '\n\n'.join(out)
+    return '\n\n'.join([
+        '## 考完之后改了什么（不是成绩）',
+        '没达到的那条，毛病是听漏了自己不知道。所以加了一步对账：把原话里的每个长度、件数和摆放说法，拿去和听到的家具、要求比。对不上的半句先拿去再问模型一次，'
+        '还对不上，就把原话列给用户看，例如「话里这几处没用上，请看一眼是不是听漏了：「床最好离门近一点」」。网页里也有。',
+        f"看过题之后，用改过的程序在同一套 {b['questions']} 道题上又跑了一次：大模型听、求解器摆过 {b['passed']} 道"
+        f"（多过了 {len(ok['after_exam'] - ok['exam'])} 道，也有 {len(ok['exam'] - ok['after_exam'])} 道原来过的没过）；"
+        f"没做到的要求 {b['unmet']} 处，说出来 {b['unmet_admitted']} 处。同一次里，大模型直接给坐标 {a['passed']} 道，写死的规则 {c['passed']} 道，关键词听、求解器摆 {w['passed']} 道。"
+        '**这些题已经看过，这几个数不能当成绩**，上面的表才是。',
+        f"换成没见过的话，差得多。请另一个没看过程序的本机模型（gemma3:4b）写了 {extra['sentences']} 句，提醒的规则定下来之后才打开，由 AI 助手逐句核对：全听对的只有 {extra['sentences_heard_right']} 句；"
+        f"听错或听漏的 {misheard} 处里，提醒了 {extra['misheard_flagged']} 处，另有 {extra['false_alarm']} 处乱提醒。**所以没有提醒，不等于全听对了**，摆完还是要对照自己的话看一眼「听到的要求」。"
+        '看完这批句子又补了几处（没写单位的「至少 120 宽」、说在家具后面的尺寸等），补完没有再用新句子查过。'])
 
 
 def yes(x):
@@ -120,7 +123,7 @@ def build():
     after, notice = read('after_exam/summary.json'), read('after_exam/notice.json')
     ok = bool(exam and after and notice and 'new' in notice)
     extra = after_part(x, after['methods'], notice) if ok else ''
-    todo = ('- 提醒「没用上的原话」只在看过的题和一小批新句子上查过。要知道整体好了多少，得请别人另出一批新题再考。\n' if ok else '')
+    todo = ('- 听话还是最弱的一环。考完之后补的那些，要请别人另出一批新题再考，才知道好了多少。\n' if ok else '')
     m = f"改坏 {len(mut)} 处关键代码，测试抓住了 {sum(q['caught'] for q in mut)} 处（results/mutation.json）。" if mut else ''
     t = open(os.path.join(HERE, 'tools', 'README.tmpl.md'), encoding='utf-8').read()
     for k, v in (('HEADLINE', head), ('RESULT', body), ('MUTATION', m), ('ENGLISH', eng), ('AFTER', extra), ('TODO', todo)):

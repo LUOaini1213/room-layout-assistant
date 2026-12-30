@@ -8,6 +8,7 @@ import sys
 from layout.exam import load, summarise
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+EXAM_ROWS = '942bdfd2109a2101b62c9d49249e64db73b4c6f653aea9a134a19732ff8a9d82'      # 正式考试的原始结果，考完就不许再动
 
 
 def test_readme_is_built_from_results():
@@ -67,3 +68,25 @@ def test_summaries_match_their_rows():
                 assert json.load(f)['methods'] == summarise(load(p + '/rows.jsonl'))
             n += 1
     assert n
+
+
+def test_the_later_rerun_is_kept_apart_from_the_score():
+    """看过题之后再跑的结果另放一处：题是同一套，成绩那份一个字没动，说明里写明不能当成绩。"""
+    rows, s = load(os.path.join(HERE, 'results/after_exam/rows.jsonl')), read('results/after_exam/summary.json')
+    assert s['questions_sha256'] == read('results/exam/summary.json')['questions_sha256'] and s['methods'] == summarise(rows)
+    with open(os.path.join(HERE, 'results/exam/rows.jsonl'), 'rb') as f:
+        assert hashlib.sha256(f.read()).hexdigest() == EXAM_ROWS
+    with open(os.path.join(HERE, 'README.md'), encoding='utf-8') as f:
+        text = f.read()
+    first, later = text.split('## 考完之后改了什么（不是成绩）')
+    assert f"又跑了一次：大模型听、求解器摆过 {s['methods']['model_solver']['passed']} 道" in later and '不能当成绩' in later and '又跑了一次' not in first
+
+
+def test_new_sentence_notes_cover_every_sentence():
+    notes, n = read('data/new-notes.json')['sentences'], read('results/after_exam/notice.json')['new']
+    look = {x['id']: x['reminders'] for x in read('results/after_exam/new_first_look.json')['sentences']}
+    assert set(notes) == set(look) == {q['id'] for q in load(os.path.join(HERE, 'data/new.jsonl'))} and n['sentences'] == len(notes)
+    for k in ('misheard_flagged', 'misheard_silent', 'false_alarm'):
+        assert n[k] == sum(len(v[k]) for v in notes.values())
+    for i, v in notes.items():                          # 说「提醒了」「乱提醒」的，当时真的得有那句提醒；没记的不许漏
+        assert bool(look[i]) == bool(v['misheard_flagged'] or v['false_alarm']) and len(look[i]) == len(v['misheard_flagged'] + v['false_alarm']) + ('note' in v), i

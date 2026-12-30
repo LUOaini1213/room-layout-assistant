@@ -34,7 +34,7 @@ def test_room_numbers_are_not_counts(text, kind, n):
 
 @pytest.mark.parametrize('text,w', [
     ('衣柜要两米的，靠墙', 2.0), ('衣柜大概 120 宽吧', None), ('衣柜宽度至少160，靠墙', 1.6), ('衣柜 180cm 左右就行', 1.8),
-    ('衣柜离门1米5', None), ('衣柜高两米', None), ('衣柜 32 寸', None), ('衣柜预算 300 以上', None)])
+    ('衣柜离门1米5', None), ('衣柜离床 60 公分', None), ('衣柜高两米', None), ('衣柜 32 寸', None), ('衣柜预算 300 以上', None)])
 def test_width_said_after_the_item(text, w):
     """说在后面的宽度也要听到；离门多远、多高、多少钱都不是宽度。1.2 米就是标准宽度，不用另写。"""
     assert words.listen(text)['furniture'][0].get('w') == w
@@ -59,6 +59,12 @@ def test_model_numbers_must_be_in_the_sentence():
     got = hear.tidy(raw, '书桌一张，书架 80 厘米宽，过道宽一点，温馨一点')
     assert got['furniture'] == [{'type': 'desk', 'count': 1}, {'type': 'bookshelf', 'count': 1, 'w': 0.8}]
     assert got['wishes'] == [] and got['unsupported'] == ['温馨一点']
+
+
+def test_a_distance_is_not_a_width():
+    raw = {'furniture': [{'type': 'coffee_table', 'count': 1, 'w': 0.4}, {'type': 'sofa_3', 'count': 1, 'w': 2}], 'wishes': [], 'unsupported': []}
+    assert hear.tidy(raw, '茶几离沙发40公分左右，沙发两米')['furniture'] == [{'type': 'coffee_table', 'count': 1}, {'type': 'sofa_3', 'count': 1, 'w': 2.0}]
+    assert all('w' not in f for f in words.listen('三人沙发，茶几离沙发40公分左右')['furniture'])
 
 
 def test_gaps_point_out_what_the_model_missed():

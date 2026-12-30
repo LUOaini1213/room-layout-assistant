@@ -72,7 +72,7 @@
       t = before.match(/(?<![\d零一二两三四五六七八九十])米([五八])\s*(?:宽)?\s*的?$/);
       if (t && !size) size = 1 + DIGIT[t[1]] / 10;          /* 「米八大床」就是一米八 */
       t = text.slice(b).split(/[，。；;,！!？?\n]/)[0].match(new RegExp(AFTER));
-      if (t && !size) size = /^\d+$/.test(t[1].trim()) ? +t[1] / 100 : metres(t[1]);
+      if (t && !size && !/[离距隔]/.test(text.slice(0, a).split(/[，。；;,！!？?\n]/).pop())) size = /^\d+$/.test(t[1].trim()) ? +t[1] / 100 : metres(t[1]);
       if (kind === 'bed') {
         if (size) kind = size >= 1.75 ? 'bed_king' : size >= 1.3 ? 'bed_double' : 'bed_single';
         else if ([...furn.keys()].some(isBed)) continue;
