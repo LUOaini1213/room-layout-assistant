@@ -32,6 +32,19 @@ def test_room_numbers_are_not_counts(text, kind, n):
     assert got[kind] == n
 
 
+@pytest.mark.parametrize('text,w', [
+    ('衣柜要两米的，靠墙', 2.0), ('衣柜大概 120 宽吧', None), ('衣柜宽度至少160，靠墙', 1.6), ('衣柜 180cm 左右就行', 1.8),
+    ('衣柜离门1米5', None), ('衣柜高两米', None), ('衣柜 32 寸', None), ('衣柜预算 300 以上', None)])
+def test_width_said_after_the_item(text, w):
+    """说在后面的宽度也要听到；离门多远、多高、多少钱都不是宽度。1.2 米就是标准宽度，不用另写。"""
+    assert words.listen(text)['furniture'][0].get('w') == w
+
+
+@pytest.mark.parametrize('text,want', [('至少120宽才行', [1.2]), ('要 80 宽', [.8]), ('32寸的电视', []), ('预算800以上', []), ('至少100块', []), ('至少1200', []), ('1.80宽', [])])
+def test_width_without_a_unit(text, want):
+    assert words.lengths(text) == want
+
+
 def test_in_front_of_the_sofa_is_a_request():
     assert words.listen('三人沙发，茶几放沙发前面')['wishes'] == [{'kind': 'near', 'item': 'coffee_table', 'target': 'sofa_3'}]
 
@@ -65,6 +78,14 @@ def test_forgotten_furniture_is_filled_in(monkeypatch):
     assert {'type': 'tv_stand', 'count': 1} in got['furniture'] and got['filled'] == ['电视'] and got['unsupported'] == []
     asked.clear()
     assert hear.listen('双人沙发，不要电视')[0]['furniture'] == [{'type': 'sofa_2', 'count': 1}] and len(asked) == 1
+
+
+def test_small_sofa_replaces_the_wrong_sofa(monkeypatch):
+    """「小沙发」听成三人沙发：改成双人的，不是摆两张。话里真有两种沙发时才添。"""
+    raw = {'furniture': [{'type': 'sofa_3', 'count': 1}], 'wishes': [], 'unsupported': []}
+    monkeypatch.setattr(hear, 'ask', lambda *a: (raw, 1.0, False))
+    assert [f['type'] for f in hear.listen('来个小沙发，沙发要舒服')[0]['furniture']] == ['sofa_2']
+    assert [f['type'] for f in hear.listen('三人沙发一张，再来个小沙发')[0]['furniture']] == ['sofa_3', 'sofa_2']
 
 
 def test_settle_turns_words_into_walls_and_drops_ghosts():
@@ -109,6 +130,10 @@ WARDROBE, BED, CRIB = {'type': 'wardrobe', 'count': 1}, {'type': 'bed_double', '
     ('床和衣柜都靠墙', [BED, WARDROBE], [{'kind': 'against_wall', 'item': 'bed_double'}], [('床和衣柜都靠墙', 'wish')]),      # 只听到一件
     ('婴儿床挨着双人床，衣柜', [BED, CRIB, WARDROBE], [{'kind': 'near', 'item': 'crib', 'target': 'wardrobe'}], [('婴儿床挨着双人床', 'wish')]),
     ('床头柜放门口，窗宽1米5，双人床', [BED, {'type': 'nightstand', 'count': 1}], [{'kind': 'near', 'item': 'nightstand', 'target': 'door'}], []),
+    ('书桌至少120宽，双人床', [{'type': 'desk', 'count': 1}, BED], [], [('书桌至少120宽', 'size')]),
+    ('床不要靠门', [BED], [], [('床不要靠门', 'wish')]), ('床放在房间中间', [BED], [], [('床放在房间中间', 'wish')]),
+    ('衣柜边放婴儿床', [WARDROBE, CRIB], [], [('衣柜边放婴儿床', 'wish')]),
+    ('双人床，沙发能放下5个人', [BED, {'type': 'sofa_3', 'count': 1}], [], []), ('双人床，留出走路的地方', [BED], [], []),
     ('过道至少90公分，放张床', [BED], [{'kind': 'open_area', 'w': .9, 'd': 3}], [('过道至少90公分', 'wish')]),
     ('空出两米乘两米，放张床', [BED], [{'kind': 'open_area', 'w': 2.0, 'd': 1.5}], [('空出两米乘两米', 'size')]),
     ('床别放角落', [BED], [], [('床别放角落', 'wish')]),                                                                  # 没有这种要求可用，也要说

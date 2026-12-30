@@ -76,7 +76,8 @@ def test_same_verdicts_on_hand_made_cases():
 @node
 def test_same_ears(dev):
     from layout.exam import load
-    texts = [q['text'] for q in dev + load(os.path.join(HERE, 'data', 'exam.jsonl'))] + ['一米八的床，床头别靠窗，两边都能下床，配一对床头柜放床两边', '360x300 的书房，电脑桌对着窗，书柜靠进门右手边的墙，别太素']
+    texts = [q['text'] for q in dev + load(os.path.join(HERE, 'data', 'exam.jsonl'))] + ['一米八的床，床头别靠窗，两边都能下床，配一对床头柜放床两边', '360x300 的书房，电脑桌对着窗，书柜靠进门右手边的墙，别太素'] + \
+        [q['text'] for q in load(os.path.join(HERE, 'data', 'new.jsonl'))] + ['衣柜要两米的，书桌至少 120 宽才行', '书桌宽度至少140，电视 32 寸，预算 300 以上']
     room = dev[0]['room']
     got = run([{'do': 'listen', 'room': room, 'text': t} for t in texts])
     for t, g in zip(texts, got):
@@ -95,6 +96,9 @@ def test_same_reminders(dev):
                 q = qs[r['id']]
                 jobs.append({'do': 'unused', 'text': q['text'], 'room': q['room'], 'spec': r['out']['spec']})
                 jobs.append({**jobs[-1], 'spec': {**r['out']['spec'], 'wishes': [], 'furniture': r['out']['spec']['furniture'][1:]}})
+    with open(os.path.join(HERE, 'results', 'after_exam', 'new_first_look.json'), encoding='utf-8') as f:
+        heard = {x['id']: {'furniture': [], 'wishes': [], **x['heard']} for x in json.load(f)['sentences']}
+    jobs += [{'do': 'unused', 'text': q['text'], 'room': q['room'], 'spec': heard[q['id']]} for q in load(os.path.join(HERE, 'data', 'new.jsonl'))]
     got = run(jobs)
     assert [json.loads(json.dumps(unused(j['text'], Room(j['room']), j['spec']))) for j in jobs] == got
     assert {x['why'] for g in got for x in g} == {'wish', 'size', 'count', 'thing'} and sum(map(bool, got)) > 100

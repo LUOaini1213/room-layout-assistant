@@ -48,6 +48,8 @@ CHANGES = [
     ('layout/explain.py', "lines.insert(1, unused_text(spec['unused']))", "pass", '没用上的原话不告诉用户'),
     ('layout/check.py', "if options and 0 < max(options)[0] < 0.5:", "if False:", '柜子前站不进人也不说'),
     ('layout/exam.py', "if w['kind'] in x['kinds'] and", "if", '随便一句提醒都算说出来了'),
+    ('layout/words.py', "if t and not size:\n            size = size_of", "if False:\n            size = size_of", '说在家具后面的宽度听不到'),
+    ('layout/hear.py', "            if twin: ", "            if False: ", '一张小沙发摆成两张'),
     ('docs/listen.js', "Math.abs(v - x) < 0.051", "Math.abs(v - x) < 0.51", '网页里差半米也算用上了'),
     ('docs/engine.js', "top[0] < 0.5) out.push", "top[0] < 0.3) out.push", '网页对站不进人的地方不敏感'),
 ]

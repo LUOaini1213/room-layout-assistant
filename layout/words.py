@@ -6,6 +6,10 @@ from . import catalog as C
 DIGIT = {'零': 0, '一': 1, '二': 2, '两': 2, '俩': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8, '九': 9, '半': 5}
 NUM = r'(?:\d+(?:\.\d+)?|[零一二两三四五六七八九十]+(?:点[零一二三四五六七八九]+)?)'
 LEN = rf'(?:{NUM}\s*米\s*[\d一二两三四五六七八九半]?(?![\d一二三四五六七八九]*\s*[乘xX×*])|{NUM}\s*(?:厘米|公分|cm|CM|m|M|mm|毫米))'
+# 没写单位的宽度：「至少 120」「80 宽」，按厘米算。后面跟着别的单位的（32 寸、100 块）不算
+BARE = r'(?<![\d.])(?:(?<=至少)|(?<=至少\s)|(?<=起码)|(?=\d{2,3}\s*(?:宽|长|深|以上|左右)))\d{2,3}(?![\d.]|\s*(?:米|厘米|公分|毫米|[cm]|元|块|平|本|寸|斤|岁|人|个|把|张|件))'
+# 说在家具后面的尺寸：「衣柜要两米的」「书桌大概 120 宽」。整个半句只说这一件事才算
+AFTER = rf'\s*(?:的话|也|就|要|得|最好|大概|大约|差不多|至少|起码|宽度|长度|宽|长|是|有|做|来|个)*\s*({LEN}|{BARE})\s*(?:宽|长|的|左右|以上|就行|就够了|吧)*\s*'
 WORDS = [
     ('nightstand', r'床头柜|床头小柜'), ('bunk_bed', r'上下铺|高低床|双层床|上下床|子母床'),
     ('crib', r'婴儿床|宝宝床'), ('bed_king', r'大床|king\s*size'), ('bed_double', r'双人床'),
@@ -55,6 +59,16 @@ def metres(s):
     return round(number(t.group(1)) * k, 3)
 
 
+def size_of(s):
+    """一段尺寸文字换成米，没写单位的按厘米。"""
+    return int(s) / 100 if s.strip().isdigit() else metres(s)
+
+
+def bare(text):
+    """没写单位的宽度，只收 20 到 400 厘米之间的。"""
+    return [int(x) / 100 for x in re.findall(BARE, text) if 20 <= int(x) <= 400]
+
+
 def lengths(text):
     """话里出现过的所有长度（米），包括「3.6 乘 3 米」里没带单位的那个。"""
     out = [metres(x) for x in re.findall(LEN, text)]
@@ -62,7 +76,7 @@ def lengths(text):
         a, b = number(a), number(b)
         k = .01 if max(a, b) > 20 else 1
         out += [round(a * k, 3), round(b * k, 3)]
-    return [x for x in out if x]
+    return [x for x in out if x] + bare(text)
 
 
 def room_size(text):
@@ -106,6 +120,9 @@ def listen(text):
         t = re.search(r'(?<![\d零一二两三四五六七八九十])米([五八])\s*(?:宽)?\s*的?$', before)
         if t and not size:                          # 「米八大床」就是一米八
             size = 1 + DIGIT[t.group(1)] / 10
+        t = re.fullmatch(AFTER, re.split(r'[，。；;,！!？?\n]', text[b:])[0])
+        if t and not size:
+            size = size_of(t.group(1))
         if kind == 'bed':
             if size:
                 kind = 'bed_king' if size >= 1.75 else 'bed_double' if size >= 1.3 else 'bed_single'

@@ -12,16 +12,16 @@ from . import words
 # 说法；说的是正话时该听到哪种要求；前面带「不要」「别」时该听到哪种。空着表示没有对应的要求，一定提醒
 CUES = [
     (r'墙角|角落|拐角', ('in_corner',), ()),
-    (r'居中|正中|正当中', ('centered', 'not_against_wall'), ()),
+    (r'居中|正中|正当中|(?:放|摆)(?:在|到)?(?:房间|屋子)?(?:的)?中间', ('centered', 'not_against_wall'), ()),
     (r'对着|正对|面对|朝着|朝向|面朝|冲着', ('facing', 'against_wall'), ('not_facing_door',)),
     (r'离.{0,8}?(?:远|以上|开外)|远离|隔开|分开', ('far', 'beside_head'), ('near',)),
-    (r'离.{0,6}?近|旁边|边上|附近|挨着|挨在|靠近|跟前|贴着|靠窗|临窗|窗(?:户|子|台)?(?:边|旁|前|下|底|口)|(?:放|摆|搁)(?:在)?门(?:口|边|旁)|门(?:口|边|旁)(?:放|摆|搁|弄|来)|前(?:面|头)(?!.{0,3}(?:留|空))',
+    (r'离.{0,6}?近|旁边|边上|附近|挨着|挨在|靠近|跟前|贴着|靠窗|临窗|靠门|(?<!靠)边(?:有|放|摆|搁)|窗(?:户|子|台)?(?:边|旁|前|下|底|口)|(?:放|摆|搁)(?:在)?门(?:口|边|旁)|门(?:口|边|旁)(?:放|摆|搁|弄|来)|前(?:面|头)(?!.{0,3}(?:留|空))',
      ('near', 'beside_head', 'in_corner'), ('far', 'not_under_window', 'not_against_wall', 'not_facing_door')),
     (r'(?:靠|贴|挨|顶|抵)(?:着|住|到|在)?墙', ('against_wall', 'in_corner', 'centered', 'beside_head'), ('not_against_wall', 'not_under_window', 'far')),
     (r'[东南西北](?:边|面|侧)?(?:的|那面|那边)?墙|靠[东南西北]|那(?:面|堵|边)?墙|对面(?:的)?墙|[左右]手(?:边|侧)', ('against_wall',), ('not_against_wall', 'not_under_window', 'far')),
     (r'一边一个|一左一右|床边(?:配|放|摆|加)|床头(?:旁|边|两)', ('beside_head', 'near', 'sides_free'), ()),
     (r'(?:过道|通道|走道).{0,10}?(?:宽|窄|留|至少|不小于|得有|\d)|留.{0,4}(?:过道|通道|走道)', ('aisle', 'sides_free'), ('aisle', 'sides_free')),
-    (r'空出|空地|腾出|留出|留块|留一块|活动(?:区|空间)', ('open_area', 'sides_free', 'aisle'), ()),
+    (r'空出|空地|腾出|留出(?!走)|留块|留一块|活动(?:区|空间)', ('open_area', 'sides_free', 'aisle'), ()),
     (r'两(?:边|侧|头).{0,8}?(?:下床|上下|下人|下地|过人|走人|留|空)|左右.{0,4}(?:留|空)|(?:一边|一侧).{0,4}(?:留|空)',
      ('sides_free', 'beside_head', 'aisle', 'open_area'), ()),
 ]
@@ -37,7 +37,7 @@ PATTERNS = {
     'wall': r'([东南西北])(?:边|面|侧)?(?:的|那面|那边)?墙',
     'gone': r'不要|没有|不用|不放|不摆|不买|不需要|别放|卖|扔|送人|拿走|搬走',        # 「不要电视」「以前有个大沙发，都卖掉了」
     'so': r'^(?:都|全|已经|早就|后来)',
-    'thing': r'(?:放|摆|加|塞|添|搬)(?:进|上|入|来|下|在)?(?:一|两|几|\d)?(?:个|张|台|把|架|只|盏|块|组|套|件)[\u4e00-\u9fa5]',
+    'thing': r'(?:放|摆|加|塞|添|搬)(?:进|上|入|来|下|在)?(?:一|两|几|\d)?(?:个|张|台|把|架|只|盏|块|组|套|件)(?!人|位|娃|孩子)[\u4e00-\u9fa5]',
     'hole': r'窗|门',
     'place': r'窗|门|地方|空',
 }
@@ -57,7 +57,7 @@ def sizes(c):
         k = .01 if max(a, b) > 20 else 1
         pairs.append((round(a * k, 3), round(b * k, 3)))
     rest = re.sub(PATTERNS['pair'], '，', c)
-    return pairs, [v for v in map(words.metres, re.findall(words.LEN, rest)) if v]
+    return pairs, [v for v in map(words.metres, re.findall(words.LEN, rest)) if v] + words.bare(rest)
 
 
 def _close(v, xs):

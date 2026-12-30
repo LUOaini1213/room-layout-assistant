@@ -119,8 +119,13 @@ def listen(text, recheck=True):
             new = tidy(raw2, text)
             if len(left(text, new)) <= len(notes):
                 spec = {**new, 'rechecked': notes}
+        clear = {k for a, b, k in words.mentions(text) if text[a:b] not in VAGUE}
         for kind, said in {k: s for s, k in missed(text, spec)}.items():      # 提醒过还是漏，就由程序补上，并且说出来
-            spec['furniture'].append({'type': kind, 'count': 1})
+            twin = next((f for f in spec['furniture'] if f['type'] not in clear and C.same_kind(f['type'], kind)), None)
+            if twin:                         # 「小沙发」听成了三人沙发：改对那一张，不是再添一张
+                twin['type'] = kind
+            else:
+                spec['furniture'].append({'type': kind, 'count': 1})
             spec.setdefault('filled', []).append(said)
     return spec, sec, cached
 

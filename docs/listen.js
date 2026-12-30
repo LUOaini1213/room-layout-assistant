@@ -10,6 +10,9 @@
   /* 件数：前面不能紧挨着小数点、「米」「宽」「乘」这些字，免得把「宽 3.1」「米八」听成 3 件、8 件 */
   const MEASURE = '(?:个|张|把|台|组|套|盆|只|架|件|条)';
   const COUNT = '(?<![\\d.点米宽长深乘xX×*零一二两三四五六七八九十])(?:\\d{1,2}|[一二两三四五六七八九十]+)';
+  /* 没写单位的宽度按厘米算；说在家具后面的尺寸，整个半句只说这一件事才算 */
+  const BARE = '(?<![\\d.])(?:(?<=至少)|(?<=至少\\s)|(?<=起码)|(?=\\d{2,3}\\s*(?:宽|长|深|以上|左右)))\\d{2,3}(?![\\d.]|\\s*(?:米|厘米|公分|毫米|[cm]|元|块|平|本|寸|斤|岁|人|个|把|张|件))';
+  const AFTER = `^\\s*(?:的话|也|就|要|得|最好|大概|大约|差不多|至少|起码|宽度|长度|宽|长|是|有|做|来|个)*\\s*(${LEN}|${BARE})\\s*(?:宽|长|的|左右|以上|就行|就够了|吧)*\\s*$`;
   const NEG = '(?:不要|别|不能|不想|不可以|勿|避免|不可|不许|不)';
   let C = null, E = null;
   const has = (p, s) => new RegExp(p).test(s);
@@ -34,13 +37,14 @@
     if (!t) return null;
     return r3(number(t[1]) * { 厘米: .01, 公分: .01, cm: .01, m: 1, mm: .001, 毫米: .001 }[t[2].toLowerCase()]);
   }
+  const bare = text => (text.match(new RegExp(BARE, 'g')) || []).map(Number).filter(v => v >= 20 && v <= 400).map(v => v / 100);
   function lengths(text) {
     const out = (text.match(new RegExp(LEN, 'g')) || []).map(metres);
     for (const t of text.matchAll(new RegExp(`(${NUM})\\s*(?:米)?\\s*(?:乘以?|[xX×*])\\s*(${NUM})`, 'g'))) {
       const a = number(t[1]), b = number(t[2]), k = Math.max(a, b) > 20 ? .01 : 1;
       out.push(r3(a * k), r3(b * k));
     }
-    return out.filter(Boolean);
+    return out.filter(Boolean).concat(bare(text));
   }
   function roomSize(text) {
     const t = text.match(new RegExp(`(${NUM})\\s*(米?)\\s*(?:乘以?|[xX×*])\\s*(${NUM})\\s*(米|厘米|公分)?`)) ||
@@ -67,6 +71,8 @@
       if (t) size = metres(t[1]);
       t = before.match(/(?<![\d零一二两三四五六七八九十])米([五八])\s*(?:宽)?\s*的?$/);
       if (t && !size) size = 1 + DIGIT[t[1]] / 10;          /* 「米八大床」就是一米八 */
+      t = text.slice(b).split(/[，。；;,！!？?\n]/)[0].match(new RegExp(AFTER));
+      if (t && !size) size = /^\d+$/.test(t[1].trim()) ? +t[1] / 100 : metres(t[1]);
       if (kind === 'bed') {
         if (size) kind = size >= 1.75 ? 'bed_king' : size >= 1.3 ? 'bed_double' : 'bed_single';
         else if ([...furn.keys()].some(isBed)) continue;
@@ -195,7 +201,7 @@
       const a = side(t[1], t[2] || t[4]), b = side(t[3], t[4] || t[2]), k = Math.max(a, b) > 20 ? .01 : 1;
       pairs.push([r3(a * k), r3(b * k)]);
     }
-    return [pairs, (c.replace(new RegExp(C.notice.pair, 'g'), '，').match(new RegExp(LEN, 'g')) || []).map(metres).filter(Boolean)];
+    return [pairs, (c.replace(new RegExp(C.notice.pair, 'g'), '，').match(new RegExp(LEN, 'g')) || []).map(metres).filter(Boolean).concat(bare(c.replace(new RegExp(C.notice.pair, 'g'), '，')))];
   }
   function wishKinds(c, ms, wishes) {
     if (N('skip', c)) return [];
@@ -232,7 +238,7 @@
     return [...c.matchAll(new RegExp(C.notice.area, 'g'))].some(t => Math.abs(number(t[1]) - size) > Math.max(1, .1 * size));
   }
   function unused(text, room, spec) {
-    const { furniture, wishes } = spec, out = [], bare = s => s.replace(/\s/g, ''), told = (spec.unsupported || []).map(bare).filter(Boolean);
+    const { furniture, wishes } = spec, out = [], tight = s => s.replace(/\s/g, ''), told = (spec.unsupported || []).map(tight).filter(Boolean);
     let dims = [];
     const holes = [];
     if (room) {
@@ -251,7 +257,7 @@
       const why = kinds.length ? 'wish' : sizeLeft(c, ms, mine, wishes, room, N('hole', c) ? dims.concat(holes) : dims) ? 'size' :
         ms.some(k => counted.has(k) && furniture.filter(f => E.same(k, f.type)).reduce((s, f) => s + (f.count || 1), 0) < counted.get(k)) ? 'count' :
           (ms.some(k => !furniture.some(f => named(k, f.type))) && !N('gone', c + after)) || (!ms.length && !odd && N('thing', c) && !N('place', c)) ? 'thing' : null;
-      if (why && !told.some(x => x.includes(bare(c)) || bare(c).includes(x))) out.push({ text: c, why, kinds, items: [...new Set(ms)] });
+      if (why && !told.some(x => x.includes(tight(c)) || tight(c).includes(x))) out.push({ text: c, why, kinds, items: [...new Set(ms)] });
     });
     return out;
   }
