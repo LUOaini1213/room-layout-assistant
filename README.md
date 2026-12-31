@@ -6,7 +6,7 @@
 
 ![网页截图](docs/img/page.png)
 
-双击 `docs/index.html` 就能用，不用联网，手机上也能看。
+打开[在线网页](https://luoaini1213.github.io/room-layout-assistant/)就能用，手机上也能看；也可以下载后双击 `docs/index.html`，不用联网。
 
 ## 要回答的问题：大模型该管到哪一步
 
@@ -122,7 +122,7 @@ python -m pytest -q
 
 作者 Wenjie Luo（GitHub LUOaini1213），MIT 许可。代码在 AI 编程助手协助下写成；调试题、考题和标准答案都由 AI 助手编写，还没有真人核过。考题、出题说明、参考摆法和 40 句新话的核对记录在 data/ 里。
 
-成绩是定稿版（本地标签 frozen-before-exam）考出来的，之后没有改过。考完之后改了什么，列在 DESIGN.md 末尾。立体画面用 three.js（MIT 许可，见 docs/vendor）。
+成绩是定稿版（标签 frozen-before-exam）考出来的，之后没有改过。考完之后改了什么，列在 DESIGN.md 末尾。立体画面用 three.js（MIT 许可，见 docs/vendor）。
 
 ## Summary in English
 
